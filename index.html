@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart maktabi — Shahrisabz</title>
+<meta name="claude:search" content="Concept website for a private school in Shahrisabz, Uzbekistan, covering grades 1 to 11. Visitors explore an interactive 3D campus model, browse programs such as IELTS, SAT, robotics and IT, and read admission steps and requirements. Navy, electric blue, mint and orange editorial design with oversized headlines, like an award-winning private school site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@500&family=Anton&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#101C35;--blue:#4263EB;--sky:#DCEBFF;--mint:#C7F2DF;--orange:#FF965C;--ivory:light-dark(#F5F7FC,#0b1222);--paper:light-dark(#fff,#16213d);--ink:light-dark(#101C35,#EEF2FB);--soft:light-dark(#4a5672,#a9b4cc);--line:light-dark(#e3e6ee,#26324f);--r:clamp(28px,4vw,56px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5.4vw,68px);font-weight:800}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.band{padding:clamp(72px,10vw,140px) 0}
+.kick{display:inline-flex;gap:8px;align-items:center;font:600 14px Inter;padding:7px 14px;border-radius:99px;background:var(--sky);color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font:700 16px "Plus Jakarta Sans";text-decoration:none;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s;will-change:transform}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.b1{background:var(--orange);color:var(--navy);box-shadow:0 14px 34px -12px #ff965c}.b2{background:#ffffff14;color:#fff;border:1.5px solid #ffffff4d;backdrop-filter:blur(8px)}.b3{background:var(--navy);color:#fff}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.ph{position:relative;overflow:hidden;border-radius:var(--r);display:grid;place-items:center;color:var(--navy)}
+.ph small{position:absolute;left:16px;bottom:14px;font:600 13px Inter;background:#ffffffd9;padding:5px 11px;border-radius:99px;color:#101C35}
+.note{font-size:13px;color:var(--soft)}
+.lines{position:absolute;pointer-events:none;overflow:visible;z-index:0}
+.lines path{fill:none;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1)}
+.lines.in path{stroke-dashoffset:0}
+.wa .w{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s;transition-delay:calc(var(--i)*60ms)}
+.wa.in .w{opacity:1;transform:none}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:radial-gradient(38vmax 32vmax at 18% 22%,light-dark(#4263eb47,#4263eb40),transparent 70%),radial-gradient(34vmax 30vmax at 82% 18%,light-dark(#a8ecd0d9,#c7f2df1f),transparent 70%),radial-gradient(36vmax 30vmax at 70% 82%,light-dark(#ff965c52,#ff965c26),transparent 70%),radial-gradient(30vmax 26vmax at 22% 85%,light-dark(#dcebffcc,#4263eb1f),transparent 70%);filter:blur(20px);animation:aur 28s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .11 0 0 0 0 .21 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes aur{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4vmax,-3vmax) rotate(8deg)}100%{transform:translate(-3vmax,4vmax) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.wa .w{opacity:1;transform:none}.lines path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+<script src="js/i18n.js"></script>
+</head>
+<body>
+
+<style>
+#pre{position:fixed;inset:0;z-index:100;background:var(--ivory);display:grid;place-items:center;transition:opacity .7s .2s,visibility .9s}
+#pre.out{opacity:0;visibility:hidden}
+#pre svg{animation:sp 1.6s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes sp{50%{transform:scale(.88) rotate(-8deg)}}
+</style>
+<div id="pre" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 150 150"><path d="M75 4c6 0 9 6 14 7s11-3 16 0 4 10 8 14 11 3 14 8-3 11-1 16 9 8 9 14-6 9-7 14 3 11 0 16-10 4-14 8-3 11-8 14-11-3-16-1-8 9-14 9-9-6-14-7-11 3-16 0-4-10-8-14-11-3-14-8 3-11 1-16-9-8-9-14 6-9 7-14-3-11 0-16 10-4 14-8 3-11 8-14 11 3 16 1 8-9 14-9z" fill="#101C35"/><path d="M93 56c-4-4-10-6-17-6-10 0-17 5-17 13 0 17 33 9 33 23 0 7-7 11-16 11-7 0-13-3-17-7" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="50" r="7" fill="#FF965C"/></svg></div>
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--orange),var(--mint));z-index:61}
+.tb{position:fixed;top:0;left:0;right:0;height:10px;background:var(--blue);z-index:60}
+.notch{position:fixed;top:0;left:50%;translate:-50% 0;width:300px;height:56px;z-index:60;pointer-events:none}
+#burger{position:fixed;top:5px;left:50%;translate:-50% 0;z-index:62;width:64px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+#burger span{position:absolute;width:42px;height:2px;border-radius:2px;background:#fff;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .3s}
+#burger span:nth-child(1){transform:translateY(-8px)}#burger span:nth-child(3){transform:translateY(8px)}
+#burger:hover span:nth-child(2){transform:scaleX(.6)}
+body.mo #burger span:nth-child(1){transform:rotate(45deg)}body.mo #burger span:nth-child(2){opacity:0}body.mo #burger span:nth-child(3){transform:rotate(-45deg)}
+.hd{position:absolute;top:10px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(16px,5vw,70px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:800 21px "Plus Jakarta Sans"}
+.logo span small{display:block;font:500 12px Inter;opacity:.8;letter-spacing:0}
+.pills{display:flex;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 8px 0 24px;border-radius:99px;color:#fff;text-decoration:none;font:600 16px Inter;background:#101c3533;border:1.5px solid #ffffffa6;backdrop-filter:blur(14px);cursor:pointer;transition:background .35s}
+.pill:hover{background:#101c3566}
+.pill i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .4s}
+.pill:hover i{transform:rotate(-45deg)}
+.pill.solid{border-color:transparent;background:#ffffff26}
+.lng{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:#101c3533;border:1.5px solid #ffffffa6;backdrop-filter:blur(14px)}
+.lng button{min-width:42px;height:42px;border-radius:99px;border:0;background:none;color:#fff;font:700 13px Inter;cursor:pointer;transition:background .3s,color .3s}
+.lng button:hover{background:#ffffff26}.lng button.on{background:#fff;color:var(--navy)}
+.mn .lng{align-self:flex-start;margin-top:18px;background:#ffffff0d;border-color:#ffffff2e}
+@media(max-width:700px){.lng button{min-width:34px;height:36px;font-size:12px}}
+@media(max-width:560px){.hd{padding:18px 14px;gap:8px}.logo{font-size:18px;gap:8px}.logo svg{width:38px;height:38px}
+ .hd .pills{gap:6px}.hd .pill.solid{font-size:0;gap:0;padding:0 5px;min-height:46px}.hd .pill.solid i{width:36px;height:36px}
+ .hd .lng{padding:3px}.hd .lng button{min-width:30px;height:34px;font-size:11.5px}}
+@media(max-width:560px){.hd .lng{display:none}.wa .w{--x:0px!important}h1{font-size:clamp(38px,11.5vw,56px)!important}h2{font-size:clamp(30px,8.6vw,40px)}.fb{font-size:clamp(38px,11vw,56px)!important}.hc .btn{white-space:normal;line-height:1.15;font-size:13.5px}}
+html{overflow-x:clip}
+@media(max-width:700px){.pill.q{display:none}.pill{padding-left:18px;min-height:48px;font-size:15px}.logo span small{display:none}}
+</style>
+<div id="prog"></div>
+<div class="tb" aria-hidden="true"></div>
+<svg class="notch" viewBox="0 0 300 56" aria-hidden="true"><path d="M0 0H300V10C250 10 222 12 196 30 176 44 166 52 150 52 134 52 124 44 104 30 78 12 50 10 0 10Z" fill="#4263EB"/></svg>
+<button id="burger" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+
+<style>
+#menu{position:fixed;inset:0;z-index:59;background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:90px clamp(16px,5vw,70px) 40px;overflow:auto;clip-path:inset(0 0 100% 0 round 0 0 48px 48px);visibility:hidden;transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility .8s}
+body.mo #menu{clip-path:inset(0 0 0 0 round 0);visibility:visible}
+body.mo{overflow:hidden}
+.stg{display:grid;gap:12px;align-content:start}
+.stg a{display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:16px;text-decoration:none;color:#fff;border-radius:28px;padding:14px 14px 14px 26px;background:#ffffff0d;border:1px solid #ffffff14;transition:background .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.stg a:hover{background:#ffffff1a;transform:translateX(8px)}
+.stg small{display:block;font:600 13px Inter;color:var(--mint)}
+.stg b{display:block;font:500 clamp(30px,3.4vw,46px)/1 "Barlow Condensed",sans-serif;margin-top:4px}
+.stg i{height:96px;border-radius:20px;display:grid;place-items:center}
+.mn{display:grid;gap:4px;align-content:start}
+.mn details,.mn>a{border-bottom:1px solid #ffffff1a}
+.mn summary,.mn>a{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font:500 clamp(28px,3vw,40px)/1.1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none}
+.mn summary::-webkit-details-marker{display:none}
+.mn summary::after{content:"+";font:300 30px Inter;color:var(--orange);transition:transform .4s}
+.mn details[open] summary::after{transform:rotate(45deg)}
+.mn details div{display:grid;padding:0 0 14px}
+.mn details a{color:#c9d3ea;text-decoration:none;padding:7px 0;font-size:16px;transition:color .3s,padding .3s}
+.mn details a:hover{color:#fff;padding-left:8px}
+.mq2{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.mq2 a{border:1.5px solid #ffffff2e;border-radius:99px;padding:9px 16px;color:#fff;text-decoration:none;font-size:14px}
+#menu .mi{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+body.mo #menu .mi{opacity:1;transform:none;transition-delay:calc(.35s + var(--d)*60ms)}
+@media(max-width:860px){#menu{grid-template-columns:1fr}.stg{order:2}.stg a{grid-template-columns:minmax(0,1fr) 84px}.stg i{height:72px}}
+</style>
+<nav id="menu" aria-label="Asosiy menyu" aria-hidden="true">
+ <div class="stg">
+  <a class="mi" style="--d:0" href="#programs"><span><small>1–4 sinf · 6–10 yosh</small><b>Boshlang'ich ta'lim</b></span><i style="background:var(--mint)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="1.6"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></i></a>
+  <a class="mi" style="--d:1" href="#programs"><span><small>5–9 sinf · 10–15 yosh</small><b>O'rta ta'lim</b></span><i style="background:var(--sky)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></i></a>
+  <a class="mi" style="--d:2" href="#programs"><span><small>10–11 sinf · 15–17 yosh</small><b>Yuqori sinflar</b></span><i style="background:var(--orange)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="1.6"><path d="M3 9l9-5 9 5-9 5-9-5zM7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/></svg></i></a>
+  <p class="mi" style="--d:3;font-size:13px;color:#8d9abb;margin-top:6px">Yosh oralig'i taxminiy, sinfga qarab ko'rsatilgan.</p>
+ </div>
+ <div class="mn">
+  <details class="mi" style="--d:2"><summary>Maktab</summary><div><a href="#about">Biz haqimizda</a><a href="#tour">3D virtual tur</a><a href="#why">Nega aynan Smart</a><a href="#life">Maktab hayoti</a></div></details>
+  <details class="mi" style="--d:3"><summary>Qabul</summary><div><a href="register.html">Onlayn ro'yxatdan o'tish</a><a href="#admission">Qabul jarayoni va hujjatlar</a><a href="#faq">Ko'p beriladigan savollar</a></div></details>
+  <details class="mi" style="--d:4"><summary>Dasturlar</summary><div><a href="#programs">IELTS va SAT</a><a href="#programs">Robototexnika va IT</a><a href="#programs">Tanqidiy fikrlash</a><a href="#programs">Mental arifmetika</a><a href="#programs">Kids English</a></div></details>
+  <a class="mi" style="--d:5" href="#news">Yangiliklar <span style="color:var(--orange);font:300 26px Inter">→</span></a>
+  <a class="mi" style="--d:6" href="#contact">Aloqa <span style="color:var(--orange);font:300 26px Inter">→</span></a>
+  <div class="mq2 mi" style="--d:7"><a href="https://t.me/smart_Bobur">Telegram</a><a href="https://www.instagram.com/smartmaktab__official/">Instagram</a><a href="https://t.me/smartmaktabibot">Bot</a><a href="tel:+998950490032">+998 95 049 00 32</a></div>
+  <div class="lng mi" style="--d:8" role="group" aria-label="Til / Язык / Language"><button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+ </div>
+</nav>
+
+<style>
+#top{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;background:var(--ivory)}
+.hv{position:absolute;inset:0;clip-path:inset(var(--ci,0px) round var(--cr,0px));transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
+#top:not(.go) .hv{--ci:14vh 12vw;--cr:40px}
+.hv>svg,.hv>.img{position:absolute;inset:0;width:100%;height:100%}
+.hv>.img{background:center/cover no-repeat;background-position:50% 30%!important;opacity:0;transition:opacity .8s;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#101c35c7 0%,#101c3573 42%,#101c3533 62%,#101c3599 100%)}
+.ht{position:absolute;left:0;right:0;top:clamp(120px,22vh,220px);text-align:center;z-index:5;padding:0 16px}
+#top h1{font:500 clamp(52px,8.4vw,128px)/.92 "Barlow Condensed","Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+#top h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+#top h1 .ln span{display:block;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .5s}
+#top.go h1 .ln span{transform:none}
+#top h1 .ln:nth-child(2) span{color:var(--mint);transition-delay:.65s}
+.hc{position:absolute;right:clamp(16px,5vw,70px);bottom:clamp(20px,5vh,56px);width:min(440px,calc(100% - 32px));z-index:5;background:#ffffff26;border:1px solid #ffffff40;backdrop-filter:blur(18px);border-radius:32px;padding:26px;opacity:0;transform:translateY(30px);transition:opacity .9s 1s,transform 1s cubic-bezier(.2,.8,.2,1) 1s}
+#top.go .hc{opacity:1;transform:none}
+.moto{font:800 clamp(30px,3.3vw,46px)/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.035em;color:#fff;margin:-2px 0 16px;padding-bottom:16px;border-bottom:1px solid #ffffff40}.moto b{display:block;font-weight:inherit}.moto b+b{color:var(--orange)}
+.hc p{font-size:16.5px;line-height:1.55}
+.hc .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hc .btn{min-height:48px;padding:0 20px;font-size:15px}
+.hs{position:absolute;left:clamp(16px,5vw,70px);bottom:clamp(20px,5vh,56px);z-index:5;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .9s 1.2s}
+#top.go .hs{opacity:1}
+.hs span{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:#101c3566;backdrop-filter:blur(10px);border:1px solid #ffffff2e;border-radius:99px;padding:8px 16px 8px 8px;font:600 14px Inter}
+.hs span i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.hs em{font:500 12.5px Inter;font-style:normal;color:#dbe3ff;opacity:.85}
+.scr{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:5;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#ffffff26;border:1px solid #ffffff59;backdrop-filter:blur(10px);color:#fff;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{translate:-50% 8px}}
+@media(max-width:860px){.hs{display:none}.scr{display:none}.hc{left:16px;right:16px;width:auto}#top{min-height:720px}}
+@media(max-width:560px){.hc{padding:20px;border-radius:26px;bottom:16px}.hc p{font-size:15px}.hc .cta{flex-wrap:nowrap;gap:8px}.hc .btn{flex:1;padding:0 12px;font-size:14px;min-height:46px;white-space:nowrap}.moto{font-size:30px;margin-bottom:12px;padding-bottom:12px}}
+</style>
+<section id="top">
+ <div class="hv" id="hv">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Maktab binosi, quyosh va yashil adirlar tasvirlangan illyustratsiya">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f56d9"/><stop offset=".55" stop-color="#7fa0ff"/><stop offset="1" stop-color="#DCEBFF"/></linearGradient>
+    <radialGradient id="glare" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff6e0"/><stop offset=".45" stop-color="#ffd7b5" stop-opacity=".35"/><stop offset="1" stop-color="#ff965c" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="1600" height="900" fill="url(#sky)"/>
+   <g data-d="-.05"><circle cx="1180" cy="210" r="240" fill="url(#glare)"/><g stroke="#fff" stroke-opacity=".35" stroke-width="2" id="rays"></g><circle cx="1180" cy="210" r="46" fill="#fff"/></g>
+   <g fill="#fff" opacity=".8" data-d="-.09"><ellipse cx="260" cy="250" rx="130" ry="26"/><ellipse cx="330" cy="232" rx="80" ry="30"/><ellipse cx="760" cy="330" rx="90" ry="16"/><ellipse cx="1420" cy="420" rx="120" ry="20"/></g>
+   <path d="M0 640 Q260 520 560 600 T1100 560 T1600 590 V900 H0Z" fill="#a8e6c9" data-d=".02"/>
+   <g data-d=".04"><g transform="translate(560 430)">
+    <rect x="0" y="80" width="480" height="260" rx="16" fill="#101C35"/>
+    <rect x="-10" y="66" width="500" height="26" rx="12" fill="#4263EB"/>
+    <rect x="170" y="10" width="140" height="64" rx="12" fill="#4263EB"/>
+    <text x="240" y="54" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="30" fill="#fff">SMART</text>
+    <g id="wins"></g>
+    <rect x="206" y="250" width="68" height="90" rx="10" fill="#FF965C"/><rect x="239" y="250" width="2" height="90" fill="#101C35"/>
+   </g></g>
+   <path d="M0 740 Q300 680 640 730 T1260 715 T1600 730 V900 H0Z" fill="#7fd3ac" data-d=".06"/>
+   <g data-d=".08"><circle cx="420" cy="690" r="52" fill="#3fbf8a"/><rect x="416" y="720" width="8" height="60" fill="#101C35"/><circle cx="1200" cy="680" r="60" fill="#3fbf8a"/><rect x="1196" y="714" width="8" height="66" fill="#101C35"/><circle cx="130" cy="720" r="44" fill="#3fbf8a"/><circle cx="1480" cy="715" r="48" fill="#3fbf8a"/></g>
+   <g data-d=".11"><g transform="translate(700 800)"><circle cy="-46" r="13" fill="#101C35"/><rect x="-16" y="-33" width="32" height="44" rx="13" fill="#4263EB"/><rect x="10" y="-30" width="13" height="20" rx="4" fill="#FF965C"/></g><g transform="translate(900 806)"><circle cy="-40" r="12" fill="#101C35"/><rect x="-14" y="-28" width="28" height="38" rx="12" fill="#FF965C"/></g><g transform="translate(940 810)"><circle cy="-34" r="10" fill="#101C35"/><rect x="-12" y="-24" width="24" height="32" rx="10" fill="#fff"/></g></g>
+  </svg>
+  <div class="img" data-img="hero"></div>
+ </div>
+
+ <header class="hd">
+  <a class="logo" href="#top" aria-label="Smart maktabi — bosh sahifa">
+   <svg width="44" height="44" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DFA0"/><stop offset=".5" stop-color="#D9AE5B"/><stop offset="1" stop-color="#A9792A"/></linearGradient></defs><rect width="100" height="100" rx="28" fill="#101C35"/><g fill="url(#lgA)"><path d="M50 12 88 26 50 40 12 26z"/><path d="M31 33.5 50 40.5 69 33.5V43c-5.5 3.2-12 4.6-19 4.6S36.5 46.2 31 43z"/><path d="M16.5 27.5h3v19h-3z"/><path d="M14 46h8l-1 12h-6z"/></g><g fill="none" stroke="url(#lgA)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 47.5C31.5 52 30.5 61 34 67.5c1.6 3 3.6 5 4.8 8.3l.6 3.2h21.2l.6-3.2c1.2-3.3 3.2-5.3 4.8-8.3 3.5-6.5 2.5-15.5-3-20"/><path d="M46 78.5V56c0-3.2-4.6-3.8-5.4-.6-.5 2.1 1.3 4 3.6 3.6"/><path d="M54 78.5V56c0-3.2 4.6-3.8 5.4-.6.5 2.1-1.3 4-3.6 3.6"/></g><g fill="url(#lgA)"><rect x="39" y="81.5" width="22" height="4" rx="2"/><rect x="40.5" y="87.5" width="19" height="4" rx="2"/><rect x="44" y="93.2" width="12" height="3.6" rx="1.8"/></g></svg>
+   <span>Smart<small>xususiy maktabi · Shahrisabz</small></span></a>
+  <div class="pills">
+   <div class="lng" role="group" aria-label="Til / Язык / Language"><button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+   <a class="pill q" href="#tour">3D tur<i style="background:var(--mint)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></i></a>
+   <a class="pill solid" href="register.html">Ro'yxatdan o'tish<i style="background:var(--orange)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </div>
+ </header>
+
+ <div class="ht"><h1><span class="ln"><span>A smarter way to learn.</span></span><span class="ln"><span>A brighter way to grow.</span></span></h1></div>
+
+ <div class="hs">
+  <span><i style="background:var(--mint);color:#101C35">✓</i>Qabul ochiq · 1–11 sinflar</span>
+  <span><i style="background:var(--orange);color:#101C35">8.0</i>IELTS · 7-sinf o'quvchisi natijasi</span>
+ </div>
+
+ <div class="hc">
+  <div class="moto" translate="no" lang="en"><b>Dream big,</b><b>take risk.</b></div>
+  <p>Qiziqish innovatsiya bilan, ijod bilim bilan uchrashadigan maktab. Asosiy fanlar AQSh ta'lim tizimi asosida ingliz tilida o'qitiladi.</p>
+  <div class="cta"><a class="btn b1 mag" href="register.html">Qabulga ariza</a><a class="btn b2 mag" href="#about">Maktabni kashf eting</a></div>
+ </div>
+
+ <a class="scr" href="#about" aria-label="Pastga o'tish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</section>
+
+<style>
+.mq{background:var(--paper);overflow:hidden;padding:clamp(26px,4vw,48px) 0;white-space:nowrap;border-bottom:1px solid var(--line)}
+.mq div{display:inline-flex;gap:clamp(24px,3vw,44px);animation:mq 46s linear infinite;font:400 clamp(56px,9vw,128px)/1 Anton,"Plus Jakarta Sans",sans-serif;text-transform:uppercase}
+.mq span{display:inline-flex;align-items:center;gap:clamp(24px,3vw,44px);color:transparent;-webkit-text-stroke:1.4px var(--ink);transition:color .4s}
+.mq span:hover{color:var(--ink)}
+.mq span::after{content:"";width:clamp(48px,6vw,74px);aspect-ratio:1;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23FFB53D' stroke-width='1'%3E%3Cg%3E%3Cellipse cx='50' cy='50' rx='46' ry='18'/%3E%3Cellipse cx='50' cy='50' rx='46' ry='18' transform='rotate(30 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='46' ry='18' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='46' ry='18' transform='rotate(90 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='46' ry='18' transform='rotate(120 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='46' ry='18' transform='rotate(150 50 50)'/%3E%3C/g%3E%3C/svg%3E");animation:spin 12s linear infinite}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true" style="pointer-events:auto"><div id="mqi"></div></div>
+
+<style>
+.ab{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.stack3{position:relative;aspect-ratio:1/1.1}
+.stack3 .ph{position:absolute}
+.fc{position:absolute;background:#ffffffeb;color:var(--navy);border-radius:22px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -18px #0009;font:700 15px "Plus Jakarta Sans";animation:fl 6s ease-in-out infinite;z-index:2}
+.fc i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.fc small{display:block;font:500 12.5px Inter;color:#4a5672}
+@keyframes fl{50%{translate:0 -12px}}
+.pv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.pv div{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px}
+.pv b{display:block;font:800 18px "Plus Jakarta Sans";margin-bottom:6px}
+.pv p{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.stack3{max-width:520px}}
+@media(max-width:520px){.pv{grid-template-columns:1fr}}
+</style>
+<section id="about" class="band" style="position:relative;overflow:hidden"><svg class="lines" data-c="#3DE0D0" data-n="32" data-w="520" data-h="420" data-f="1" style="right:-160px;top:40px;opacity:.7" aria-hidden="true"></svg><div class="wrap ab" style="position:relative;z-index:1">
+ <div class="stack3 rv">
+  <div class="ph par" data-img="sinfxona" data-s=".06" style="inset:0 22% 26% 0;background:linear-gradient(140deg,var(--sky),#b9d3ff)"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#4263EB" stroke-width="1.4"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 10h6M7 13h4"/></svg><small>Foto joyi: sinfxona</small></div>
+  <div class="ph par" data-img="oquvchilar" data-s="-.05" style="inset:38% 0 0 34%;background:linear-gradient(140deg,var(--mint),#a5e8c9);border:8px solid var(--ivory)"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#1d8a5c" stroke-width="1.4"><path d="M4 19V6a2 2 0 012-2h12v15H6a2 2 0 00-2 2zM8 8h6"/></svg><small>Foto joyi: o'quvchilar</small></div>
+  <div class="fc" style="right:4%;top:6%;animation-delay:-1s"><i style="background:var(--orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><span>AQSh tizimi<small>asosiy fanlar inglizcha</small></span></div>
+ </div>
+ <div class="rv">
+  <span class="kick">Biz haqimizda</span>
+  <h2 style="margin:20px 0 24px">More than a school. A place to discover your potential.</h2>
+  <p style="font-size:18px;color:var(--soft)">Smart — Shahrisabzdagi 1-sinfdan 11-sinfgacha o'quvchilarni qabul qiladigan xususiy maktab. Asosiy fanlar AQSh ta'lim tizimi asosida ingliz tilida o'qitiladi. Shu bilan birga, IELTS, SAT, tanqidiy fikrlash, robototexnika va IT bo'yicha qo'shimcha darslar ham bor. Maktab direktori Boburbek Tukhtaev, Qashqadaryodagi IELTS instruktori sifatida tanilgan.</p>
+  <div class="pv">
+   <div><b>Falsafamiz</b><p>Farzandingiz iste'dodini kashf qilish: kuchli o'qituvchilar va qadriyatlarga mos muhitda.</p></div>
+   <div><b>Missiya</b><p>Xalqaro saviyadagi ta'limni Shahrisabzga olib kelish.</p></div>
+   <div><b>Yondashuv</b><p>Tanqidiy fikrlash, texnologiya va til ko'nikmalari bir tizimda.</p></div>
+   <div><b>Rivojlanish</b><p>Akademik bilim bilan birga sport, ijod va shaxsiy o'sish.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">Missiya va falsafa matni maktab e'lonlari asosida yozilgan namuna; rasmiy matn maktab bilan tasdiqlanadi.</p>
+ </div>
+</div></section>
+
+<style>
+#tour{background:var(--navy);color:#fff;border-radius:var(--r) var(--r) 0 0}
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.th p{max-width:30em;color:#c9d3ea}
+.tv{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#9fb8ff 0%,#DCEBFF 55%,#cfeedd 100%);aspect-ratio:16/9;min-height:460px;transition:background 1.2s;isolation:isolate}
+.tv.night{background:linear-gradient(180deg,#0b1428 0%,#14213f 60%,#1b2b52 100%)}
+.tv:fullscreen{border-radius:0}
+#c3{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#c3:active{cursor:grabbing}
+#hs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hp{position:absolute;display:flex;align-items:center;gap:8px;background:#ffffffeb;color:var(--navy);border:0;border-radius:99px;padding:6px 14px 6px 6px;font:700 14px "Plus Jakarta Sans";cursor:pointer;box-shadow:0 10px 30px -10px #000a;transition:opacity .3s;min-height:40px;white-space:nowrap;will-change:transform}
+.hp i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;position:relative}
+.hp i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;opacity:.5;animation:pu 2s infinite}
+@keyframes pu{to{transform:scale(1.6);opacity:0}}
+.gl{background:#101c35b3;backdrop-filter:blur(14px);border:1px solid #ffffff26;color:#fff}
+.tc{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:3}
+.tc button,.tb2 button{width:44px;height:44px;border-radius:14px;border:1px solid #ffffff26;background:#101c35b3;backdrop-filter:blur(14px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.tc button:hover,.tb2 button:hover{background:#4263EB}
+.tc button[aria-pressed=true]{background:var(--orange);color:var(--navy)}
+.thint{position:absolute;left:14px;top:72px;font:500 13px Inter;padding:8px 12px;border-radius:12px;z-index:3}
+.fls{position:absolute;left:14px;top:14px;z-index:3;display:flex;gap:4px;padding:5px;border-radius:16px}
+.fls button{min-width:44px;height:40px;padding:0 12px;border-radius:12px;border:0;background:none;color:#fff;font:700 14px 'Plus Jakarta Sans';cursor:pointer;transition:background .3s}
+.fls button:hover{background:#ffffff1f}.fls button.on{background:var(--orange);color:var(--navy)}
+.mm svg{width:170px}
+.tb2{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:3;border-radius:18px;padding:6px}
+.tb2 .go{width:auto;padding:0 16px;gap:8px;display:flex;font:700 14px "Plus Jakarta Sans";background:var(--orange);color:var(--navy);border:0}
+.tb2 .go:hover{background:#ffb08a}
+.tp{width:120px;height:4px;border-radius:4px;background:#ffffff26;overflow:hidden;display:none}.tp b{display:block;height:100%;width:0;background:var(--mint)}
+.tb2.on .tp,.tb2.on .nv2{display:block}.nv2{display:none}
+.tb2 small{font:600 13px Inter;padding:0 6px;color:#c9d3ea;display:none}.tb2.on small{display:block}
+.mm{position:absolute;right:14px;bottom:14px;z-index:3;border-radius:18px;padding:10px}
+.mm svg{display:block;width:150px;height:auto}
+.mm rect[data-r]{cursor:pointer;transition:fill .3s}
+.mm small{display:block;font:600 11px Inter;color:#c9d3ea;margin-bottom:6px}
+#ld{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,#9fb8ff,#DCEBFF);color:var(--navy);transition:opacity .8s,visibility .8s}
+#ld.out{opacity:0;visibility:hidden}
+#ld i{display:block;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;border:4px solid #4263eb33;border-top-color:#4263EB;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+#panel{position:absolute;right:16px;top:70px;bottom:16px;width:min(380px,calc(100% - 32px));background:#ffffffee;color:var(--navy);backdrop-filter:blur(18px);border-radius:32px;padding:20px;overflow:auto;transform:translateX(115%);transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:4}
+#panel.open{transform:none}
+#panel .ph{aspect-ratio:16/10;border-radius:22px;margin-bottom:16px}
+#panel h3{font-size:28px;font-weight:800;margin-bottom:8px}
+#panel ul{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:8px}
+#panel li{display:flex;gap:10px;font-size:15px}#panel li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--blue)}
+#panel .pn{display:flex;gap:8px;margin-top:18px}
+#panel .pn button{flex:1;min-height:46px;border-radius:99px;border:1.5px solid #101c3526;background:none;color:var(--navy);font:700 14px "Plus Jakarta Sans";cursor:pointer}
+#panel .pn button:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}
+#px{position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--navy);cursor:pointer;font-size:18px;z-index:2;box-shadow:0 4px 14px -6px #0006}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.rooms button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff38;background:none;color:#fff;font:600 15px Inter;cursor:pointer;transition:.3s}
+.rooms button:hover,.rooms button.on{background:#fff;color:var(--navy)}
+#fb{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:30px;color:var(--navy);z-index:6}
+@media(max-width:760px){.fls button{min-width:38px;padding:0 9px}.tc{top:auto;bottom:74px}.hp{padding:6px}.hp span{display:none}.tv{aspect-ratio:auto;height:600px}.mm{display:none}.thint{display:none}#panel{top:auto;height:60%;transform:translateY(110%)}#panel.open{transform:none}.tp{width:70px}}
+</style>
+<section id="tour" class="band"><div class="wrap">
+ <div class="th rv"><div><span class="kick" style="background:var(--mint)">Virtual kampus</span><h2 style="margin-top:18px">Smart binosi ichiga kiring</h2></div>
+ <p>Smart binosining 4 qavatini aylanib chiqing: qavatni tanlang, xonaga bosing yoki avtomatik turni yoqing.</p></div>
+ <div class="tv rv" id="tv">
+  <canvas id="c3" aria-label="Maktabning interaktiv 3D modeli"></canvas>
+  <div id="hs"></div>
+  <div class="fls gl" id="fls" role="tablist" aria-label="Qavatlar"></div>
+  <span class="thint gl" id="thint">Binoga yoki qavatga bosing</span>
+  <div class="tc">
+   <button id="t-night" aria-pressed="false" aria-label="Tungi rejim" title="Kunduz / tun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+   <button id="t-in" aria-label="Yaqinlashtirish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+   <button id="t-out" aria-label="Uzoqlashtirish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+   <button id="t-home" aria-label="Umumiy ko'rinish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg></button>
+   <button id="t-fs" aria-label="To'liq ekran"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="tb2 gl" id="tbar">
+   <button class="go" id="t-tour"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span>Turni boshlash</span></button>
+   <button class="nv2" id="t-prev" aria-label="Oldingi xona">←</button>
+   <small id="t-cnt">1 / 23</small>
+   <span class="tp"><b id="t-p"></b></span>
+   <button class="nv2" id="t-next" aria-label="Keyingi xona">→</button>
+  </div>
+  <div class="mm gl"><small id="mmt">Qavatlar</small><svg id="mmap" viewBox="0 0 200 200" aria-label="Qavat rejasi"></svg></div>
+  <div id="ld"><div><i></i><b style="font:800 18px 'Plus Jakarta Sans'">3D kampus yuklanmoqda</b><p style="font-size:14px;margin-top:4px;opacity:.75">Bir necha soniya</p></div></div>
+  <div id="fb">3D ko'rinish bu qurilmada ochilmadi. Pastdagi xonalar ro'yxatidan foydalaning.</div>
+  <aside id="panel" aria-live="polite"><button id="px" aria-label="Panelni yopish">✕</button><div id="pc"></div></aside>
+ </div>
+ <div class="rooms" id="rooms"></div>
+ <p class="note" style="color:#9aa7c4;margin-top:16px">Xonalar joylashuvi maktabning qavat rejalari asosida, fasad bino surati asosida qurilgan. Mebel va jihozlar shartli ko'rsatilgan.</p>
+</div></section>
+
+<style>
+#programs{background:var(--paper);color:var(--ink);border-radius:var(--r) var(--r) 0 0;position:relative;overflow:hidden;margin-top:calc(var(--r) * -1);z-index:1}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-optical-sizing:auto;letter-spacing:-.02em}
+.mk{--hl:#2EF2E2;background:linear-gradient(var(--hl),var(--hl)) 0 86%/0% 40% no-repeat;transition:background-size 1.1s cubic-bezier(.7,0,.2,1) var(--md,.4s);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.in .mk,.mk.in{background-size:100% 40%}
+/* stage rows */
+.sth{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(28px,4vw,56px)}
+.sth h2{font-size:clamp(32px,4.4vw,62px);line-height:1.05;margin:16px 0 0;font-weight:700}
+.sth p{max-width:440px;color:var(--soft);margin:0}
+.srow{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center;padding:clamp(28px,4vw,60px) 0}
+.srow+.srow{border-top:1px solid var(--line)}
+.srow:nth-child(even) .sfig{order:2}
+.sfig{position:relative;margin:0;aspect-ratio:16/11;border-radius:28px;overflow:hidden;clip-path:inset(0 0 100% 0 round 28px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1);cursor:pointer}
+.srow.in .sfig{clip-path:inset(0 round 28px)}
+.sfig img{width:100%;height:100%;object-fit:cover;scale:1.3;transition:scale 2.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.srow.in .sfig img{scale:1.02}.sfig:hover img{scale:1.09}
+.sfig .tag{position:absolute;left:16px;bottom:16px;background:var(--hl);color:var(--navy);font:800 15px "Plus Jakarta Sans";padding:10px 16px;border-radius:99px;rotate:-4deg;scale:0;transition:scale .7s cubic-bezier(.3,1.6,.5,1) 1s}
+.srow.in .tag{scale:1}
+.sbody{position:relative}
+.snum{position:absolute;right:0;top:-110px;font:400 clamp(110px,14vw,210px)/1 Anton,"Plus Jakarta Sans",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--line);z-index:0;translate:0 40px;opacity:0;transition:1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.srow.in .snum{translate:0 0;opacity:1}
+.sbody>*:not(.snum){position:relative;z-index:1}
+.sbody .g{display:inline-block;font:800 14px "Plus Jakarta Sans";letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.sbody h3{font-weight:700;font-size:clamp(34px,3.8vw,58px);line-height:1.05;margin:12px 0 16px}
+.sbody p{font-size:clamp(16px,1.3vw,18.5px);color:var(--soft);max-width:520px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font:600 14px Inter;opacity:0;translate:0 14px;transition:.6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.9s + var(--i) * .08s)}
+.srow.in .chips span{opacity:1;translate:0 0}
+.srow svg.lines{opacity:.85}
+/* extra programmes */
+.xh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:clamp(60px,8vw,110px) 0 28px;flex-wrap:wrap}
+.xh h3{font-weight:700;font-size:clamp(30px,3.6vw,52px);margin:0;line-height:1.05}
+.xg2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.xp{position:relative;min-height:clamp(300px,26vw,380px);border-radius:30px;overflow:hidden;color:#fff;background:var(--bg,#101C35);isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform-style:preserve-3d}
+.xp.w2{grid-column:span 2}
+.xp:hover{box-shadow:0 30px 60px -30px #101c3599}
+.xp .bgi{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.05);scale:1.08;transition:filter .7s,scale 1.2s cubic-bezier(.2,.8,.2,1)}
+.xp:hover .bgi{filter:none;scale:1}
+.xp.ph2::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#101c3500 25%,#101c35e6 100%);transition:opacity .6s}
+.xp.il{color:var(--navy)}
+.xp.il .ico{position:absolute;right:-26px;top:-26px;opacity:.2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .5s;z-index:-1}
+.xp.il:hover .ico{transform:rotate(-18deg) scale(1.15);opacity:.32}
+.xp .no{position:absolute;left:24px;top:22px;font:700 13px Inter;letter-spacing:.08em;opacity:.8}
+.xp .go{position:absolute;right:20px;top:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffffff26;border:1px solid #ffffff59;backdrop-filter:blur(6px);transition:.5s cubic-bezier(.2,.8,.2,1)}
+.xp.il .go{background:#101c3512;border-color:#101c3533}
+.xp:hover .go{rotate:-45deg;background:var(--hl);color:var(--navy);border-color:transparent}
+.xp h4{margin:0;font-weight:700;font-size:clamp(26px,2.4vw,36px);line-height:1.05}
+.xp h4 span{background:linear-gradient(var(--hl),var(--hl)) 0 88%/0% 36% no-repeat;transition:background-size .7s cubic-bezier(.7,0,.2,1)}
+.xp.il h4 span{--hl:#fff}
+.xp:hover h4 span{background-size:100% 36%}
+.xp.ph2 h4 span{padding:0 .12em;transition:background-size .6s cubic-bezier(.7,0,.2,1),color .2s .2s}
+.xp.ph2:hover h4 span{background-size:100% 100%;color:var(--navy)}
+.xp p{margin:0;max-height:0;opacity:0;overflow:hidden;font-size:15px;line-height:1.5;transition:max-height .6s cubic-bezier(.2,.8,.2,1),opacity .5s,margin .6s}
+.xp:hover p,.xp:focus-within p{max-height:90px;opacity:.92;margin-top:10px}
+@media(hover:none){.xp p{max-height:90px;opacity:.92;margin-top:10px}.xp .bgi{filter:none}}
+@media(max-width:1000px){.xg2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.srow{grid-template-columns:1fr}.srow:nth-child(even) .sfig{order:0}.snum{top:-10px}}
+@media(max-width:480px){.xg2{grid-template-columns:1fr}.xp.w2{grid-column:auto}.xp{min-height:260px}.xp.il{min-height:190px}.xp.il .ico svg{width:150px;height:150px}.srow svg.lines{opacity:.3}.snum{font-size:96px;top:-6px}.sbody h3{padding-right:70px}}
+@media (prefers-reduced-motion:reduce){.sfig{clip-path:none!important}.mk{background-size:100% 40%}.chips span,.snum{opacity:1;translate:0 0}.sfig .tag{scale:1}}
+</style>
+<section id="programs" class="band" data-noi18n><div class="wrap">
+ <div class="sth rv"><div><span class="kick" style="background:var(--orange)" data-t="kick"></span><h2 class="serif" data-t="h"></h2></div><p data-t="sub"></p></div>
+ <div id="stl"></div>
+ <div class="xh rv"><h3 class="serif" data-t="xh"></h3><p style="margin:0;color:var(--soft);max-width:380px" data-t="xsub"></p></div>
+ <div class="xg2" id="xg2"></div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.st{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:10px;transition:transform .4s,box-shadow .4s}
+.st:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px #101c3555}
+.st strong{font:800 clamp(44px,5vw,64px)/1 "Plus Jakarta Sans";color:var(--blue)}
+.st b{font:700 17px "Plus Jakarta Sans"}.st p{font-size:15px;color:var(--soft)}
+.st.hl{background:var(--blue);color:#fff;border:0}.st.hl strong{color:var(--mint)}.st.hl p{color:#dbe3ff}
+@media(max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.why{grid-template-columns:1fr}}
+</style>
+<section class="band" id="why" style="position:relative;overflow:hidden;background:var(--paper);border-radius:var(--r);margin:0 clamp(8px,1.5vw,20px)"><svg class="lines" data-c="#47E26A" data-n="30" data-w="540" data-h="300" style="left:-140px;top:0;opacity:.7" aria-hidden="true"></svg><div class="wrap" style="position:relative;z-index:1">
+ <div class="rv" style="max-width:820px"><span class="kick">Nega aynan Smart?</span><h2 style="margin-top:18px">Shahrisabzda xalqaro saviyadagi ta'lim</h2></div>
+ <div class="why">
+  <div class="st hl rv"><strong data-n="11">0</strong><b>sinf bosqichi</b><p>1-sinfdan 11-sinfgacha barcha sinflarga qabul ochiq.</p></div>
+  <div class="st rv"><strong data-n="7" data-p="+">0</strong><b>qo'shimcha yo'nalish</b><p>IELTS, SAT, tanqidiy fikrlash, robototexnika, IT, mental arifmetika, kids English.</p></div>
+  <div class="st rv"><strong data-n="8" data-d="1">0</strong><b>IELTS ball</b><p>7-sinf o'quvchisining umumiy natijasi. Natija uchun Dubay sayohati va almashinuv dasturi yutilgan.</p></div>
+  <div class="st rv"><strong style="font-size:clamp(36px,3.8vw,54px);white-space:nowrap">IDP · BC</strong><b>IELTS imtihonlari</b><p>Maktab ma'lumotiga ko'ra, Qashqadaryoda IDP va British Council imtihonlari faqat Smart'da o'tkaziladi.</p></div>
+ </div>
+ <p class="note" style="margin-top:16px">Barcha raqamlar maktabning rasmiy Telegram kanalidan olingan. O'quvchilar va o'qituvchilar soni ma'lum bo'lgach qo'shiladi.</p>
+</div></section>
+
+<style>
+#life{background:var(--sky);color:#101C35;border-radius:var(--r)}
+.col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:14px;margin-top:40px}
+.col .ph{border-radius:30px;cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.col .ph:hover{transform:scale(.98) rotate(-.6deg)}
+.col .ph svg{transition:transform .6s}.col .ph:hover svg{transform:scale(1.15)}
+.col .w2{grid-column:span 2}.col .h2{grid-row:span 2}
+#lb{position:fixed;inset:0;z-index:80;background:#101c35e6;backdrop-filter:blur(10px);display:none;place-items:center;padding:20px}
+#lb.open{display:grid}#lb .ph{width:min(900px,100%);aspect-ratio:16/10}
+@media(max-width:760px){.col{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+</style>
+<div class="wrap" style="max-width:1320px;padding:0 clamp(8px,2vw,24px)">
+<section id="life" class="band" style="padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)">
+ <div class="th rv"><div><span class="kick" style="background:#fff">Maktab hayoti</span><h2 style="margin-top:18px">Har kuni — yangi kashfiyot</h2></div><p style="color:#34405c">Darslar, tajribalar, sport va bayramlar. Suratlar — maktabning o'zidan.</p></div>
+ <div class="col" id="col"></div>
+ <p class="note" style="color:#34405c;margin-top:14px">Suratlar maktabning rasmiy Telegram kanalidan va maktab arxividan olingan.</p>
+</section></div>
+<div id="lb" role="dialog" aria-label="Surat ko'rinishi"></div>
+
+<style>
+.adm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px)}
+.jr{display:grid;gap:10px;margin-top:34px;counter-reset:j}
+.jr button{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:14px;color:var(--ink);cursor:pointer;font:inherit;transition:.4s}
+.jr button i{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--sky);color:#101C35;font:800 20px "Plus Jakarta Sans";font-style:normal;transition:.4s}
+.jr button b{font:700 18px "Plus Jakarta Sans"}.jr button span{display:block;font-size:14.5px;color:var(--soft);max-height:0;overflow:hidden;transition:max-height .5s}
+.jr button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.jr button.on i{background:var(--orange)}.jr button.on span{max-height:120px;color:#c9d3ea;margin-top:4px}
+.req{background:var(--mint);color:#101C35;border-radius:32px;padding:26px;margin-top:20px}
+.req ul{margin:12px 0 0;padding-left:20px;display:grid;gap:4px}
+.fm{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(24px,4vw,44px);align-self:start;position:sticky;top:96px;overflow:hidden}
+.fm h3{font-size:30px;font-weight:800}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.fg label{display:grid;gap:6px;font:600 14px Inter;color:#c9d3ea}
+.fg .f2{grid-column:1/-1}
+.fg input,.fg textarea,.fg select{font:16px Inter;color:#fff;background:#ffffff0f;border:1.5px solid #ffffff26;border-radius:16px;padding:14px 16px;min-height:52px;transition:border .3s,background .3s}
+.fg select option{color:#101C35}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--mint);background:#ffffff1a}
+.fg [aria-invalid=true]{border-color:var(--orange)}
+#ok{display:none;margin-top:18px;background:#ffffff12;border:1px solid var(--mint);border-radius:22px;padding:18px}
+#ok.show{display:block}
+@media(max-width:900px){.adm{grid-template-columns:1fr}.fm{position:static}}
+@media(max-width:480px){.fg{grid-template-columns:1fr}}
+</style>
+<section id="admission" class="band"><div class="wrap adm">
+ <div class="rv">
+  <span class="kick" style="background:var(--orange)">Qabul 2026–2027</span>
+  <h2 style="margin-top:18px">Your child's future starts here.</h2>
+  <p style="font-size:18px;color:var(--soft);margin-top:20px">Barcha sinflar (1–11) uchun qabul davom etmoqda. Ariza Google Form yoki maktab Telegram boti orqali topshiriladi.</p>
+  <div class="jr" id="jr"></div>
+  <div class="req"><b style="font:800 20px 'Plus Jakarta Sans'">Kerakli hujjatlar</b>
+   <ul><li>Ota yoki onaning pasport nusxasi</li><li>Bolaning tug'ilganlik haqidagi guvohnomasi nusxasi</li><li>Ariza</li><li>Oldingi maktabdan tabel nusxasi</li><li>3×4 rasm</li></ul></div>
+ </div>
+ <div class="fm rv">
+  <svg class="lines" data-c="#4263EB" data-n="28" data-w="380" data-h="260" data-f="1" style="right:-90px;top:-50px;opacity:.9" aria-hidden="true"></svg>
+  <span class="kick" style="background:#ffffff1a;color:#fff;position:relative">Onlayn ariza · 5 qadam</span>
+  <h3 style="font:400 clamp(44px,5vw,68px)/.95 Anton,sans-serif;text-transform:uppercase;letter-spacing:0;margin-top:20px;position:relative">Ro'yxatdan<br><span style="-webkit-text-stroke:1.4px #fff;color:transparent">o'tish</span></h3>
+  <p style="color:#c9d3ea;margin-top:16px;position:relative">Ota-ona va o'quvchi ma'lumotlari, hujjatlar nusxasi va maktabga tashrif vaqti — hammasi bir joyda, taxminan 5 daqiqada.</p>
+  <ol style="margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px;position:relative"><li style="display:flex;gap:12px;align-items:center;color:#dbe3ff"><i style="width:30px;height:30px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font:700 13px 'Plus Jakarta Sans';font-style:normal;flex:none">1</i>Ota-ona ma'lumotlari</li><li style="display:flex;gap:12px;align-items:center;color:#dbe3ff"><i style="width:30px;height:30px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font:700 13px 'Plus Jakarta Sans';font-style:normal;flex:none">2</i>O'quvchi haqida</li><li style="display:flex;gap:12px;align-items:center;color:#dbe3ff"><i style="width:30px;height:30px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font:700 13px 'Plus Jakarta Sans';font-style:normal;flex:none">3</i>Hujjatlar nusxalari</li><li style="display:flex;gap:12px;align-items:center;color:#dbe3ff"><i style="width:30px;height:30px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font:700 13px 'Plus Jakarta Sans';font-style:normal;flex:none">4</i>Tashrif vaqti</li><li style="display:flex;gap:12px;align-items:center;color:#dbe3ff"><i style="width:30px;height:30px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font:700 13px 'Plus Jakarta Sans';font-style:normal;flex:none">5</i>Tekshirish va yuborish</li></ol>
+  <a class="btn b1 mag" href="register.html" style="margin-top:26px;width:100%;justify-content:center;position:relative">Arizani boshlash →</a>
+ </div>
+</div></section>
+
+<style>
+#faq .q{border-bottom:1px solid var(--line)}
+#faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:700 clamp(18px,2vw,22px) "Plus Jakarta Sans"}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";font-size:30px;line-height:.8;color:var(--blue);transition:transform .4s}
+#faq details[open] summary::after{transform:rotate(45deg)}
+#faq details p{padding:0 0 24px;color:var(--soft);max-width:46em}
+.oh{background:var(--blue);color:#fff;border-radius:var(--r);padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;margin-bottom:70px}
+.oh h3{font-size:clamp(28px,3.4vw,44px);font-weight:800}
+</style>
+<section id="faq" class="band" style="padding-top:0"><div class="wrap">
+ <div class="oh rv"><div><span class="kick" style="background:#ffffff26;color:#fff">Ochiq eshiklar kuni</span><h3 style="margin-top:14px">Keyingi uchrashuv sanasi tez orada e'lon qilinadi</h3><p style="color:#dbe3ff;margin-top:8px">Ota-onalar uchun maktab bo'ylab sayohat va o'qituvchilar bilan suhbat.</p></div><a class="btn b1 mag" href="https://t.me/smart_Bobur">Kanalni kuzatish</a></div>
+ <div style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px" class="fq">
+  <h2 class="rv">Ko'p beriladigan savollar</h2>
+  <div class="rv" id="fq"></div>
+ </div>
+ <style>@media(max-width:800px){.fq{grid-template-columns:1fr!important}}</style>
+</div></section>
+
+<style>
+#voices{background:var(--mint);color:#101C35}
+.tg{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:36px;scrollbar-width:none}
+.tg>article{flex:0 0 min(400px,84%);scroll-snap-align:start;background:#fff;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.tg>article:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 50px -30px #101c3566}
+.tg figure{margin:0;aspect-ratio:16/10;overflow:hidden;position:relative}
+.tg figure img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.2,.8,.2,1)}
+.tg>article:hover figure img{scale:1.07}
+.tg figure span{position:absolute;left:14px;top:14px;background:#fff;color:#101C35;font:700 12.5px Inter;padding:7px 12px;border-radius:99px}
+.tg .qb{padding:26px 28px 28px;display:flex;flex-direction:column;gap:18px;flex:1;justify-content:space-between}
+.tg q{font:600 20px/1.45 Fraunces,Georgia,serif;quotes:none;color:#101C35;position:relative;padding-top:26px}
+.tg q::before{content:"\201C";position:absolute;left:-4px;top:-22px;font:700 72px/1 Fraunces,Georgia,serif;color:#47C98A}
+.tg .who{display:flex;align-items:center;gap:12px;font:500 13.5px/1.35 Inter;color:#4b5a76}
+.tg .who b{display:block;color:#101C35;font:700 15px "Plus Jakarta Sans"}
+.tg .who i{width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden;display:block}
+.tg .who i svg{display:block}
+.tg .cta{background:#101C35;color:#fff;justify-content:center;padding:34px;gap:16px;text-decoration:none}
+.tg .cta h3{font:700 30px/1.1 Fraunces,Georgia,serif;margin:0}
+.tg .cta p{margin:0;opacity:.8}.tg .cta em{font-style:normal;align-self:flex-start;background:#47C98A;color:#101C35;padding:12px 20px;border-radius:99px;font:700 15px Inter}
+.arr{display:flex;gap:8px}.arr button{width:52px;height:52px;border-radius:50%;border:1.5px solid #101C35;background:none;color:#101C35;cursor:pointer;font-size:20px}
+</style>
+<section id="voices" class="band" data-noi18n><div class="wrap">
+ <div class="th rv"><div><span class="kick" style="background:#fff" data-v="kick"></span><h2 class="serif" style="margin-top:18px;font-weight:700" data-v="h"></h2></div><div class="arr"><button data-d="-1" aria-label="&larr;">&larr;</button><button data-d="1" aria-label="&rarr;">&rarr;</button></div></div>
+ <div class="tg" id="tg"></div>
+ <p class="note" style="color:#2d5a47;margin-top:14px" data-v="note"></p>
+</div></section>
+
+<style>
+.nw{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px;scrollbar-width:thin}
+.nc{flex:0 0 min(360px,82%);scroll-snap-align:start;border-radius:34px;overflow:hidden;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .4s}
+.nc:hover{transform:translateY(-6px)}
+.nc .ph{border-radius:0;aspect-ratio:16/10}
+.nc div.t{padding:22px}.nc em{font:600 13px Inter;font-style:normal;color:var(--blue)}
+.nc h3{font-size:21px;font-weight:800;margin:8px 0}.nc p{font-size:15px;color:var(--soft)}
+</style>
+<section id="news" class="band"><div class="wrap">
+ <div class="th rv"><div><span class="kick">Yangiliklar</span><h2 style="margin-top:18px">Maktabda nimalar bo'lyapti</h2></div><div class="arr" id="na"><button data-d="-1" aria-label="Oldingi" style="border-color:var(--ink);color:var(--ink)">←</button><button data-d="1" aria-label="Keyingi" style="border-color:var(--ink);color:var(--ink)">→</button></div></div>
+ <div class="nw" id="nw"></div>
+</div></section>
+
+<style>
+footer{background:var(--navy);color:#c9d3ea;border-radius:var(--r) var(--r) 0 0;padding:clamp(60px,8vw,100px) 0 30px}
+.fb{font:800 clamp(44px,9vw,128px)/.95 "Plus Jakarta Sans";color:#fff;letter-spacing:-.04em;margin-bottom:56px}
+.fb span{color:var(--orange)}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+.ft h4{color:#fff;font:700 16px "Plus Jakarta Sans";margin:0 0 14px}
+.ft a{display:block;text-decoration:none;padding:4px 0;transition:color .3s}.ft a:hover{color:var(--mint)}
+.so{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.so a{border:1.5px solid #ffffff2e;border-radius:99px;padding:8px 14px;font-size:14px}
+.cp{border-top:1px solid #ffffff1a;margin-top:56px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px}
+@media(max-width:860px){.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ft{grid-template-columns:1fr}}
+</style>
+<footer id="contact"><div class="wrap">
+ <p class="fb rv">Keling, tanishamiz<span>.</span></p>
+ <div class="ft">
+  <div><a class="logo" href="#top" style="padding:0"><svg width="42" height="42" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DFA0"/><stop offset=".5" stop-color="#D9AE5B"/><stop offset="1" stop-color="#A9792A"/></linearGradient></defs><rect width="100" height="100" rx="28" fill="#101C35"/><g fill="url(#lgB)"><path d="M50 12 88 26 50 40 12 26z"/><path d="M31 33.5 50 40.5 69 33.5V43c-5.5 3.2-12 4.6-19 4.6S36.5 46.2 31 43z"/><path d="M16.5 27.5h3v19h-3z"/><path d="M14 46h8l-1 12h-6z"/></g><g fill="none" stroke="url(#lgB)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 47.5C31.5 52 30.5 61 34 67.5c1.6 3 3.6 5 4.8 8.3l.6 3.2h21.2l.6-3.2c1.2-3.3 3.2-5.3 4.8-8.3 3.5-6.5 2.5-15.5-3-20"/><path d="M46 78.5V56c0-3.2-4.6-3.8-5.4-.6-.5 2.1 1.3 4 3.6 3.6"/><path d="M54 78.5V56c0-3.2 4.6-3.8 5.4-.6.5 2.1-1.3 4-3.6 3.6"/></g><g fill="url(#lgB)"><rect x="39" y="81.5" width="22" height="4" rx="2"/><rect x="40.5" y="87.5" width="19" height="4" rx="2"/><rect x="44" y="93.2" width="12" height="3.6" rx="1.8"/></g></svg><span>Smart<small>xususiy maktabi</small></span></a>
+   <p style="margin-top:16px;max-width:24em">Shahrisabzdagi xususiy maktab: 1–11 sinflar, ingliz tilidagi ta'lim va xalqaro imtihonlarga tayyorgarlik.</p>
+   <div class="so"><a href="https://t.me/smart_Bobur">Telegram</a><a href="https://www.instagram.com/smartmaktab__official/">Instagram</a><a href="https://t.me/smartmaktabibot">Telegram bot</a></div></div>
+  <div><h4>Sahifalar</h4><a href="#about">Biz haqimizda</a><a href="#tour">3D kampus</a><a href="#programs">Dasturlar</a><a href="#admission">Qabul</a><a href="register.html">Ro'yxatdan o'tish</a><a href="#news">Yangiliklar</a></div>
+  <div><h4>Yo'nalishlar</h4><a href="#programs">IELTS va SAT</a><a href="#programs">Robototexnika</a><a href="#programs">IT</a><a href="#programs">Mental arifmetika</a><a href="#programs">Kids English</a></div>
+  <div><h4>Aloqa</h4>
+   <p>Shahrisabz shahri, Xotira maydoni ro'parasida</p>
+   <p style="margin-top:8px">Filial: Chorshanba chorrahasi, 1-bino (bozor tomonda)</p>
+   <a href="tel:+998950490032" style="margin-top:10px;color:#fff;font-weight:600">+998 95 049 00 32</a>
+   <a href="tel:+998883819454" style="color:#fff;font-weight:600">+998 88 381 94 54</a>
+   <a href="https://www.google.com/maps/search/?api=1&query=Xotira+maydoni+Shahrisabz" style="color:var(--mint)">Xaritada ochish →</a></div>
+ </div>
+ <div class="cp"><span>© 2026 Smart xususiy maktabi, Shahrisabz</span><span>Konsept dizayn · demo</span></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/campus.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ic={
+ cls:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',
+ lib:'<path d="M4 19V6a2 2 0 012-2h12v15H6a2 2 0 00-2 2zM8 8h6"/>',
+ spt:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ tec:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',
+ caf:'<path d="M4 11h14a4 4 0 01-4 4H8a4 4 0 01-4-4zM18 11h1a2 2 0 010 4h-1M8 3v4M12 3v4"/>',
+ ielts:'<path d="M12 15l-3 6 3-1.5 3 1.5-3-6"/><circle cx="12" cy="9" r="6"/>',
+ brain:'<path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 0V4a3 3 0 00-3 0zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 0"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/>',
+ abc:'<path d="M4 18l4-12 4 12M5.5 14h5M15 6h3a2.5 2.5 0 010 5h-3zM15 11h3.5a3 3 0 010 6H15z"/>',
+ arr:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const svg=(k,s=24,c='currentColor',w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const ph=(bg,k,label,col='#101C35')=>`<div class="ph" style="background:${bg};height:100%">${svg(k,72,col,1.3)}<small>${label}</small></div>`;
+
+/* windows of hero building + sun rays */
+let w='';for(let r=0;r<3;r++)for(let c=0;c<7;c++){if(r==2&&c==3)continue;const lit=Math.random()>.35;w+=`<rect x="${26+c*64}" y="${112+r*46}" width="44" height="30" rx="6" fill="${lit?'#FFE3A3':'#DCEBFF'}" opacity="${lit?1:.85}"/>`}
+$('#wins').innerHTML=w;
+$('#rays').innerHTML=Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2,l=i%2?150:260;return `<line x1="${1180+Math.cos(a)*60}" y1="${210+Math.sin(a)*60}" x2="${(1180+Math.cos(a)*l).toFixed(1)}" y2="${(210+Math.sin(a)*l).toFixed(1)}"/>`}).join('');
+
+/* marquee */
+const mq=['Ingliz tilida ta\'lim','IELTS','SAT','Robototexnika','IT','Tanqidiy fikrlash','Mental arifmetika','Kids English','1–11 sinf'];
+const mqs=mq.map(t=>`<span>${t}</span>`).join('');$('#mqi').innerHTML=mqs+mqs;
+
+/* programmes: editorial collage, stage rows, photo cards (own 3-language text) */
+const PT={
+ uz:{lead:"Biz ta'lim keng va qiziqarli bo'lishi kerak deb ishonamiz…",big:'<span class="l1">…shunda farzandingiz</span> o\'z <span class="mk">kelajagining</span> <span class="mk" style="--md:.8s">me\'mori</span> bo\'ladi.',kick:"Ta'lim dasturlari",h:'Har bir bosqich — <span class="mk">o\'z rangida</span>',sub:"Asosiy maktab dasturi va qo'shimcha yo'nalishlar maktabning rasmiy e'lonlariga asoslangan.",xh:'Qo\'shimcha <span class="mk">yo\'nalishlar</span>',xsub:"Kartaga olib boring — rasm jonlanadi. Suratlar maktabning rasmiy Telegram kanalidan.",
+  st:[['1–4 sinf','Boshlang\'ich <span class="mk">ta\'lim</span>',"Ingliz tilida mustahkam poydevor, mental arifmetika va bolalar uchun ingliz tili darslari.",['Kids English','Mental arifmetika','Shaxmat'],'Xalqaro olimpiadada'],
+      ['5–9 sinf','O\'rta <span class="mk">ta\'lim</span>',"AQSh tizimi asosida asosiy fanlar, tanqidiy fikrlash, robototexnika va IT.",['AQSh tizimi','Robototexnika','IT'],'Darsda'],
+      ['10–11 sinf','Yuqori <span class="mk">sinflar</span>',"Xorijiy universitetlarga tayyorgarlik: IELTS va SAT chuqurlashtirilgan dasturi.",['IELTS','SAT','Universitetga tayyorgarlik'],'Bitiruv kuni']],
+  x:[['IELTS',"Xalqaro ingliz tili imtihoniga tizimli tayyorgarlik."],['SAT',"AQSh universitetlariga kirish uchun tayyorgarlik."],['Tanqidiy fikrlash',"Muammoni tahlil qilish va asoslangan xulosa chiqarish."],['Robototexnika',"Robot yig'ish va dasturlash orqali muhandislik asoslari."],['IT',"Kompyuter savodxonligi va dasturlash."],['Mental arifmetika',"Tez hisoblash va diqqatni rivojlantirish."],['Kids English',"Kichik yoshdagilar uchun o'yinli ingliz tili."]]},
+ ru:{lead:'Мы верим, что учёба должна быть широкой и увлекательной…',big:'<span class="l1">…чтобы ваш ребёнок стал</span> <span class="mk">архитектором</span> <span class="mk" style="--md:.8s">своего будущего.</span>',kick:'Образовательные программы',h:'У каждой ступени — <span class="mk">свой цвет</span>',sub:'Основная программа и дополнительные направления — по официальным объявлениям школы.',xh:'Дополнительные <span class="mk">направления</span>',xsub:'Наведите на карточку — фото оживёт. Снимки из официального Telegram-канала школы.',
+  st:[['1–4 класс','Начальная <span class="mk">школа</span>','Прочная база английского, ментальная арифметика и английский для малышей.',['Kids English','Ментальная арифметика','Шахматы'],'На международной олимпиаде'],
+      ['5–9 класс','Средняя <span class="mk">школа</span>','Основные предметы по американской системе, критическое мышление, робототехника и IT.',['Система США','Робототехника','IT'],'На уроке'],
+      ['10–11 класс','Старшие <span class="mk">классы</span>','Подготовка к зарубежным вузам: углублённые IELTS и SAT.',['IELTS','SAT','Подготовка к вузу'],'Выпускной']],
+  x:[['IELTS','Системная подготовка к международному экзамену по английскому.'],['SAT','Подготовка к поступлению в университеты США.'],['Критическое мышление','Анализ проблем и обоснованные выводы.'],['Робототехника','Основы инженерии через сборку и программирование роботов.'],['IT','Компьютерная грамотность и программирование.'],['Ментальная арифметика','Быстрый счёт и развитие внимания.'],['Kids English','Английский в игровой форме для малышей.']]},
+ en:{lead:'We believe learning should be broad and exciting…',big:'<span class="l1">…so your child can become</span> the <span class="mk">architect</span> of their <span class="mk" style="--md:.8s">own future.</span>',kick:'Programmes',h:'Every stage — <span class="mk">its own colour</span>',sub:"The core curriculum and extra tracks are based on the school's official announcements.",xh:'Extra <span class="mk">tracks</span>',xsub:"Hover a card and the photo comes alive. Photos from the school's official Telegram channel.",
+  st:[['Grades 1–4','Primary <span class="mk">school</span>','A strong foundation in English, mental arithmetic and English classes for young children.',['Kids English','Mental arithmetic','Chess'],'At an international olympiad'],
+      ['Grades 5–9','Middle <span class="mk">school</span>','Core subjects on the US system, critical thinking, robotics and IT.',['US system','Robotics','IT'],'In class'],
+      ['Grades 10–11','Upper <span class="mk">school</span>','Preparation for universities abroad: in-depth IELTS and SAT.',['IELTS','SAT','University prep'],'Graduation day']],
+  x:[['IELTS','Structured preparation for the international English exam.'],['SAT','Preparation for admission to US universities.'],['Critical thinking','Analysing problems and drawing reasoned conclusions.'],['Robotics','Engineering basics through building and coding robots.'],['IT','Computer literacy and programming.'],['Mental arithmetic','Fast calculation and better focus.'],['Kids English','Playful English for young learners.']]}};
+const SC=[['#2EF2E2','img/bosqich-1.jpg','#C7F2DF'],['#7FB2FF','img/bosqich-2.jpg','#DCEBFF'],['#FFB27F','img/bosqich-3.jpg','#FF965C']];
+$('#stl').innerHTML=SC.map((c,i)=>`<article class="srow rv" style="--hl:${c[0]}"><figure class="sfig tilt"><img src="${c[1]}" alt="" loading="lazy"><span class="tag" data-s="${i}" data-k="4"></span></figure><div class="sbody"><span class="snum">0${i+1}</span><span class="g" data-s="${i}" data-k="0"></span><h3 class="serif" data-s="${i}" data-k="1"></h3><p data-s="${i}" data-k="2"></p><div class="chips" data-s="${i}" data-k="3"></div></div><svg class="lines" data-c="${c[0]}" data-n="26" data-w="360" data-h="240" ${i%2?'':'data-f="1"'} style="${i%2?'left':'right'}:-180px;bottom:-40px" aria-hidden="true"></svg></article>`).join('');
+const XP=[['img/dastur-ielts.jpg','ielts','#FF965C',1],['img/dastur-sat.jpg','abc','#2EF2E2'],['img/dastur-fikr.jpg','brain','#C7F2DF'],['img/dastur-robot.jpg','tec','#C7F2DF'],['img/dastur-it.jpg','cls','#DCEBFF'],['img/dastur-mental.jpg','calc','#FF965C'],['img/dastur-kids.jpg','abc','#DCEBFF']];
+$('#xg2').innerHTML=XP.map((x,i)=>`<article class="xp rv tilt ${x[0]?'ph2':'il'} ${x[3]?'w2':''}" tabindex="0" style="--hl:${x[2]};${x[0]?'':'--bg:'+x[2]};transition-delay:${(i%4)*.07}s">${x[0]?`<div class="bgi" style="background-image:url('${x[0]}')"></div>`:`<span class="ico">${svg(x[1],220,'#101C35',1)}</span>`}<span class="no">0${i+1}</span><span class="go">${svg('arr',20,'currentColor',2.2)}</span><h4 class="serif"><span data-x="${i}" data-k="0"></span></h4><p data-x="${i}" data-k="1"></p></article>`).join('');
+const pgFill=l=>{const T=PT[l]||PT.uz;$$('#programs [data-t]').forEach(e=>e.innerHTML=T[e.dataset.t]);
+ $$('#programs [data-s]').forEach(e=>{const v=T.st[e.dataset.s][e.dataset.k];e.innerHTML=Array.isArray(v)?v.map((t,j)=>`<span style="--i:${j}">${t}</span>`).join(''):v});
+ $$('#programs [data-x]').forEach(e=>e.textContent=T.x[e.dataset.x][e.dataset.k]);
+ $$('#programs .mk').forEach(m=>{if(m.closest('.in'))m.classList.add('in')})};
+pgFill((window.SmartI18n&&SmartI18n.lang)||'uz');
+document.addEventListener('smart:lang',e=>pgFill((e.detail&&e.detail.lang)||(window.SmartI18n&&SmartI18n.lang)||'uz'));
+
+/* life collage */
+const L=[['w2 h2','linear-gradient(140deg,#4263EB,#7f9bff)','cls','Darsda','#fff'],['','linear-gradient(140deg,#FF965C,#ffc29e)','lab','Sayohatlar'],['h2','linear-gradient(160deg,#C7F2DF,#8fdcb8)','spt','Tadbirlar'],['','#fff','lib','Xalqaro olimpiadalar'],['w2','linear-gradient(140deg,#101C35,#2b3f73)','tec','Bitiruv kechasi','#C7F2DF'],['','linear-gradient(140deg,#ffd9c2,#FF965C)','ielts','Sport yutuqlari']];
+$('#col').innerHTML=L.map((l,i)=>`<button class="ph rv ${l[0]}" data-img="hayot-${i+1}" data-i="${i}" style="background:${l[1]};border:0;padding:0" aria-label="Kattalashtirish: ${l[3]}">${svg(l[2],64,l[4]||'#101C35',1.3)}<small>${l[3]}</small></button>`).join('');
+$('#col').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const l=L[b.dataset.i];$('#lb').innerHTML=ph(l[1],l[2],l[3],l[4]);const bg=b.style.backgroundImage;if(bg&&bg!='none'){const p=$('#lb .ph');p.style.background=`#0b1428 center/contain no-repeat ${bg}`;p.querySelector('svg')?.remove()}$('#lb').classList.add('open')});
+$('#lb').addEventListener('click',()=>$('#lb').classList.remove('open'));
+
+/* admission journey */
+const J=[['So\'rov yuboring','Pastdagi formani to\'ldiring yoki @smartmaktabibot orqali yozing.'],['Maktabga tashrif','Qulay vaqtda maktabni ko\'rish uchun kelishib oling.'],['Qabul bo\'limi bilan suhbat','Farzandingiz sinfi va dasturlar haqida savollaringizga javob olasiz.'],['Hujjatlarni topshiring','Pasport, guvohnoma, tabel nusxalari, ariza va 3×4 rasm.'],['Sayohatni boshlang','Farzandingiz Smart oilasining bir qismiga aylanadi.']];
+$('#jr').innerHTML=J.map((j,i)=>`<button type="button" class="${i?'':'on'}"><i>${i+1}</i><div><b>${j[0]}</b><span>${j[1]}</span></div></button>`).join('');
+$('#jr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#jr button').forEach(x=>x.classList.toggle('on',x===b))});
+
+/* faq */
+const F=[['Qaysi sinflarga qabul bor?','1-sinfdan 11-sinfgacha barcha sinflarga qabul davom etmoqda.'],['Darslar qaysi tilda o\'tiladi?','Asosiy fanlar AQSh ta\'lim tizimi asosida ingliz tilida o\'qitiladi.'],['Qanday hujjatlar kerak?','Ota-onaning pasport nusxasi, bolaning tug\'ilganlik guvohnomasi nusxasi, ariza, tabel nusxasi va 3×4 rasm.'],['Ariza qanday topshiriladi?','Maktab kanalidagi Google Form orqali yoki @smartmaktabibot Telegram boti orqali.'],['Maktab formasi qanday?','O\'g\'il bolalar: qora shim va oq ko\'ylak. Qizlar: oq ustki kiyim va tizzadan pastgacha qora yubka. Umumiy jilet-kostyum o\'quv yili boshlangach tikiladi.'],['O\'qish narxi qancha?','Narxlar haqida +998 95 049 00 32 raqami orqali qabul bo\'limidan aniqlang.']];
+$('#fq').innerHTML=F.map(f=>`<details class="q"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* testimonials (empty, no invented quotes) */
+const VT={
+ uz:{kick:'Fikrlar',h:'Ota-onalarga mehr bilan',note:"So'zlar maktabning rasmiy Telegram kanalidan olingan. Ota-onalarning shaxsiy fikrlari faqat ularning roziligi bilan qo'shiladi.",src:'Smart maktabi jamoasi',cta:['Sizning fikringiz shu yerda bo\'lsin',"Farzandingiz Smart'da o'qiydimi? Fikringizni botga yuboring — roziligingiz bilan shu yerga qo'yamiz.",'@smartmaktabibot orqali yozish'],
+  c:[["Tashrif buyurgan ota-onalar va ustozlar bolalarning iste'dodidan quvonib, ularga omad tilab qoldirdilar.",'Navoiy va Bobur kechasi'],["Bizga yordam bergan butun jamoamizga va ishonch bildirgan ota-onalarga katta rahmat!",'Bitiruv'],["Farzandlarimiz sog'lom, bilimli va baxtli bo'lib ulg'ayishsin!",'Bayram tabrigi'],["Bo'lajak «genius kids»larni va ularning ustozlarini chin qalbimizdan tabriklaymiz.",'Markaziy Osiyo olimpiadasi'],["We can make them [our parents] proud by gaining highest score from IELTS. I love you all!",'Direktorning o\'quvchilarga so\'zi']],who:['Smart maktabi jamoasi','Smart maktabi jamoasi','Smart maktabi jamoasi','Smart maktabi jamoasi','Boburbek Tukhtaev, direktor']},
+ ru:{kick:'Отзывы',h:'С любовью к родителям',note:'Слова взяты из официального Telegram-канала школы. Личные отзывы родителей добавляются только с их согласия.',src:'Команда школы Smart',cta:['Пусть здесь будет ваш отзыв','Ваш ребёнок учится в Smart? Отправьте отзыв боту — с вашего согласия мы разместим его здесь.','Написать через @smartmaktabibot'],
+  c:[['Пришедшие родители и учителя радовались талантам детей и пожелали им удачи.','Вечер Навои и Бабура'],['Огромное спасибо всей нашей команде и родителям, которые нам доверились!','Выпускной'],['Пусть наши дети растут здоровыми, знающими и счастливыми!','Праздничное поздравление'],['От всего сердца поздравляем будущих «genius kids» и их учителей.','Олимпиада Центральной Азии'],['We can make them [our parents] proud by gaining highest score from IELTS. I love you all!','Слова директора ученикам']],who:['Команда школы Smart','Команда школы Smart','Команда школы Smart','Команда школы Smart','Бобурбек Тухтаев, директор']},
+ en:{kick:'Voices',h:'With love to our parents',note:"These words come from the school's official Telegram channel. Parents' own reviews are added only with their consent.",src:'Smart school team',cta:['Your words could be here','Does your child study at Smart? Send your feedback to the bot — with your consent we will add it here.','Write via @smartmaktabibot'],
+  c:[['Visiting parents and teachers were delighted by the children\'s talent and wished them luck.','Navoi & Babur evening'],['A huge thank-you to our whole team and to the parents who trusted us!','Graduation'],['May our children grow up healthy, knowledgeable and happy!','Holiday greeting'],['From the bottom of our hearts we congratulate our future "genius kids" and their teachers.','Central Asian olympiad'],['We can make them [our parents] proud by gaining highest score from IELTS. I love you all!',"The director's words to students"]],who:['Smart school team','Smart school team','Smart school team','Smart school team','Boburbek Tukhtaev, director']}};
+const VD=['14.02.2025','16.07.2024','27.05.2026','05.01.2026','19.10.2021'];
+const vFill=l=>{const T=VT[l]||VT.uz;$$('#voices [data-v]').forEach(e=>e.textContent=T[e.dataset.v]);
+ const ic=document.querySelector('.logo svg').outerHTML.replace(/width="\d+" height="\d+"/,'width="40" height="40"');
+ $('#tg').innerHTML=T.c.map((c,i)=>`<article><figure><img src="img/fikr-${i+1}.jpg" alt="" loading="lazy"><span>${c[1]}</span></figure><div class="qb"><q>${c[0]}</q><div class="who"><i>${ic}</i><div><b>${T.who[i]}</b>Telegram · ${VD[i]}</div></div></div></article>`).join('')+`<a class="cta" href="https://t.me/smartmaktabibot" target="_blank" rel="noopener" style="flex:0 0 min(360px,84%);scroll-snap-align:start;border-radius:34px;display:flex;flex-direction:column"><h3>${T.cta[0]}</h3><p>${T.cta[1]}</p><em>${T.cta[2]} →</em></a>`};
+vFill((window.SmartI18n&&SmartI18n.lang)||'uz');
+document.addEventListener('smart:lang',e=>vFill((e.detail&&e.detail.lang)||(window.SmartI18n&&SmartI18n.lang)||'uz'));
+
+/* news (from official channel) */
+const N=[['Qabul','Barcha sinflarga qabul davom etmoqda','1–11 sinflar uchun hujjatlar Google Form yoki bot orqali qabul qilinadi.','#C7F2DF','cls'],['Yutuq','Markaziy Osiyo olimpiadasida 1-o\'rinlar','Boshlang\'ich sinf o\'quvchilarimiz Markaziy Osiyo davlatlari olimpiadasidan oliy va 1-o\'rinlar bilan qaytishdi.','#C7F2DF','ielts','osiyo'],['Yutuq','7-sinf o\'quvchisi IELTS\'dan 8.0 oldi','Natija uchun Dubayga sayohat va almashinuv dasturi yutildi.','#FF965C','ielts'],['Imtihonlar','IDP va British Council IELTS imtihonlari','Maktab ma\'lumotiga ko\'ra, viloyatda bu imtihonlar Smart\'da o\'tkaziladi.','#DCEBFF','abc'],['Ish o\'rinlari','Jamoamizga qo\'shiling','Psixolog, kutubxonachi, boshlang\'ich sinf, rus tili, mental arifmetika, gimnastika va karate o\'qituvchilari kerak.','#C7F2DF','brain'],['Ochiq eshiklar','Ochiq eshiklar kuni','Sana maktabning Telegram kanalida e\'lon qilinadi.','#FF965C','lib'],['Olimpiada','TIMO: 1 oltin, 4 kumush, 2 bronza','Turk xalqaro matematika olimpiadasida o\'quvchilarimiz yana 5 ta faxriy yorliq olishdi.','#DCEBFF','calc','timo']];
+$('#nw').innerHTML=N.map(n=>`<article class="nc rv"><div class="ph" data-img="yangilik-${n[5]||n[4]}" style="background:${n[3]}">${svg(n[4],60,'#101C35',1.3)}</div><div class="t"><em>${n[0]}</em><h3>${n[1]}</h3><p>${n[2]}</p></div></article>`).join('');
+const slide=(box,d)=>{const c=box.firstElementChild;box.scrollBy({left:d*(c?c.offsetWidth+16:300),behavior:RM?'auto':'smooth'})};
+$$('#voices .arr button').forEach(b=>b.onclick=()=>slide($('#tg'),+b.dataset.d));
+$$('#na button').forEach(b=>b.onclick=()=>slide($('#nw'),+b.dataset.d));
+[$('#tg'),$('#nw')].forEach(b=>{b.tabIndex=0;b.addEventListener('keydown',e=>{if(e.key=='ArrowRight')slide(b,1);if(e.key=='ArrowLeft')slide(b,-1)})});
+
+/* neon line art bundles */
+$$('svg.lines').forEach(sv=>{const c=sv.dataset.c,n=+sv.dataset.n,W=+sv.dataset.w,H=+sv.dataset.h,f=sv.dataset.f;sv.setAttribute('width',W);sv.setAttribute('height',H);let d='';
+ for(let i=0;i<n;i++){const k=i/(n-1),y0=H*(.1+k*.8),cx=W*(.3+k*.3),cy=f?H*(1-k*.9):H*k*.15,ex=W*(.5+k*.5),ey=f?H*.02:H*.98;d+=`<path pathLength="1" stroke="${c}" style="transition-delay:${i*22}ms" d="M0 ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`}
+ sv.innerHTML=d;sv.classList.add('rv')});
+/* word-by-word assembling headlines */
+$$('h2,.fb').forEach(h=>{if(h.closest('#top,#programs'))return;const html=h.innerHTML;if(/<(?!span|\/span)/.test(html))return;
+ const words=h.textContent.trim().split(/\s+/);const dot=h.classList.contains('fb');
+h.dataset.src=h.textContent.trim();
+ h.innerHTML=words.map((w,i)=>`<span class="w" style="--i:${i};--x:${(Math.random()*160-80)|0}px;--y:${(Math.random()*90-45)|0}px;--r:${(Math.random()*30-15)|0}deg">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ')+(dot?'':'');
+ if(dot)h.innerHTML=h.innerHTML.replace(/\.<\/span>$/,'<span style="color:var(--orange)">.</span></span>');
+ h.classList.add('wa','rv')});
+/* photos: drop files into img/ and they replace the illustrations */
+$$('[data-img]').forEach(el=>{const im=new Image();im.onload=()=>{el.style.background=`center/cover no-repeat url("${im.src}")`;el.style.opacity=1;el.querySelector('svg')?.remove();if(!el.closest('#col'))el.querySelector('small')?.remove()};im.src='img/'+el.dataset.img+'.jpg'});
+/* preloader */
+const pre=$('#pre');const hv=$('#hv');const hide=()=>{if(pre.classList.contains('out'))return;pre.classList.add('out');$('#top').classList.add('go');setTimeout(()=>hv.style.transition='clip-path .2s linear',1600)};addEventListener('load',()=>setTimeout(hide,RM?0:500));setTimeout(hide,2500);
+
+/* nav, menu, progress, parallax */
+const prog=$('#prog');
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;if(!RM&&$('#top').classList.contains('go')){const p=Math.min(1,y/innerHeight);hv.style.setProperty('--ci',`${(p*6).toFixed(2)}vh ${(p*5).toFixed(2)}vw`);hv.style.setProperty('--cr',`${(p*48).toFixed(1)}px`)}prog.style.transform=`scaleX(${h>0?y/h:0})`;
+ if(!RM){$$('.par').forEach(p=>{const r=p.parentElement.getBoundingClientRect();p.style.translate=`0 ${(r.top+r.height/2-innerHeight/2)*+p.dataset.s}px`});
+ $$('#scene [data-d]').forEach(g=>g.style.transform=`translateY(${y*+g.dataset.d*-1}px)`)}};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const menu=$('#menu'),bur=$('#burger');
+const setMenu=o=>{document.body.classList.toggle('mo',o);bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Menyuni yopish':'Menyuni ochish');menu.setAttribute('aria-hidden',!o);if(o)setTimeout(()=>menu.querySelector('a')?.focus({preventScroll:true}),500)};
+bur.onclick=()=>setMenu(!document.body.classList.contains('mo'));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key=='Escape'){setMenu(false);$('#lb').classList.remove('open');$('#panel').classList.remove('open')}});
+
+/* reveal + counters */
+const count=el=>{const n=+el.dataset.n,d=+(el.dataset.d||0),p=el.dataset.p||'';if(RM){el.textContent=n.toFixed(d)+p;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(d)+p;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');en.target.querySelectorAll('[data-n]:not(svg)').forEach(count);io.unobserve(en.target)}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+/* magnetic buttons + tilt (fine pointers only) */
+if(!RM&&matchMedia('(pointer:fine)').matches){
+ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+ $$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+}
+
+/* ===== 3D campus ===== */
+const CC=window.createCampus,R=CC?CC.rooms():[],PL=CC?CC.plan:[];
+const ink=r=>(r.c=='#4263EB')?'#fff':'#101C35';
+let api=null,curId=null,curF=0;
+const FT=['Bino','Kirish va qabulxona','Dars xonalari','Dars xonalari va sport zali','Kovorking'];const SN={it:'IT',english:'Ingliz tili',mother:'Ona tili',sat:'SAT',math:'Matematika',lecture:"Ma'ruza",reception:'Qabulxona',gym:'Sport zali',cowork:'Kovorking'};const fName=n=>n?n+'-qavat':'Bino';
+const drawFloorUI=()=>{
+ $('#fls').innerHTML=[0,1,2,3,4].map(n=>`<button role="tab" aria-selected="${n==curF}" class="${n==curF?'on':''}" data-f="${n}">${n?n:'Bino'}</button>`).join('');
+ $('#rooms').innerHTML=(curF?`<button data-f="0">← Bino</button>`:'')+(curF?R.filter(r=>r.floor==curF).map(r=>`<button data-r="${r.id}" class="${r.id==curId?'on':''}">${r.n} · ${r.no}</button>`).join(''):[1,2,3,4].map(n=>`<button data-f="${n}">${n}-qavat · ${FT[n]}</button>`).join(''));
+ $('#thint').textContent=curF?`${curF}-qavat: ${FT[curF]}`:'Binoga yoki qavatga bosing';
+ if(!curF){$('#mmt').textContent='Qavatlar';$('#mmap').innerHTML=[4,3,2,1].map((n,i)=>`<g data-f="${n}" style="cursor:pointer"><rect x="20" y="${18+i*42}" width="160" height="34" rx="8" fill="#ffffff1a" stroke="#fff" stroke-opacity=".3"/><text x="100" y="${40+i*42}" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#fff">${n} · ${FT[n]}</text></g>`).join('');return}
+ $('#mmt').textContent=`${curF}-qavat · ${FT[curF]}`;
+ $('#mmap').innerHTML='<rect x="0" y="0" width="200" height="200" rx="10" fill="#ffffff14" stroke="#fff" stroke-opacity=".4"/>'+R.filter(r=>r.floor==curF).map(r=>{const[x,y,w,h]=r.px.map(v=>v/2);const on=r.id==curId;return `<g data-r="${r.id}" style="cursor:pointer"><rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" rx="3" fill="${r.c}" fill-opacity="${on?1:.4}" stroke="#fff" stroke-opacity="${on?1:.3}"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-family="Inter" font-size="${w>60?9:7}" font-weight="600" fill="${on?ink(r):'#fff'}" pointer-events="none">${(SN[r.type]||r.n)}</text></g>`}).join('');
+};
+const panel=$('#panel');
+const show=r=>{curId=r?r.id:null;if(r)curF=r.floor;drawFloorUI();if(!r){panel.classList.remove('open');return}
+ const list=R,i=list.indexOf(r);
+ $('#pc').innerHTML=`<div class="ph" style="background:${r.c}">${svg(r.k,64,ink(r),1.3)}<small>Foto/360° joyi: ${r.n}</small></div><p style="font:600 13px Inter;color:#4a5672">Xona ${r.no} · ${r.floor}-qavat</p><h3>${r.n}</h3><p>${r.d}</p><ul>${r.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pn"><button type="button" data-g="${list[(i+list.length-1)%list.length].id}">← Oldingi</button><button type="button" data-g="${list[(i+1)%list.length].id}">Keyingi →</button></div>`;
+ const ph=$('#pc .ph'),im=new Image();im.onload=()=>{ph.style.background=`center/cover url("${im.src}")`;ph.querySelector('svg')?.remove();ph.querySelector('small')?.remove()};im.src='img/xona-'+r.no+'.jpg';
+ panel.classList.add('open')};
+let go=id=>show(R.find(x=>x.id==id)||null);
+let setF=n=>{curF=n;curId=null;panel.classList.remove('open');drawFloorUI()};
+const onPick=e=>{const b=e.target.closest('[data-r],[data-f],[data-g]');if(!b)return;if(b.dataset.r)go(b.dataset.r);else if(b.dataset.g)go(b.dataset.g);else setF(+b.dataset.f)};
+['#pc','#rooms','#mmap','#fls'].forEach(s=>$(s).addEventListener('click',onPick));
+$('#px').onclick=()=>{api?api.reset():null;curId=null;panel.classList.remove('open');drawFloorUI()};
+drawFloorUI();
+const init3d=()=>{
+ const tv=$('#tv'),fail=()=>{$('#fb').style.display='grid';$('#c3').style.display='none';$('#ld').classList.add('out')};
+ if(!window.THREE||!CC)return fail();
+ try{
+  api=CC({THREE,OrbitControls:THREE.OrbitControls,canvas:$('#c3'),container:tv,rooms:R,reducedMotion:RM,
+   hotspots:r=>{const b=document.createElement('button');b.className='hp';b.innerHTML=`<i style="background:${r.c};color:${r.c=='#4263EB'?'#4263EB':'#101C35'}">${svg(r.k,16,ink(r),2.4)}</i><span>${r.n}</span>`;$('#hs').appendChild(b);return b},
+   onSelect:r=>{if(r)show(r);else{curId=null;panel.classList.remove('open');drawFloorUI()}},
+   onFloor:n=>{curF=n;drawFloorUI()},
+   onReady:()=>$('#ld').classList.add('out'),
+   onTour:t=>{$('#tbar').classList.toggle('on',t.on);$('#t-tour span').textContent=t.on?'To\'xtatish':'Turni boshlash';$('#t-tour svg').innerHTML=t.on?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';$('#t-cnt').textContent=`${t.i+1} / ${t.n}`;$('#t-p').style.width=((t.p||0)*100)+'%'}});
+  go=id=>api.go(id);setF=n=>{panel.classList.remove('open');api.setFloor(n)};
+  const rl=()=>window.SmartI18n&&SmartI18n.lang!='uz'&&api.relabel(SmartI18n.t);rl();document.addEventListener('smart:lang',()=>api.relabel(s=>window.SmartI18n?SmartI18n.t(s):s));
+ }catch(e){console.error(e);fail()}
+};
+$('#t-tour').onclick=()=>{if(!api)return;api.tour.on?api.tour.stop():api.tour.start()};
+$('#t-next').onclick=()=>api&&api.tour.next();$('#t-prev').onclick=()=>api&&api.tour.prev();
+$('#t-in').onclick=()=>api&&api.zoom(.75);$('#t-out').onclick=()=>api&&api.zoom(1.33);$('#t-home').onclick=()=>{api?api.setFloor(0):setF(0)};
+$('#t-night').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!='true';e.currentTarget.setAttribute('aria-pressed',on);$('#tv').classList.toggle('night',on);api&&api.setNight(on)};
+$('#t-fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#tv').requestFullscreen()}catch(_){ }};
+const tio=new IntersectionObserver(e=>{if(e[0].isIntersecting){tio.disconnect();init3d()}},{rootMargin:'300px'});tio.observe($('#tv'));
+}
+</script>
+
+</body>
+</html>

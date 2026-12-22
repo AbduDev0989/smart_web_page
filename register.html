@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="smart:endpoint" content="/api/register">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ro'yxatdan o'tish — Smart maktabi</title>
+<meta name="claude:search" content="Multi-step online admission registration page for a private school in Shahrisabz. Parents fill in their details, the student's details and interests, attach document copies, pick a school visit slot and review before submitting. Off-white page with a navy side panel, neon line art and a progress bar, like a modern school application portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#101C35;--blue:#4263EB;--sky:#DCEBFF;--mint:#C7F2DF;--orange:#FF965C;--bg:light-dark(#F5F7FC,#0b1222);--paper:light-dark(#fff,#16213d);--ink:light-dark(#101C35,#EEF2FB);--soft:light-dark(#56617b,#a9b4cc);--line:light-dark(#e2e4ea,#2a365a);--field:light-dark(#F5F7FC,#0f1a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:radial-gradient(38vmax 32vmax at 18% 22%,light-dark(#4263eb47,#4263eb40),transparent 70%),radial-gradient(34vmax 30vmax at 82% 18%,light-dark(#a8ecd0d9,#c7f2df1f),transparent 70%),radial-gradient(36vmax 30vmax at 70% 82%,light-dark(#ff965c52,#ff965c26),transparent 70%),radial-gradient(30vmax 26vmax at 22% 85%,light-dark(#dcebffcc,#4263eb1f),transparent 70%);filter:blur(20px);animation:aur 28s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .11 0 0 0 0 .21 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes aur{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4vmax,-3vmax) rotate(8deg)}100%{transform:translate(-3vmax,4vmax) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="js/i18n.js"></script>
+</head>
+<body>
+
+<style>
+.demo{background:var(--orange);color:var(--navy);text-align:center;font:600 13px/1.4 Inter;padding:7px 12px}
+.shell{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);min-height:calc(100svh - 34px)}
+aside{background:var(--navy);color:#fff;position:sticky;top:0;height:100svh;padding:28px clamp(20px,3vw,44px);display:flex;flex-direction:column;gap:28px;overflow:hidden}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:800 21px "Plus Jakarta Sans"}
+.logo small{display:block;font:500 12px Inter;opacity:.7}
+aside h1{font:400 clamp(44px,5vw,72px)/.95 Anton,"Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:0;position:relative;z-index:1}
+aside h1 span{display:block;-webkit-text-stroke:1.5px #fff;color:transparent}
+.sl{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:relative;z-index:1}
+.sl li{display:flex;align-items:center;gap:14px;padding:10px 0;color:#8d9abb;font-weight:600;transition:color .4s}
+.sl li i{width:34px;height:34px;border-radius:50%;border:1.5px solid #ffffff33;display:grid;place-items:center;font:700 14px "Plus Jakarta Sans";font-style:normal;flex:none;transition:.4s}
+.sl li.on{color:#fff}.sl li.on i{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.sl li.done{color:#c9d3ea}.sl li.done i{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.ct{margin-top:auto;font-size:14px;color:#c9d3ea;position:relative;z-index:1}
+.ct a{color:#fff;font-weight:600;text-decoration:none}
+.lines{position:absolute;pointer-events:none;overflow:visible}
+.lines path{fill:none;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.4s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.badge{position:absolute;right:-30px;bottom:110px;width:150px;height:150px;z-index:0;opacity:.9}
+.badge .rt{animation:spin 18s linear infinite;transform-origin:75px 75px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:960px){.shell{grid-template-columns:1fr}aside{position:relative;height:auto;padding-bottom:30px}.sl{display:none}.badge{bottom:auto;top:20px;width:110px;height:110px;right:-10px}.ct{display:none}}
+</style>
+<div class="demo">Konsept dizayn — demo versiya, rasmiy sayt emas.</div>
+<div class="shell">
+<aside>
+ <svg class="lines" id="la" width="520" height="420" style="left:-60px;top:120px" aria-hidden="true"></svg>
+ <a class="logo" href="index.html"><svg width="42" height="42" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DFA0"/><stop offset=".5" stop-color="#D9AE5B"/><stop offset="1" stop-color="#A9792A"/></linearGradient></defs><rect width="100" height="100" rx="28" fill="#101C35"/><g fill="url(#lgC)"><path d="M50 12 88 26 50 40 12 26z"/><path d="M31 33.5 50 40.5 69 33.5V43c-5.5 3.2-12 4.6-19 4.6S36.5 46.2 31 43z"/><path d="M16.5 27.5h3v19h-3z"/><path d="M14 46h8l-1 12h-6z"/></g><g fill="none" stroke="url(#lgC)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 47.5C31.5 52 30.5 61 34 67.5c1.6 3 3.6 5 4.8 8.3l.6 3.2h21.2l.6-3.2c1.2-3.3 3.2-5.3 4.8-8.3 3.5-6.5 2.5-15.5-3-20"/><path d="M46 78.5V56c0-3.2-4.6-3.8-5.4-.6-.5 2.1 1.3 4 3.6 3.6"/><path d="M54 78.5V56c0-3.2 4.6-3.8 5.4-.6.5 2.1-1.3 4-3.6 3.6"/></g><g fill="url(#lgC)"><rect x="39" y="81.5" width="22" height="4" rx="2"/><rect x="40.5" y="87.5" width="19" height="4" rx="2"/><rect x="44" y="93.2" width="12" height="3.6" rx="1.8"/></g></svg><span>Smart<small>xususiy maktabi · Shahrisabz</small></span></a>
+ <h1>Qabul<span>2026–2027</span></h1>
+ <ol class="sl" id="sl"></ol>
+ <svg class="badge" viewBox="0 0 150 150" aria-hidden="true"><path d="M75 4c6 0 9 6 14 7s11-3 16 0 4 10 8 14 11 3 14 8-3 11-1 16 9 8 9 14-6 9-7 14 3 11 0 16-10 4-14 8-3 11-8 14-11-3-16-1-8 9-14 9-9-6-14-7-11 3-16 0-4-10-8-14-11-3-14-8 3-11 1-16-9-8-9-14 6-9 7-14-3-11 0-16 10-4 14-8 3-11 8-14 11 3 16 1 8-9 14-9z" fill="#4263EB"/><defs><path id="cp" d="M75 75m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><g class="rt"><text font-family="Inter" font-weight="600" font-size="11" letter-spacing="2" fill="#C7F2DF"><textPath href="#cp">QABUL OCHIQ · 1–11 SINF · SMART ·</textPath></text></g><path d="M62 88l26-26M66 62h22v22" stroke="#FF965C" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+ <div class="ct">Savollar bo'lsa:<br><a href="tel:+998950490032">+998 95 049 00 32</a> · <a href="https://t.me/smartmaktabibot">@smartmaktabibot</a><br>Shahrisabz, Xotira maydoni ro'parasida</div>
+</aside>
+
+<style>
+main{padding:clamp(24px,4vw,64px) clamp(16px,4vw,72px) 80px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:820px;margin:0 auto 22px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--soft);min-height:44px}
+.cnt{font:600 14px Inter;color:var(--soft)}
+.lng{display:inline-flex;gap:2px;padding:4px;border-radius:99px;background:var(--paper);border:1px solid var(--line)}
+.lng button{min-width:42px;height:38px;border-radius:99px;border:0;background:none;color:var(--ink);font:700 13px Inter;cursor:pointer}
+.lng button.on{background:var(--navy);color:#fff}
+.bar{max-width:820px;margin:0 auto 26px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:9px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.card{max-width:820px;margin:0 auto;background:var(--paper);border-radius:40px;padding:clamp(24px,4vw,52px);box-shadow:0 30px 80px -50px #101c3566;position:relative;overflow:hidden}
+.step{display:none}.step.on{display:block;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+.step h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.step h2 .w{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s;transition-delay:calc(var(--i)*70ms)}
+.step.on h2.go .w{opacity:1;transform:none}
+.sub{color:var(--soft);margin:10px 0 28px;max-width:38em}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f2{grid-column:1/-1}
+label.fl{display:grid;gap:7px;font:600 14px Inter}
+label.fl em{font-style:normal;color:var(--orange)}
+.fl input,.fl select,.fl textarea{width:100%;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;min-height:52px;transition:border .3s,box-shadow .3s}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px #4263eb26}
+.fl [aria-invalid=true]{border-color:#e8590c}
+.err{font:500 13px Inter;color:#e8590c;min-height:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.chips label{cursor:pointer}
+.seg input,.chips input,.slots input{position:absolute;opacity:0;pointer-events:none}
+.seg span,.chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;transition:.3s;background:var(--field)}
+.seg input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input:checked+span{background:var(--mint);color:#101C35;border-color:#7fd3ac}
+.seg input:focus-visible+span,.chips input:focus-visible+span,.slots input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.gr label{display:grid}.gr span{justify-content:center;padding:0;width:100%}
+@media(max-width:600px){.g{grid-template-columns:1fr}.gr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main>
+ <div class="top"><a class="back" href="index.html">← Bosh sahifaga</a><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="cnt" id="cnt">1 / 5 qadam</span><div class="lng" role="group" aria-label="Til / Язык / Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div></div></div>
+ <div class="bar"><b id="bar"></b></div>
+ <form class="card" id="reg" novalidate>
+  <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <svg class="lines" id="lb" width="360" height="260" style="right:-80px;top:-60px;opacity:.55" aria-hidden="true"></svg>
+
+  <section class="step on" data-t="Ota-ona">
+   <h2>Ota-ona ma'lumotlari</h2>
+   <p class="sub">Qabul bo'limi siz bilan shu ma'lumotlar orqali bog'lanadi.</p>
+   <div class="g">
+    <label class="fl f2"><span>Familiya, ism, sharif  <em>*</em></span><input id="p-name" autocomplete="name" required></label>
+    <div class="f2"><span style="font:600 14px Inter">Kim sifatida <em style="font-style:normal;color:var(--orange)">*</em></span><div class="seg" style="margin-top:8px"><label><input type="radio" name="rel" id="r-ota" value="Ota" checked><span>Ota</span></label><label><input type="radio" name="rel" id="r-ona" value="Ona"><span>Ona</span></label><label><input type="radio" name="rel" id="r-vasiy" value="Vasiy"><span>Vasiy</span></label></div></div>
+    <label class="fl"><span>Telefon  <em>*</em></span><input id="p-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></label>
+    <label class="fl">Qo'shimcha telefon<input id="p-phone2" type="tel" inputmode="tel" placeholder="+998 __ ___ __ __"></label>
+    <label class="fl">Email<input id="p-email" type="email" autocomplete="email" placeholder="ixtiyoriy"></label>
+    <label class="fl">Telegram username<input id="p-tg" placeholder="@username"></label>
+    <label class="fl f2"><span>Yashash manzili (mahalla, ko'cha)  <em>*</em></span><input id="p-addr" autocomplete="street-address" required></label>
+   </div>
+  </section>
+
+  <section class="step" data-t="O'quvchi">
+   <h2>O'quvchi haqida</h2>
+   <p class="sub">Farzandingizni yaxshiroq tanishimiz uchun.</p>
+   <div class="g">
+    <label class="fl"><span>Familiya va ism  <em>*</em></span><input id="s-name" required></label>
+    <label class="fl"><span>Tug'ilgan sana  <em>*</em></span><input id="s-dob" type="date" required></label>
+    <div class="f2"><span style="font:600 14px Inter">Jinsi</span><div class="seg" style="margin-top:8px"><label><input type="radio" name="sex" id="x-m" value="O'g'il" checked><span>O'g'il bola</span></label><label><input type="radio" name="sex" id="x-f" value="Qiz"><span>Qiz bola</span></label></div></div>
+    <div class="f2"><span style="font:600 14px Inter">Qaysi sinfga <em style="font-style:normal;color:var(--orange)">*</em></span><div class="seg gr" id="grades" style="margin-top:8px"></div><p class="err" id="e-grade"></p></div>
+    <label class="fl">Hozirgi maktabi<input id="s-school" placeholder="masalan, 12-maktab"></label>
+    <label class="fl">Ingliz tili darajasi<select id="s-eng"><option>Boshlang'ich</option><option>O'rta</option><option>Yaxshi</option><option>IELTS sertifikati bor</option></select></label>
+    <div class="f2"><span style="font:600 14px Inter">Qiziqishlari (bir nechtasini tanlang)</span><div class="chips" id="ints" style="margin-top:8px"></div></div>
+   </div>
+  </section>
+
+  <style>
+  .ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .up{position:relative;border:1.5px dashed var(--line);border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center;background:var(--field);transition:.3s;cursor:pointer;min-height:92px}
+  .up:hover,.up.drag{border-color:var(--blue);background:light-dark(#eef3ff,#16244a)}
+  .up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .up i{width:56px;height:56px;border-radius:16px;background:var(--sky);display:grid;place-items:center;flex:none;overflow:hidden;color:#101C35}
+  .up i img{width:100%;height:100%;object-fit:cover}
+  .up b{display:block;font:700 15px "Plus Jakarta Sans"}.up small{color:var(--soft);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .up.ok{border-style:solid;border-color:#7fd3ac}.up.ok i{background:var(--mint)}
+  .up:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+  @media(max-width:600px){.ups{grid-template-columns:1fr}}
+  </style>
+  <section class="step" data-t="Hujjatlar">
+   <h2>Hujjatlar nusxalari</h2>
+   <p class="sub">Rasm yoki PDF yuklang. Hozir yuklash shart emas: hujjatlarni maktabga tashrif chog'ida ham olib kelsangiz bo'ladi.</p>
+   <div class="ups" id="ups"></div>
+   <label class="fl" style="margin-top:16px;display:flex;align-items:center;gap:12px;font-weight:500"><input type="checkbox" id="d-later" style="width:22px;height:22px;min-height:0;accent-color:var(--blue)"> Hujjatlarni tashrif kuni o'zim olib kelaman</label>
+   <p class="err" id="e-docs"></p>
+  </section>
+
+  <style>
+  .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+  .days button{flex:none;scroll-snap-align:start;width:78px;min-height:88px;border-radius:22px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;transition:.3s}
+  .days button small{font-size:12.5px;color:var(--soft)}.days button b{font:800 26px "Plus Jakarta Sans"}
+  .days button.on{background:var(--blue);color:#fff;border-color:var(--blue)}.days button.on small{color:#dbe3ff}
+  .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .slots label{position:relative;cursor:pointer}
+  .slots span{display:grid;place-items:center;min-height:50px;border-radius:16px;border:1.5px solid var(--line);font-weight:600;background:var(--field);transition:.3s}
+  .slots input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media(max-width:600px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <section class="step" data-t="Tashrif">
+   <h2>Maktabga tashrif vaqti</h2>
+   <p class="sub">Maktabni ko'rish va qabul bo'limi bilan suhbat uchun qulay kunni tanlang. Yakshanba dam olish kuni.</p>
+   <div class="days" id="days" role="listbox" aria-label="Tashrif kuni"></div>
+   <div class="slots" id="slots"></div>
+   <p class="err" id="e-visit"></p>
+   <label class="fl" style="margin-top:18px">Savol yoki izoh<textarea id="v-msg" rows="3" placeholder="Ixtiyoriy"></textarea></label>
+  </section>
+
+  <style>
+  .rev{display:grid;gap:12px}
+  .rb{border:1px solid var(--line);border-radius:24px;padding:18px 20px}
+  .rb header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .rb header b{font:800 17px "Plus Jakarta Sans"}
+  .rb header button{border:0;background:none;color:var(--blue);font-weight:600;cursor:pointer;min-height:40px}
+  .rb dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+  .rb dt{color:var(--soft)}.rb dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+  @media(max-width:520px){.rb dl{grid-template-columns:1fr}.rb dd{margin-bottom:6px}}
+  </style>
+  <section class="step" data-t="Tasdiqlash">
+   <h2>Tekshiring va yuboring</h2>
+   <p class="sub">Ma'lumotlarni yana bir bor ko'zdan kechiring.</p>
+   <div class="rev" id="rev"></div>
+   <label class="fl" style="margin-top:18px;display:flex;align-items:flex-start;gap:12px;font-weight:500"><input type="checkbox" id="agree" style="width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--blue);flex:none"> Kiritilgan ma'lumotlar to'g'ri ekanini tasdiqlayman va maktab ular orqali men bilan bog'lanishiga roziman.</label>
+   <p class="err" id="e-agree"></p>
+  </section>
+
+  <style>
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:99px;font:700 16px "Plus Jakarta Sans";border:0;cursor:pointer;text-decoration:none;transition:transform .3s,background .3s}
+  .btn:active{transform:scale(.97)}
+  .pri{background:var(--orange);color:#101C35;box-shadow:0 14px 30px -14px #ff965c}
+  .sec{background:none;color:var(--ink);border:1.5px solid var(--line)}
+  .sec[hidden]{display:none}
+  </style>
+  <div class="nav" id="nav"><button type="button" class="btn sec" id="prev" hidden>← Orqaga</button><button type="submit" class="btn pri" id="next" style="margin-left:auto">Davom etish →</button></div>
+ </form>
+
+ <style>
+ #done{display:none;max-width:820px;margin:0 auto;background:var(--navy);color:#fff;border-radius:40px;padding:clamp(28px,5vw,60px);position:relative;overflow:hidden}
+ #done.on{display:block;animation:in .8s cubic-bezier(.2,.8,.2,1)}
+ #done h2{font:400 clamp(44px,6vw,80px)/.95 Anton,sans-serif;text-transform:uppercase;letter-spacing:0}
+ .num{display:inline-block;margin:18px 0;padding:10px 18px;border-radius:16px;background:#ffffff14;font:700 20px "Plus Jakarta Sans";letter-spacing:.04em}
+ .conf{position:absolute;inset:0;pointer-events:none}
+ .conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s cubic-bezier(.2,.6,.4,1) forwards}
+ @keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+ </style>
+ <div id="done" role="status"></div>
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=$$('.step'),N=steps.length;let cur=0;
+
+/* line art in the style of thin neon bundles */
+const fan=(svg,col,n,w,h,flip)=>{let d='';for(let i=0;i<n;i++){const k=i/(n-1),y0=h*(.15+k*.7),cx=w*(.35+k*.25),cy=flip?h*(1-k):h*k*.2;d+=`<path pathLength="1" stroke="${col}" style="animation-delay:${i*25}ms" d="M0 ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${(w*(.55+k*.45)).toFixed(1)} ${(h*(flip?.05:.95)).toFixed(1)}"/>`}svg.innerHTML=d};
+fan($('#la'),'#4263EB',34,520,420,false);fan($('#lb'),'#C7F2DF',26,360,260,true);
+
+/* sidebar steps */
+$('#sl').innerHTML=steps.map((s,i)=>`<li><i>${i+1}</i>${s.dataset.t}</li>`).join('');
+
+/* word-assemble headings */
+steps.forEach(s=>{const h=s.querySelector('h2');h.dataset.src=h.textContent.trim();h.classList.add('wa');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i};--x:${(Math.random()*120-60)|0}px;--y:${(Math.random()*70-35)|0}px;--r:${(Math.random()*24-12)|0}deg">${w}</span>`).join(' ')});
+const playH=()=>{const h=steps[cur].querySelector('h2');h.classList.remove('go');void h.offsetWidth;requestAnimationFrame(()=>h.classList.add('go'))};
+
+/* grades, interests, uploads */
+$('#grades').innerHTML=Array.from({length:11},(_,i)=>`<label><input type="radio" name="grade" id="g-${i+1}" value="${i+1}-sinf"><span>${i+1}</span></label>`).join('');
+const INT=['IELTS','SAT','Robototexnika','IT','Mental arifmetika','Kids English','Tanqidiy fikrlash','Sport','San\'at'];
+$('#ints').innerHTML=INT.map((t,i)=>`<label><input type="checkbox" id="i-${i}" value="${t}"><span>${t}</span></label>`).join('');
+const DOC=[['passport','Ota-ona pasporti nusxasi'],['birth','Tug\'ilganlik guvohnomasi'],['tabel','Maktab tabeli nusxasi'],['photo','3×4 rasm']];
+const up=(k='')=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>`;
+$('#ups').innerHTML=DOC.map(d=>`<label class="up" id="u-${d[0]}"><input type="file" accept="image/*,.pdf" data-k="${d[0]}" aria-label="${d[1]}"><i>${up()}</i><span><b>${d[1]}</b><small>JPG, PNG yoki PDF · 10 MB gacha</small></span></label>`).join('');
+const files={};
+const setFile=(k,f)=>{const box=$('#u-'+k);if(!f)return;if(f.size>10*1024*1024||(f.type=='application/pdf'&&f.size>4*1024*1024)){box.querySelector('small').textContent=f.type=='application/pdf'?'PDF 4 MB dan katta':'Fayl 10 MB dan katta';return}
+ files[k]=f;box.classList.add('ok');box.querySelector('small').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';
+ const i=box.querySelector('i');if(f.type.startsWith('image/')){const u=URL.createObjectURL(f);i.innerHTML=`<img src="${u}" alt="">`}else i.textContent='PDF'};
+$$('#ups input').forEach(inp=>{inp.addEventListener('change',()=>setFile(inp.dataset.k,inp.files[0]));const box=inp.parentElement;
+ ['dragenter','dragover'].forEach(e=>box.addEventListener(e,ev=>{ev.preventDefault();box.classList.add('drag')}));['dragleave','drop'].forEach(e=>box.addEventListener(e,()=>box.classList.remove('drag')));
+ box.addEventListener('drop',ev=>{ev.preventDefault();setFile(inp.dataset.k,ev.dataTransfer.files[0])})});
+
+/* visit days: next 14 local days, no Sundays */
+const LOC={uz:[['Yak','Du','Se','Ch','Pa','Ju','Sha'],['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr']],ru:[['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']],en:[['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['January','February','March','April','May','June','July','August','September','October','November','December']]};
+let WD,MO;const LG=()=>(window.SmartI18n&&SmartI18n.lang)||'uz';const setLoc=()=>{[WD,MO]=LOC[LG()]};setLoc();
+const fmtD=(d,wd)=>{const l=LG(),m=MO[d.getMonth()];const base=l=='en'?`${m} ${d.getDate()}`:l=='ru'?`${d.getDate()} ${m}`:`${d.getDate()}-${m}`;return wd?`${base}, ${WD[d.getDay()]}`:`${base} ${d.getFullYear()}`};
+const t0=new Date();t0.setHours(0,0,0,0);const days=[];for(let i=1;days.length<12&&i<20;i++){const d=new Date(t0);d.setDate(t0.getDate()+i);if(d.getDay())days.push(d)}
+let visitDay=null;
+const drawDays=()=>{$('#days').innerHTML=days.map((d,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="false"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MO[d.getMonth()].slice(0,3)}</small></button>`).join('');$$('#days button').forEach(b=>{if(visitDay&&days[b.dataset.i]===visitDay){b.classList.add('on');b.setAttribute('aria-selected',true)}})};drawDays();
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;visitDay=days[b.dataset.i];$$('#days button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});drawSlots()});
+const drawSlots=()=>{const sat=visitDay&&visitDay.getDay()==6;const S=sat?['09:00','10:00','11:00','12:00']:['09:00','10:00','11:00','14:00','15:00','16:00','17:00','18:00'];$('#slots').innerHTML=S.map(s=>`<label><input type="radio" name="slot" id="t-${s.replace(':','')}" value="${s}"><span>${s}</span></label>`).join('')};
+
+/* phone mask +998 XX XXX XX XX */
+const mask=el=>{let d=el.value.replace(/\D/g,'');if(d.startsWith('998'))d=d.slice(3);d=d.slice(0,9);const p=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean);el.value=d?'+998 '+p.join(' '):''};
+['#p-phone','#p-phone2'].forEach(s=>{$(s).addEventListener('input',e=>mask(e.target));$(s).addEventListener('focus',e=>{if(!e.target.value)e.target.value='+998 '})});
+
+/* validation per step */
+const val=el=>el.value.trim();
+const bad=(el,on)=>{el.setAttribute('aria-invalid',on);return on};
+const check=i=>{let first=null;const flag=(el,on)=>{if(bad(el,on)&&!first)first=el};
+ if(i==0){flag($('#p-name'),val($('#p-name')).split(/\s+/).length<2);flag($('#p-phone'),val($('#p-phone')).replace(/\D/g,'').length!=12);const e=val($('#p-email'));flag($('#p-email'),!!e&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e));const p2=val($('#p-phone2')).replace(/\D/g,'');flag($('#p-phone2'),!!p2&&p2.length!=12&&p2!='998');flag($('#p-addr'),val($('#p-addr')).length<3)}
+ if(i==1){flag($('#s-name'),val($('#s-name')).length<3);const d=$('#s-dob').value,y=d?new Date(d+'T00:00').getFullYear():0,age=t0.getFullYear()-y;flag($('#s-dob'),!d||age<5||age>19);const g=$('input[name=grade]:checked');$('#e-grade').textContent=g?'':'Sinfni tanlang';if(!g&&!first)first=$('#g-1')}
+ if(i==2){const ok=Object.keys(files).length==DOC.length||$('#d-later').checked;$('#e-docs').textContent=ok?'':'Barcha hujjatlarni yuklang yoki "o\'zim olib kelaman" belgisini qo\'ying.';if(!ok&&!first)first=$('#d-later')}
+ if(i==3){const s=$('input[name=slot]:checked');$('#e-visit').textContent=visitDay&&s?'':'Tashrif kuni va vaqtini tanlang.';if(!(visitDay&&s)&&!first)first=$('#days button')}
+ if(i==4){const a=$('#agree').checked;$('#e-agree').textContent=a?'':'Davom etish uchun roziligingizni belgilang.';if(!a&&!first)first=$('#agree')}
+ if(first)first.focus();return !first};
+$('#reg').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')=='true')e.target.setAttribute('aria-invalid','false')});
+
+/* review */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const data=()=>{const g=$('input[name=grade]:checked'),s=$('input[name=slot]:checked');const dob=$('#s-dob').value?new Date($('#s-dob').value+'T00:00'):null;
+ return [['Ota-ona',0,[['F.I.Sh',val($('#p-name'))],['Kim',$('input[name=rel]:checked').value],['Telefon',val($('#p-phone'))],['Qo\'shimcha',val($('#p-phone2')).length>5?val($('#p-phone2')):'—'],['Email',val($('#p-email'))||'—'],['Telegram',val($('#p-tg'))||'—'],['Manzil',val($('#p-addr'))]]],
+ ['O\'quvchi',1,[['Ism',val($('#s-name'))],['Tug\'ilgan sana',dob?fmtD(dob):'—'],['Jinsi',$('input[name=sex]:checked').value],['Sinf',g?g.value:'—'],['Hozirgi maktab',val($('#s-school'))||'—'],['Ingliz tili',$('#s-eng').value],['Qiziqishlar',$$('#ints input:checked').map(x=>x.value).join(', ')||'—']]],
+ ['Hujjatlar',2,[['Yuklangan',Object.keys(files).length+' / '+DOC.length],['Izoh',$('#d-later').checked?'Tashrif kuni olib keladi':'—']]],
+ ['Tashrif',3,[['Kun',visitDay?fmtD(visitDay,true):'—'],['Vaqt',s?s.value:'—'],['Izoh',val($('#v-msg'))||'—']]]]};
+const review=()=>{$('#rev').innerHTML=data().map(b=>`<div class="rb"><header><b>${b[0]}</b><button type="button" data-go="${b[1]}">Tahrirlash</button></header><dl>${b[2].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>`).join('')};
+$('#rev').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(+b.dataset.go)});
+
+/* navigation */
+const show=i=>{cur=i;steps.forEach((s,j)=>s.classList.toggle('on',j==i));$$('#sl li').forEach((l,j)=>{l.classList.toggle('on',j==i);l.classList.toggle('done',j<i)});
+ $('#bar').style.width=((i+1)/N*100)+'%';$('#cnt').textContent=`${i+1} / ${N} qadam`;$('#prev').hidden=i==0;$('#next').textContent=i==N-1?'Arizani yuborish':'Davom etish →';
+ if(i==N-1)review();playH();scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+$('#prev').onclick=()=>show(cur-1);
+$('#reg').addEventListener('submit',e=>{e.preventDefault();if(!check(cur))return;if(cur<N-1)return show(cur+1);finish()});
+
+/* finish: send to the server (Netlify function → Telegram bot); fall back to copy-text if no server */
+const ENDPOINT=(document.querySelector('meta[name="smart:endpoint"]')||{}).content||'';
+const T=s=>(window.SmartI18n&&SmartI18n.t)?SmartI18n.t(s):s;
+const shrink=f=>new Promise(res=>{if(!f.type.startsWith('image/')||f.size<700*1024)return res(f);const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(b=>res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f),'image/jpeg',.82)};im.onerror=()=>res(f);im.src=u});
+const payload=()=>{const g=$('input[name=grade]:checked'),sl=$('input[name=slot]:checked'),dob=$('#s-dob').value?new Date($('#s-dob').value+'T00:00'):null,p2=val($('#p-phone2'));
+ return{parent:val($('#p-name')),rel:$('input[name=rel]:checked').value,phone:val($('#p-phone')),phone2:p2.length>5?p2:'',email:val($('#p-email')),tg:val($('#p-tg')),addr:val($('#p-addr')),
+  student:val($('#s-name')),dob:dob?fmtD(dob):'',sex:$('input[name=sex]:checked').value,grade:g?g.value:'',school:val($('#s-school')),eng:$('#s-eng').value,ints:$$('#ints input:checked').map(x=>x.value).join(', '),
+  day:visitDay?fmtD(visitDay,true):'',slot:sl?sl.value:'',msg:val($('#v-msg')),later:$('#d-later').checked,agree:$('#agree').checked,lang:LG()}};
+const send=async()=>{if(!ENDPOINT)return{offline:true};
+ const fd=new FormData();fd.set('website',$('#hp').value);fd.set('data',JSON.stringify(payload()));
+ let total=0;for(const k of Object.keys(files)){const f=await shrink(files[k]);total+=f.size;fd.append('doc_'+k,f,f.name)}
+ if(total>5.5*1024*1024)return{error:'Fayllar jami 5,5 MB dan oshmasligi kerak. Katta fayllarni olib tashlab, "tashrif kuni olib kelaman" belgisini qo\'ying.'};
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
+ try{const r=await fetch(ENDPOINT,{method:'POST',body:fd,signal:ac.signal});clearTimeout(tm);let j={};try{j=await r.json()}catch(_){}
+  if(r.ok&&j.ok)return{id:j.id};
+  if(r.status==422)return{error:'Ba\'zi maydonlar noto\'g\'ri to\'ldirilgan. Iltimos, tekshirib qayta yuboring.'};
+  if(r.status==413)return{error:'Fayl hajmi yoki turi mos emas (JPG, PNG yoki PDF).'};
+  return{offline:true}}catch(_){clearTimeout(tm);return{offline:true}}};
+let sending=false;
+const finish=async()=>{if(sending)return;sending=true;const btn=$('#next'),old=btn.textContent;btn.disabled=true;btn.textContent=T('Yuborilmoqda…');$('#e-agree').textContent='';
+ const res=await send();sending=false;btn.disabled=false;btn.textContent=old;
+ if(res.error){$('#e-agree').textContent=T(res.error);return}
+ const id=res.id||('SM-'+t0.getFullYear()+'-'+String(Math.floor(1000+Math.random()*9000)));
+ const txt='Smart maktabi — qabul arizasi '+id+'\n'+data().map(b=>b[0]+':\n'+b[2].map(r=>'  '+r[0]+': '+r[1]).join('\n')).join('\n');
+ $('#reg').style.display='none';$$('.top,.bar').forEach(x=>x.style.display='none');$$('#sl li').forEach(l=>{l.classList.remove('on');l.classList.add('done')});
+ const cols=['#FF965C','#C7F2DF','#4263EB','#DCEBFF','#fff'],ok=!!res.id;
+ $('#done').innerHTML=`<div class="conf">${RM?'':Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s"></i>`).join('')}</div>
+  <h2>Rahmat!<br><span style="-webkit-text-stroke:1.5px #fff;color:transparent">${ok?'Ariza yuborildi':'Ariza tayyor'}</span></h2>
+  <div class="num">${id}</div>
+  <p style="color:#c9d3ea;max-width:34em">${ok?'Arizangiz qabul bo\'limiga yetib bordi. Tez orada siz bilan bog\'lanamiz. Ariza raqamini saqlab qo\'ying.':'Ariza hozir avtomatik yuborilmadi. Matnni nusxalab, botga jo\'natishingiz mumkin.'}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">${ok?'':'<button type="button" class="btn pri" id="cpy">Ariza matnini nusxalash</button>'}<a class="btn sec" style="color:#fff;border-color:#ffffff40" href="https://t.me/smartmaktabibot">@smartmaktabibot</a><a class="btn ${ok?'pri':'sec'}" style="${ok?'':'color:#fff;border-color:#ffffff40'}" href="index.html">Bosh sahifa</a></div>`;
+ $('#done').classList.add('on');scrollTo({top:0});
+ if($('#cpy'))$('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#cpy').textContent='Nusxalandi ✓'}catch(_){$('#cpy').textContent='Nusxalab bo\'lmadi'}}};
+
+show(0);
+document.addEventListener('smart:lang',()=>{setLoc();drawDays();if(cur==N-1)review()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
