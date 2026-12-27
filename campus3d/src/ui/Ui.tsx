@@ -23,6 +23,7 @@ export function Ui({ label, img, wrap }: { label: RefObject<HTMLDivElement | nul
       <div className={`c3d-load ${s.ready ? 'gone' : ''}`} aria-hidden={s.ready}>
         <div><b>3D kampus yuklanmoqda</b><span className="bar" role="progressbar" aria-valuenow={Math.round(s.progress * 100)} aria-valuemin={0} aria-valuemax={100}><i style={{ transform: `scaleX(${s.progress})` }} /></span><p data-noi18n>{Math.round(s.progress * 100)}%</p></div>
       </div>
+      <div className={`c3d-busy ${s.busy ? 'on' : ''}`} role="status">{s.busy && <span>Qavat tayyorlanmoqda…</span>}</div>
       <div className="floor-label" ref={label} aria-hidden="true"><span>{`${s.hover || s.floor}-qavat`}</span></div>
 
       <Fade on={out} className="tl"><span className="logo" data-noi18n><i>S</i>Smart maktabi</span></Fade>

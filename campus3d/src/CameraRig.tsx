@@ -41,6 +41,7 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
       const c = Math.cos(o.el); v.set(o.x + Math.sin(o.az) * c * o.d, o.y + Math.sin(o.el) * o.d, o.z + Math.cos(o.az) * c * o.d);
       return safe(v);
     };
+    let ask = 0;
     const quality = () => { cam.updateProjectionMatrix(); };
     const flyOrbit = (t: Orbit, dur = 1.8) => {
       st.tw?.kill(); const a = { ...st.o }; a.az = wrap(a.az); const daz = wrap(t.az - a.az), k = { t: 0 }; st.idle = -4;
@@ -85,6 +86,12 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
     rig.enter = (floor, spot) => {
       if (S().mode === 'in') { const r = ROOMS.find((q) => q.id === spot); if (r && r.floor === S().floor) return rig.goto(r.id); return; }
       if (S().mode !== 'out') return;
+      if (!world.floors[floor - 1]) { // qavat ichi hali qurilmagan
+        const my = ++ask; S().set({ busy: true, floor });
+        world.ensure(floor).then(() => { if (my !== ask) return; S().set({ busy: false }); rig.enter(floor, spot); }, (e) => { console.error(e); if (my === ask) S().set({ busy: false }); });
+        return;
+      }
+      ask++; if (S().busy) S().set({ busy: false });
       const w = pick(floor, spot), room = solidRoom(w), data = room && world.floors[floor - 1].rooms.get(room.id), nav = world.navs[floor - 1];
       st.home = { ...st.o }; show(floor);
       S().set({ mode: 'fly', floor, hover: 0, spot: null, room: null, lights: true, curtain: true, info: false });

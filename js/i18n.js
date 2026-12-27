@@ -126,6 +126,7 @@
     ["To'xtatish", 'Остановить', 'Stop'],
     ['Xaritada ochish', 'Открыть на карте', 'Open in Maps'],
     ['3D kampus yuklanmoqda', '3D-кампус загружается', 'Loading the 3D campus'],
+    ['Qavat tayyorlanmoqda…', 'Этаж готовится…', 'Preparing the floor…'],
     ['Bir necha soniya', 'Несколько секунд', 'Just a few seconds'],
     ["3D ko'rinish bu qurilmada ochilmadi. Pastdagi xonalar ro'yxatidan foydalaning.", '3D-режим не открылся на этом устройстве. Воспользуйтесь списком ниже.', "The 3D view didn't open on this device. Use the list below."],
     ["Xonalar joylashuvi maktabning qavat rejalari asosida, fasad bino surati asosida qurilgan. Mebel va jihozlar shartli ko'rsatilgan.", 'Расположение кабинетов построено по поэтажным планам школы, фасад — по фотографии здания. Мебель и оборудование показаны условно.', "Room layout follows the school's floor plans and the facade follows a photo of the building. Furniture and equipment are illustrative."],

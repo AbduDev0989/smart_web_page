@@ -6,6 +6,7 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   build: {
+    target: ['es2020', 'safari14'], // eski iPhone'lar (iOS 15) ham ochsin
     outDir: '../3d',
     emptyOutDir: true,
     assetsInlineLimit: 200000, // devor rasmlari JS ichida: sayt qaysi manzilda ochilsa ham topiladi

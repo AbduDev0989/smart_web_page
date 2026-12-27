@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { B, floorY } from './config';
-import { S, rig, touch, useStore } from './store';
+import { S, rig, useStore } from './store';
 import { Scene } from './Scene';
 import { Ui } from './ui/Ui';
 
-const hasWebGL = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
+const hasWebGL = () => { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } };
 const BOX = [1, 2, 3, 4].map((f) => new THREE.Box3(new THREE.Vector3(-10.6, floorY(f), -10.6), new THREE.Vector3(10.6, floorY(f) + B.H, 10.6)));
 
 export function App({ img }: { img: string }) {
@@ -53,7 +53,7 @@ export function App({ img }: { img: string }) {
       {ok && !failed && (
         <div className="c3d-gl" role="img" aria-label="Maktabning interaktiv 3D modeli">
           <Canvas shadows={{ type: THREE.PCFSoftShadowMap }} frameloop={visible ? 'always' : 'never'} dpr={1} gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }} camera={{ fov: 38, near: 0.06, far: 1700, position: [-26, 16, 39] }}
-            onCreated={(s) => { cam.current = s.camera; const g = s.gl.getContext() as WebGL2RenderingContext, x = g.getExtension('WEBGL_debug_renderer_info'), n = x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''; if (/swiftshader|llvmpipe|software/i.test(n)) S().set({ quality: 'low' }); else if (touch) S().set({ quality: 'medium' });
+            onCreated={(s) => { cam.current = s.camera; const g = s.gl.getContext() as WebGL2RenderingContext, x = g.getExtension('WEBGL_debug_renderer_info'), n = x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''; if (/swiftshader|llvmpipe|software/i.test(n)) S().set({ quality: 'low' }); 
               s.gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); S().set({ failed: true }); }); }}>
             <Scene label={label} />
           </Canvas>

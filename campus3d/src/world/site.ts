@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { touch } from '../store';
 import { SITE } from '../config';
 import { GRASS, PITCHES, ROADS, type P2 } from './geo';
 import { NOISE, SKY, FOG_RGB } from './glsl';
@@ -26,7 +27,7 @@ export function buildSite(low: boolean, yards: P2[]): Site {
 
 /* ---------------- yer: yo'llar OSM bo'yicha, maysazor va chiroq dog'lari bitta teksturada ---------------- */
 function buildGround(low: boolean) {
-  const N = low ? 2048 : 4096, k = N / G.size, X0 = G.cx - G.size / 2, Z0 = G.cz - G.size / 2;
+  const N = low || touch ? 2048 : 4096, k = N / G.size, X0 = G.cx - G.size / 2, Z0 = G.cz - G.size / 2;
   const T = (g: CanvasRenderingContext2D, s: number) => g.setTransform(s, 0, 0, s, -X0 * s, -Z0 * s);
   const line = (g: CanvasRenderingContext2D, p: P2[], w: number, c: string, dash?: number[]) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = dash ? 'butt' : 'round'; g.lineJoin = 'round'; g.setLineDash(dash ?? []); g.beginPath(); p.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.stroke(); g.setLineDash([]); };
   const area = (g: CanvasRenderingContext2D, p: P2[], c: string) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.closePath(); g.fill(); };
@@ -51,8 +52,8 @@ function buildGround(low: boolean) {
     // haykal maydoni va xiyobon
     rect(PARK.x0, MON.z - 3.6, MON.x - 12, MON.z + 3.6, '#b9ab93'); for (let x = PARK.x0 + 6; x < MON.x - 18; x += 9) rect(x, MON.z - 0.9, x + 5, MON.z + 0.9, '#6f3f4a');
     g.fillStyle = '#c4b79f'; g.beginPath(); g.arc(MON.x, MON.z, 14.5, 0, 7); g.fill(); g.fillStyle = '#8a6a66'; g.beginPath(); g.arc(MON.x, MON.z, 8.4, 0, 7); g.fill();
-  }, { clamp: true });
-  const M = 1024, km = M / G.size;
+  }, { clamp: true, raw: true });
+  const M = touch ? 512 : 1024, km = M / G.size;
   const glow = canvasTex(M, M, (g) => {
     g.fillStyle = '#000'; g.fillRect(0, 0, M, M); T(g, km); g.globalCompositeOperation = 'lighter';
     const pool = (x: number, z: number, rad: number, c: string) => { const q = g.createRadialGradient(x, z, 0, x, z, rad); q.addColorStop(0, c); q.addColorStop(0.35, c.replace(/[\d.]+\)$/, (a) => `${parseFloat(a) * 0.42})`)); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - rad, z - rad, rad * 2, rad * 2); };
@@ -60,7 +61,7 @@ function buildGround(low: boolean) {
     pool(-34, 4, 9, 'rgba(255,195,135,.55)'); pool(-50, 14, 11, 'rgba(255,200,140,.6)'); pool(-48, -5, 8, 'rgba(255,195,135,.5)');
     pool(0, 13, 13, 'rgba(255,195,135,.65)'); pool(MON.x, MON.z, 17, 'rgba(255,205,150,.6)');
     [-12, -5.8, 5.8, 12].forEach((x) => pool(x, 10, 7, 'rgba(255,170,100,.35)'));
-  }, { clamp: true });
+  }, { clamp: true, raw: true });
   const geo = new THREE.PlaneGeometry(G.size, G.size).rotateX(-Math.PI / 2).translate(G.cx, 0, G.cz);
   const mat = new THREE.MeshStandardMaterial({ map, emissiveMap: glow, emissive: '#ffffff', roughness: 0.95, envMapIntensity: 0.9 });
   mat.onBeforeCompile = (sh) => {

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { touch } from '../store';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -9,14 +10,17 @@ export function rng(seed: number) {
 }
 
 type Draw = (g: CanvasRenderingContext2D, w: number, h: number) => void;
-export function canvasTex(w: number, h: number, draw: Draw, o: { data?: boolean; repeat?: [number, number]; clamp?: boolean } = {}) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d')!, w, h);
+export function canvasTex(w: number, h: number, draw: Draw, o: { data?: boolean; repeat?: [number, number]; clamp?: boolean; raw?: boolean } = {}) {
+  const c = document.createElement('canvas'); const k = touch && !o.raw && Math.max(w, h) >= 384 ? (o.repeat ? 0.5 : 0.7) : 1;
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext('2d')!; if (k !== 1) g.scale(k, k);
+  draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
   if (!o.data) t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
   if (o.repeat) t.repeat.set(...o.repeat);
-  t.anisotropy = 8;
+  t.anisotropy = touch ? 4 : 8;
+  t.onUpdate = () => { t.onUpdate = null; c.width = c.height = 1; }; // videokartaga o'tgach xotira bo'shaydi (iPhone'da canvas xotirasi cheklangan)
   return t;
 }
 
@@ -113,4 +117,17 @@ export function slabGeo(s: THREE.Shape, h: number, bevel = 0) {
   const g = new THREE.ExtrudeGeometry(s, { depth: h - bevel * 2, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 10 });
   g.rotateX(Math.PI / 2); g.translate(0, h - bevel, 0);
   return metreUV(g);
+}
+
+/** Harakatsiz detallarni tayyorlaydi: matritsa bir marta hisoblanadi, nuqtalar videokartaga o'tgach JS xotirasidan o'chadi. */
+export function settle(root: THREE.Object3D) {
+  const seen = new Set<THREE.BufferGeometry>(), free = function (this: THREE.BufferAttribute) { (this as { array: unknown }).array = null; };
+  root.traverse((o) => {
+    o.matrixAutoUpdate = false; o.updateMatrix();
+    const m = o as THREE.Mesh; if (!m.isMesh) return;
+    const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
+    if ((m as THREE.InstancedMesh).isInstancedMesh && !(m as THREE.InstancedMesh).boundingSphere) (m as THREE.InstancedMesh).computeBoundingSphere();
+    if (![m.material].flat().some((q) => (q as THREE.MeshBasicMaterial).wireframe)) seen.add(g); // sim to'r nuqtalarni keyin ham o'qiydi
+  });
+  seen.forEach((g) => { [...Object.values(g.attributes), g.index].forEach((a) => { if (a && (a as THREE.BufferAttribute).isBufferAttribute) (a as THREE.BufferAttribute).onUpload(free); }); });
 }

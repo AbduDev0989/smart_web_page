@@ -52,3 +52,4 @@
 @media (prefers-reduced-motion:reduce){.c3d *{transition:none!important}}
 .c3d .src{display:flex;gap:12px;font-size:11.5px}.c3d .src a{color:#ffffffb8;text-decoration:none;text-shadow:0 1px 3px #000a;padding:6px 0}.c3d .src a:hover,.c3d .src a:focus-visible{color:#fff;text-decoration:underline}
 @container (max-width:1120px){.c3d .src{flex-direction:column;gap:0;align-items:flex-end;bottom:70px!important}.c3d .src a{padding:3px 0}}
+.c3d .c3d-busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:rgba(12,18,40,.82);color:#fff;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}.c3d .c3d-busy.on{opacity:1}
