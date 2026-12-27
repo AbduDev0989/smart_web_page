@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { B, NORMAL, ROOMS, SHORT, WINDOWS, doorOf, floorY, halfOf, px, pz, PLAN, type Room, type RoomType, type Side } from '../config';
+import { B, WELL, NORMAL, ROOMS, SHORT, WINDOWS, doorOf, floorY, halfOf, px, pz, PLAN, type Room, type RoomType, type Side } from '../config';
 import { Builder, metreUV } from './util';
 import { I, U, inner, picture, screen } from './materials';
 import { YAW, localU, wallGeo } from './school';
@@ -9,7 +9,7 @@ import { CHALK, MURAL, type MuralName } from './murals';
 export interface Box { x0: number; x1: number; z0: number; z1: number }
 export interface Spot { x: number; z: number; yaw: number; pitch: number }
 export interface RoomData { room: Room; spot: Spot; lamps: THREE.Vector3[]; tv: THREE.Vector3 | null }
-export interface FloorData { group: THREE.Group; solids: Box[]; rooms: Map<string, RoomData>; hall: { spot: Spot; name: string; lamps: THREE.Vector3[] }; update?: (t: number) => void }
+export interface FloorData { group: THREE.Group; solids: Box[]; rooms: Map<string, RoomData>; hall: { spot: Spot; name: string; lamps: THREE.Vector3[] }; stair: Spot; update?: (t: number) => void }
 
 const CEIL = B.CEIL, D90 = Math.PI / 2;
 const ROT: Record<Side, number> = { n: 0, s: Math.PI, w: D90, e: -D90 };
@@ -74,8 +74,13 @@ export function buildFloor(f: number): FloorData {
   /* ===== qobiq: pol, shift, devorlar ===== */
   const W = B.W - 0.3, D = B.D - 0.3;
   b.at(0, y, 0, 0, () => {
-    flat(W, D, f === 1 ? I.tile : f === 4 ? I.laminate : I.lino, 0, 0.004, 0);
-    b.add(metreUV(new THREE.BoxGeometry(W, 0.06, D)), I.ceil, 0, CEIL + 0.03, 0);
+    if (f === 4) [[-W / 2, W / 2, -D / 2, WELL.z0], [-W / 2, W / 2, WELL.z1, D / 2], [-W / 2, WELL.x0, WELL.z0, WELL.z1], [WELL.x1, W / 2, WELL.z0, WELL.z1]].forEach(([p, q, r, t]) => flat(q - p, t - r, I.laminate, (p + q) / 2, 0.004, (r + t) / 2));
+    else flat(W, D, f === 1 ? I.tile : I.lino, 0, 0.004, 0);
+    const ceil = (x0: number, x1: number, z0: number, z1: number) => b.add(metreUV(new THREE.BoxGeometry(x1 - x0, 0.06, z1 - z0)), I.ceil, (x0 + x1) / 2, CEIL + 0.03, (z0 + z1) / 2);
+    if (f === 3) { // 4-qavatga chiqish o'rni: shift ochiq
+      const [x0, x1, z0, z1] = [11.2, 15.62, 4.56, 6.36]; ceil(-W / 2, W / 2, -D / 2, z0); ceil(-W / 2, W / 2, z1, D / 2); ceil(-W / 2, x0, z0, z1); ceil(x1, W / 2, z0, z1);
+      b.box(x1 - x0, 0.02, z1 - z0, I.white, (x0 + x1) / 2, CEIL + 0.18, (z0 + z1) / 2, 0); b.box(0.04, 0.2, z1 - z0, I.white, x0, CEIL, (z0 + z1) / 2, 0); b.box(x1 - x0, 0.2, 0.04, I.white, (x0 + x1) / 2, CEIL, z1, 0); b.box(2.6, 0.012, 0.16, I.cool, (x0 + x1) / 2, CEIL + 0.165, (z0 + z1) / 2, 0);
+    } else ceil(-W / 2, W / 2, -D / 2, D / 2);
     (['s', 'n', 'e', 'w'] as Side[]).forEach((s) => { const H = halfOf(s); b.at(0, 0, 0, YAW[s], () => {
       b.add(wallGeo(s, f, (s === 'e' || s === 'w' ? B.D : B.W) - 0.2, 0.14, -0.012), I.wall, 0, 0, H - 0.17);
       WINDOWS.filter((w) => w.floor === f && w.side === s && w.kind === 'win').forEach((w) => { // tokcha va batareya
@@ -151,12 +156,12 @@ export function buildFloor(f: number): FloorData {
         data.lamps = [L(-w / 4 - 1, 2.35, 0), L(0, 2.35, 0), L(w / 4 + 1, 2.35, 0), L(0, 2.0, d / 2 - 1.5)]; look(w / 2 - 2.2, d / 2 - 2.0, -w / 2 + 1, -d / 2 + 2.6, -0.06);
       } else if (co) {
         // laminat pol, oq devor, proyektor ekrani, ikki yonida zigzag javon, yengil oq stollar
-        const stairZ = q.cx > 0 ? 3.2 : 0, cx0 = 0; floor(I.laminate); for (let i = 0; i < Math.round(w / 2.6); i++) for (let k = 0; k < Math.round(d / 3); k++) lamp(-w / 2 + (i + 0.5) * (w / Math.round(w / 2.6)), -d / 2 + (k + 0.5) * (d / Math.round(d / 3)));
+        const stairZ = q.cx > 0 ? 3.2 : 0, cx0 = 0; for (let i = 0; i < Math.round(w / 2.6); i++) for (let k = 0; k < Math.round(d / 3); k++) lamp(-w / 2 + (i + 0.5) * (w / Math.round(w / 2.6)), -d / 2 + (k + 0.5) * (d / Math.round(d / 3)));
         for (let k = 1; k < 3; k++) beam(w - 0.1, 0, -d / 2 + (k * d) / 3);
         tvOn('cowork', 2.4, cx0, F + 0.28, 1.68); b.box(2.7, 0.1, 0.1, I.gloss, cx0, 2.42, F + 0.32); data.tv = L(cx0, 1.6, F + 1.2);
         [-1, 1].forEach((s) => b.at(cx0 + s * 1.95, 0, F + 0.3, 0, () => { b.box(0.07, 2.0, 0.2, I.gloss, 0, 0, 0); b.box(0.7, 0.24, 0.26, I.gloss, 0, 0, 0); for (let i = 0; i < 5; i++) { const t = i % 2 ? 1 : -1, y0 = 0.42 + i * 0.32; b.box(0.46, 0.025, 0.22, I.gloss, t * 0.17, y0 + 0.08, 0.02, 0, [0, 0, t * 0.78]); [I.blue, I.wine, I.paper, I.mint].forEach((c, k) => b.box(0.028, 0.2, 0.15, c, t * (0.14 + k * 0.045), y0 + 0.12 + k * 0.035, 0.02, 0, [0, 0, t * 0.78 - 1.57 * t])); } solid(0.75, 0.3, 0, 0); }));
         const nx = Math.floor((w - 1.4) / 1.75), nz = Math.floor((d - 5.6) / 1.45);
-        for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) { const x = (i - (nx - 1) / 2) * 1.75, z = -d / 2 + 3.4 + k * 1.45, p = L(x, 0, z); if (stairZ && p.z > stairZ && p.x > 11.5) continue; b.at(x, 0, z, 0, () => {
+        for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) { const x = (i - (nx - 1) / 2) * 1.75, z = -d / 2 + 3.4 + k * 1.45, p = L(x, 0, z); if (stairZ && p.z > stairZ && p.x > 10.4) continue; b.at(x, 0, z, 0, () => {
           shade(0.8, 0.6, 0, 0); b.box(0.8, 0.03, 0.52, I.gloss, 0, 0.73, 0, 0.006); b.box(0.74, 0.3, 0.015, I.gloss, 0, 0.42, -0.2, 0); [-0.36, 0.36].forEach((s) => { b.box(0.03, 0.73, 0.03, I.steel, s, 0, 0, 0); b.box(0.03, 0.03, 0.5, I.steel, s, 0, 0, 0); b.box(0.03, 0.03, 0.44, I.steel, s, 0.7, 0, 0); }); solid(0.8, 0.52, 0, 0); chair(0, 0.5, 0, (i + k) % 3 ? I.blueSeat : I.charcoal); solid(0.42, 0.42, 0, 0.5);
           if ((i * 3 + k) % 4 === 0) { b.box(0.32, 0.014, 0.22, I.steel, 0, 0.762, 0.06, 0.004); b.box(0.32, 0.21, 0.01, I.steel, 0, 0.77, -0.06, 0.004, [-0.25, 0, 0]); b.plane(0.29, 0.18, M.code, 0, 0.88, -0.045, [-0.25, 0, 0]); } else if ((i + k) % 2) b.box(0.2, 0.006, 0.28, I.paper, 0.05, 0.762, 0, 0, [0, 0.2, 0]);
         }); }
@@ -193,12 +198,24 @@ export function buildFloor(f: number): FloorData {
   });
 
   /* ===== zinapoya ===== */
-  PLAN[f - 1].stairs.forEach(([sx, sy, sw, sd]) => b.at((px(f, sx) + px(f, sx + sw)) / 2, y, (pz(f, sy) + pz(f, sy + sd)) / 2, 0, () => {
-    const w = px(f, sx + sw) - px(f, sx), d = pz(f, sy + sd) - pz(f, sy), n = 13, st = d / n, top = f < 4;
-    for (let i = 0; i < n; i++) { b.box(w - 0.06, top ? 0.17 * (i + 1) : 0.05, st + 0.02, I.lino, 0, 0, d / 2 - st / 2 - i * st, 0.008); }
-    [-1, 1].forEach((s) => { b.box(0.03, 0.03, Math.hypot(d, top ? 2.2 : 0), I.steel, s * (w / 2 - 0.02), top ? 2.0 : 0.9, 0, 0.01, [top ? Math.atan2(2.2, d) : 0, 0, 0]); for (let i = 0; i < n; i += 2) b.box(0.014, 0.9, 0.014, I.black, s * (w / 2 - 0.02), top ? 0.17 * (i + 1) : 0.05, d / 2 - st / 2 - i * st, 0); });
-    solid(w, d, 0, 0);
-  }));
+  if (f === 4) b.at(0, y, 0, 0, () => { // pastga tushadigan zina: atrofi panjara, kirish o'ng chetdan
+    const { x0, x1, z0, z1 } = WELL, l = x1 - x0, zc = (z0 + z1) / 2, dz = z1 - z0;
+    for (let i = 0; i < 11; i++) { b.box(0.34, 0.17, dz, I.lino, x1 - 0.16 - i * 0.318, -0.17 * (i + 2), zc, 0.008); b.box(0.05, 0.02, dz - 0.04, I.charcoal, x1 - 0.31 - i * 0.318, -0.17 * (i + 1) - 0.01, zc, 0); }
+    [z0, z1].forEach((z) => b.box(l, 2.4, 0.04, I.wall, (x0 + x1) / 2, -2.4, z, 0)); b.box(0.04, 2.4, dz, I.wall, x0, -2.4, zc, 0); b.box(l, 0.04, dz, I.lino, (x0 + x1) / 2, -2.3, zc, 0);
+    [z0, z1].forEach((z) => { b.box(l, 0.045, 0.045, I.steel, (x0 + x1) / 2, 0.98, z, 0.01); b.box(l, 0.1, 0.05, I.doorFrame, (x0 + x1) / 2, 0, z, 0); for (let i = 0; i <= 16; i++) b.box(0.016, 0.96, 0.016, I.black, x0 + (i * l) / 16, 0.02, z, 0); });
+    b.box(0.045, 0.045, dz, I.steel, x0, 0.98, zc, 0.01); b.box(0.05, 0.1, dz, I.doorFrame, x0, 0, zc, 0); for (let i = 1; i < 8; i++) b.box(0.016, 0.96, 0.016, I.black, x0, 0.02, z0 + (i * dz) / 8, 0);
+    solid(l, dz, (x0 + x1) / 2, zc);
+  });
+  else PLAN[f - 1].stairs.forEach(([sx, sy, sw, sd]) => {
+    const X0 = px(f, sx), X1 = px(f, sx + sw), Z0 = pz(f, sy), Z1 = pz(f, sy + sd), along = X1 - X0 > Z1 - Z0; // 3–4-qavatda sport zali devori bo'ylab
+    b.at((X0 + X1) / 2, y, (Z0 + Z1) / 2, along ? -D90 : f === 2 ? Math.PI : 0, () => {
+      const w = along ? Z1 - Z0 : X1 - X0, d = along ? X1 - X0 : Z1 - Z0, n = f === 3 ? 18 : 13, st = d / n, top = f < 4, R = 0.17 * n;
+      for (let i = 0; i < n; i++) { b.box(w - 0.06, top ? 0.17 * (i + 1) : 0.05, st + 0.02, I.lino, 0, 0, d / 2 - st / 2 - i * st, 0.008); if (f === 3) b.box(w - 0.08, 0.02, 0.05, I.charcoal, 0, 0.17 * (i + 1) - 0.01, d / 2 - i * st - 0.02, 0); }
+      const m = f === 3 ? 12 : n, dm = m * st, rm = 0.17 * m; // panjara shift ochilgan joygacha
+      [-1, 1].forEach((s) => { b.box(0.045, 0.045, Math.hypot(dm, top ? rm : 0), I.steel, s * (w / 2 - 0.02), (top ? rm / 2 : 0.05) + 0.98, d / 2 - dm / 2, 0.01, [top ? Math.atan2(R, d) : 0, 0, 0]); for (let i = 0; i < m; i += f === 3 ? 1 : 2) b.box(0.016, 0.92, 0.016, I.black, s * (w / 2 - 0.02), top ? 0.17 * (i + 1) : 0.05, d / 2 - st / 2 - i * st, 0); });
+      solid(w, d, 0, 0);
+    });
+  });
 
   /* ===== yo'lak va foye: oq devor, kafel, ko'k kreslolar, gullar ===== */
   let hall!: FloorData['hall'];
@@ -219,7 +236,7 @@ export function buildFloor(f: number): FloorData {
     } else if (f < 4) {
       const xe = f === 2 ? 15.4 : 1.2; for (let x = -14; x <= xe; x += 3.5) lamp(x, 0); [-8.6, -1.5, ...(f === 2 ? [8.6] : [])].forEach((x) => beam(2.2, x, 0, 'z'));
       plant(-15.2, 0.6, 0.75); if (f === 2) { plant(15.2, 0.6, 0.75); plant(0.6, -7.1, 0.9); lamp(0, -5); lamp(0, 5); }
-      else { lamp(0, -5); lamp(5, 6.2); lamp(11, 6.2); [5, 11].forEach((x) => chairs3(x + 1.2, 7.05, 0, 3)); plant(15.1, 7.1, 0.9); }
+      else { lamp(0, -5); lamp(4.6, 6.2); lamp(8.4, 6.2); lamp(13.2, 7.1); chairs3(6, 7.05, 0, 3); [-0.9, 1.1, 15.2].forEach((x) => plant(x, 7.25, 0.85)); mural('sport', 5, 1.55, 4.575, 0); b.at(8.5, 1.75, 4.58, 0, () => { b.box(0.6, 0.2, 0.02, I.black, 0, -0.1, 0, 0.006); b.plane(0.58, 0.18, picture(A.plate('↑', '4-qavat'), 0.4), 0, 0, 0.012); }); }
       hall = { name: "Yo'lak", spot: { x: f === 2 ? 13.6 : -13.6, z: 0, yaw: f === 2 ? D90 : -D90, pitch: -0.04 }, lamps: f === 2 ? [V(-9, 0), V(-2, 0), V(4, 0), V(11, 0)] : [V(-11, 0), V(-6, 0), V(0, 0), V(6, 6.1)] };
     } else hall = { name: 'Markaz', spot: { x: -0.3, z: 6.9, yaw: 0.5, pitch: -0.08 }, lamps: [V(-1, 5), V(-7, 3), V(5, 3), V(0, -4)] };
   });
@@ -229,7 +246,8 @@ export function buildFloor(f: number): FloorData {
   let update: FloorData['update'];
   if (f === 3) { const g = ROOMS.find((q) => q.type === 'gym')!, ball = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), I.orange); ball.castShadow = true; group.add(ball); update = (t) => { ball.position.set(g.cx + 1, y + 0.13 + Math.abs(Math.sin(t * 3.1)) * 1.15, g.cz + 1); ball.rotation.x = t * 2; }; }
   group.visible = false;
-  return { group, solids, rooms, hall, update };
+  const stair: Spot = [{ x: 7.2, z: -1.4, yaw: 0, pitch: 0 }, { x: 0.1, z: -1.6, yaw: Math.PI, pitch: 0.03 }, { x: 3.4, z: 6.7, yaw: -D90 + 0.12, pitch: 0.02 }, { x: 15.3, z: 6.7, yaw: D90 - 0.42, pitch: -0.42 }][f - 1];
+  return { group, solids, rooms, hall, stair, update };
 }
 /* ===== zebra jalyuzi: "Parda" tugmasi uni tushiradi yoki ko'taradi ===== */
 function buildCurtains(f: number) {

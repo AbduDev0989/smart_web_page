@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 export type Mode = 'out' | 'fly' | 'in';
-export type Preset = 'umumiy' | 'old' | 'yon' | 'orqa' | 'kirish' | 'kocha' | 'bog';
+export type Preset = 'umumiy' | 'old' | 'yon' | 'orqa' | 'kirish' | 'kocha' | 'bogcha' | 'bog';
 export type Quality = 'low' | 'medium' | 'high';
 
 interface State {

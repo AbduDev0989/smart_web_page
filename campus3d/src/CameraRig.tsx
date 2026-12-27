@@ -10,12 +10,13 @@ import type { World } from './world';
 
 interface Orbit { az: number; el: number; d: number; x: number; y: number; z: number }
 const PRESETS: Record<Preset, Orbit> = {
-  umumiy: { az: -0.42, el: 0.2, d: 62, x: 0, y: 6.6, z: 0 },
+  umumiy: { az: 0.4, el: 0.24, d: 66, x: -4, y: 6.2, z: 0 },
   old: { az: 0, el: 0.07, d: 48, x: 0, y: 7.4, z: 0 },
   yon: { az: 1.05, el: 0.24, d: 56, x: 2, y: 6.5, z: 0 },
   orqa: { az: 2.75, el: 0.36, d: 60, x: 0, y: 6, z: 0 },
   kirish: { az: 0.1, el: 0.0, d: 12.4, x: 0, y: 3.3, z: 8 },
   kocha: { az: 0.42, el: -0.1, d: 41, x: 0, y: 7.6, z: 2 },
+  bogcha: { az: 0.2, el: 0.36, d: 50, x: -47, y: 2.6, z: 0 },
   bog: { az: 0.1, el: 0.13, d: 76, x: 0, y: 6.5, z: 8 },
 };
 const LIM = { d0: 14, d1: 150, e0: -0.12, e1: 1.25 };
@@ -147,8 +148,8 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
         inside = solidRoom(w); const at = nav.nearest(g.x - nx * 0.75, g.z - nz * 0.75, (a, b) => roomAt(floor, a, b) === inside); [x, z] = at;
         const [wx, , wz] = winPos(w); yaw = Math.atan2(-(wx + nx * 1.5 - x), -(wz + nz * 1.5 - z)); pitch = -0.1; S().set({ curtain: true });
       } else {
-        const s = spot === 'hall' ? fd.hall.spot : fd.rooms.get(spot)?.spot; if (!s) return; ({ x, z, yaw, pitch } = s);
-        if (spot !== 'hall') { const r = fd.rooms.get(spot)!.room; [x, z] = nav.nearest(x, z, (a, b) => roomAt(floor, a, b) === r); }
+        const s = spot === 'hall' ? fd.hall.spot : spot === 'zina' ? fd.stair : fd.rooms.get(spot)?.spot; if (!s) return; ({ x, z, yaw, pitch } = s);
+        if (spot === 'zina') [x, z] = nav.nearest(x, z); else if (spot !== 'hall') { const r = fd.rooms.get(spot)!.room; [x, z] = nav.nearest(x, z, (a, b) => roomAt(floor, a, b) === r); }
       }
       const path = nav.path([st.p.x, st.p.z], [x, z]); if (!path) return;
       S().set({ spot, info: false }); walk(path, yaw, pitch);

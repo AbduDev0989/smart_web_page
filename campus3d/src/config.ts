@@ -43,8 +43,8 @@ export const SITE = {
 export const PLAN: PlanFloor[] = [
     { n: 1, rooms: [['it', 3, 2, 88, 157, 's'], ['english', 92, 2, 87, 157, 's'], ['mother', 182, 2, 89, 157, 's'], ['reception', 311, 2, 87, 157, 's'], ['sat', 3, 197, 88, 137, 'n'], ['math', 92, 197, 86, 137, 'n'], ['english', 179, 197, 87, 137, 'n']], stairs: [[273, 2, 35, 80]] },
     { n: 2, rooms: [['lecture', 2, 2, 99, 184, 's'], ['english', 103, 2, 95, 184, 's'], ['english', 223, 2, 86, 182, 's'], ['math', 309, 2, 87, 182, 's'], ['mother', 2, 219, 96, 178, 'n'], ['english', 101, 219, 97, 178, 'n'], ['lecture', 223, 219, 86, 175, 'n'], ['english', 310, 219, 86, 175, 'n']], stairs: [[200, 310, 23, 87]] },
-    { n: 3, rooms: [['lecture', 3, 2, 89, 177, 's'], ['english', 93, 2, 88, 177, 's'], ['gym', 227, 2, 171, 345, 'w'], ['mother', 3, 222, 88, 175, 'n'], ['english', 93, 222, 88, 175, 'n']], stairs: [[191, 304, 19, 93]] },
-    { n: 4, rooms: [['cowork', 4, 3, 197, 193, 'e'], ['cowork', 2, 196, 198, 199, 'e'], ['cowork', 201, 3, 195, 388, 'w']], stairs: [[369, 313, 25, 82]] }
+    { n: 3, rooms: [['lecture', 3, 2, 89, 177, 's'], ['english', 93, 2, 88, 177, 's'], ['gym', 227, 2, 171, 345, 'w'], ['mother', 3, 222, 88, 175, 'n'], ['english', 93, 222, 88, 175, 'n']], stairs: [[323, 349, 71, 25]] },
+    { n: 4, rooms: [['cowork', 4, 3, 197, 193, 'e'], ['cowork', 2, 196, 198, 199, 'e'], ['cowork', 201, 3, 195, 388, 'w']], stairs: [[340, 316, 54, 42]] }
   ];
 
 export interface TypeInfo { n: string; c: string; k: string; d: string; f: string[] }
@@ -108,6 +108,8 @@ for (let f = 1; f <= B.FLOORS; f++) {
   else if (f === B.FLOORS) WINDOWS.push({ floor: f, side: 's', u: 0, w: 1.1, y: 0.85, h: 1.3, arch: true, kind: 'win' });
   else WINDOWS.push({ floor: f, side: 's', u: 0, w: 2.7, y: 0.35, h: 2.3, arch: false, kind: 'big' });
 }
+/** 4-qavat polidagi zina o'rni: 3-qavatdan, sport zali yonidan chiqiladi. */
+export const WELL = { x0: 11.2, x1: 14.7, z0: 4.6, z1: 6.3 };
 export const NORMAL: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 /** Bino markazidan shu tomondagi devorgacha masofa. */
 export const halfOf = (s: Side) => (s === 'e' || s === 'w' ? B.W : B.D) / 2;

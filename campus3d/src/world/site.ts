@@ -4,6 +4,7 @@ import { GRASS, PITCHES, ROADS, type P2 } from './geo';
 import { NOISE, SKY, FOG_RGB } from './glsl';
 import { U, X } from './materials';
 import { PARK, roadGap } from './town';
+import { buildKinder } from './kinder';
 import { Builder, canvasTex, instanced, rng, roundRect, trs } from './util';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -19,7 +20,7 @@ const LAMPS: P2[] = [[-5.2, 14.5], [5.2, 14.5], [-5.2, 19.5], [5.2, 19.5], ...[0
 export interface Site { group: THREE.Group; update: (t: number, dt: number) => void }
 export function buildSite(low: boolean, yards: P2[]): Site {
   const group = new THREE.Group(), cars = buildCars();
-  group.add(buildGround(low), buildFar(), buildCampus(), buildMemorial(), buildTrees(low, yards), buildLamps(), cars.group);
+  group.add(buildGround(low), buildFar(), buildCampus(), buildKinder(), buildMemorial(), buildTrees(low, yards), buildLamps(), cars.group);
   return { group, update: cars.update };
 }
 
@@ -45,6 +46,8 @@ function buildGround(low: boolean) {
     rect(-17.5, 8, 17.5, GZ, '#8b857a'); rect(-16.5, 11.5, -4.2, GZ - 0.6, '#4a6a30'); rect(5.4, 11.5, 16.5, GZ - 0.6, '#4a6a30'); rect(-3.9, 8, 4.4, RZ - 2, '#aaa396'); rect(-18, -12.5, 18, -8, '#8b857a');
     rect(18, -30, 66, 17, '#8f8473'); rect(-12, GZ, 14, RZ - 2.4, '#a39b8c');
     for (let i = 0; i < 240; i++) { g.strokeStyle = 'rgba(60,54,46,.16)'; g.lineWidth = 0.05; const x = -4 + r() * 8.4, z = 8 + r() * 20; g.beginPath(); g.moveTo(x, z); g.lineTo(x + (r() - 0.5) * 4, z + (r() - 0.5) * 4); g.stroke(); }
+    // bog'cha hovlisi: maysa, yo'lak, o'yin maydonchasi
+    rect(-67, -9, -28, 19, '#55703a'); rect(-54, -9.5, -40, 1.5, '#a39b8c'); rect(-51.6, 1, -48.4, RZ - 2.6, '#aaa396'); rect(-45.5, 9.8, -30, 16.6, '#a65a4a'); rect(-64.5, 10.4, -53.6, 16.6, '#3f7f9c');
     // haykal maydoni va xiyobon
     rect(PARK.x0, MON.z - 3.6, MON.x - 12, MON.z + 3.6, '#b9ab93'); for (let x = PARK.x0 + 6; x < MON.x - 18; x += 9) rect(x, MON.z - 0.9, x + 5, MON.z + 0.9, '#6f3f4a');
     g.fillStyle = '#c4b79f'; g.beginPath(); g.arc(MON.x, MON.z, 14.5, 0, 7); g.fill(); g.fillStyle = '#8a6a66'; g.beginPath(); g.arc(MON.x, MON.z, 8.4, 0, 7); g.fill();
@@ -54,6 +57,7 @@ function buildGround(low: boolean) {
     g.fillStyle = '#000'; g.fillRect(0, 0, M, M); T(g, km); g.globalCompositeOperation = 'lighter';
     const pool = (x: number, z: number, rad: number, c: string) => { const q = g.createRadialGradient(x, z, 0, x, z, rad); q.addColorStop(0, c); q.addColorStop(0.35, c.replace(/[\d.]+\)$/, (a) => `${parseFloat(a) * 0.42})`)); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - rad, z - rad, rad * 2, rad * 2); };
     LAMPS.forEach(([x, z]) => pool(x, z, 7.5, 'rgba(255,175,95,.7)')); STREET.forEach(([x, z]) => pool(x, z, 15, 'rgba(255,165,85,.75)'));
+    pool(-34, 4, 9, 'rgba(255,195,135,.55)'); pool(-50, 14, 11, 'rgba(255,200,140,.6)'); pool(-48, -5, 8, 'rgba(255,195,135,.5)');
     pool(0, 13, 13, 'rgba(255,195,135,.65)'); pool(MON.x, MON.z, 17, 'rgba(255,205,150,.6)');
     [-12, -5.8, 5.8, 12].forEach((x) => pool(x, 10, 7, 'rgba(255,170,100,.35)'));
   }, { clamp: true });
@@ -108,7 +112,7 @@ function buildCampus() {
   // qorovulxona va ko'k budka
   b.box(2.6, 2.5, 2.4, white, -6.2, 0.05, z - 2.2, 0.02); b.box(0.9, 0.8, 0.04, X.dark, -6.2, 1.2, z - 1.0, 0); [1, -1].forEach((s) => b.box(3, 0.06, 1.55, red, -6.2, 2.72, z - 2.2 + s * 0.68, 0, [s * 0.32, 0, 0])); b.box(2.2, 2.5, 2, white, -13.6, 0.05, z + 3.2, 0.02); b.box(2.3, 0.5, 2.1, blue, -13.6, 2.4, z + 3.2, 0.02);
   // qo'shni devorlar
-  b.box(24, 2.1, 0.25, cream, 30.2, 0, z - 2.4, 0.01); b.box(28, 2.1, 0.25, cream, 82, 0, z - 1.4, 0.01); b.box(9, 2.6, 0.12, red, 47, 0, z - 2.2, 0.01); b.box(14, 2.2, 0.25, cream, -25.5, 0, z - 3.2, 0.01); b.box(22, 1.5, 0.12, steel, -45, 0, z - 3, 0.01); [18, -18.2].forEach((x) => b.box(0.22, 2, 31, cream, x, 0, 4.6, 0.01));
+  b.box(24, 2.1, 0.25, cream, 30.2, 0, z - 2.4, 0.01); b.box(28, 2.1, 0.25, cream, 82, 0, z - 1.4, 0.01); b.box(9, 2.6, 0.12, red, 47, 0, z - 2.2, 0.01); b.box(14, 2.2, 0.25, cream, -25.5, 0, z - 3.2, 0.01); [18, -18.2].forEach((x) => b.box(0.22, 2, 31, cream, x, 0, 4.6, 0.01));
   // hovlidagi suv tashuvchi mashina
   b.at(27, 0, -6, 0.5, () => { b.box(2, 1.7, 2.1, blue, 2.9, 0.7, 0, 0.12); b.add(new THREE.CylinderGeometry(1, 1, 4.4, 20).rotateZ(Math.PI / 2), blue, -0.6, 1.85, 0); b.box(7, 0.25, 1.1, X.dark, 0.2, 0.7, 0); for (const x of [2.8, -0.8, -2.2]) for (const s of [-0.95, 0.95]) b.add(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 16).rotateX(Math.PI / 2), X.dark, x, 0.5, s); });
   // butalar
@@ -176,9 +180,9 @@ function buildTrees(low: boolean, yards: P2[]) {
   const r = rng(2024), lists: THREE.Matrix4[][] = [[], [], []], cols: THREE.Color[][] = [[], [], []];
   const put = (x: number, z: number, s: number, kind = -1) => { const k = kind >= 0 ? kind : r() < 0.15 ? 2 : r() < 0.5 ? 1 : 0; lists[k].push(trs(x, 0, z, r() * 6.28, s, s * (0.95 + r() * 0.3), s)); const h = r(); cols[k].push(new THREE.Color().setRGB(0.8 + h * 0.5, 0.85 + r() * 0.35, 0.75 + r() * 0.3)); };
   // ko'cha bo'yidagi daraxtlar (dron kadridagi qator); darvoza oldi ochiq
-  [-58, -50, -43, -34.5, -27, -20.5, 24.5, 40, 62].forEach((x) => put(x, 26.6 + (r() - 0.5), 1.15 + r() * 0.3)); [-62, -47, -33, -20, 34, 46, 60, 76].forEach((x) => put(x, 36.4, 1.1 + r() * 0.3));
+  [-62, -56, -43.5, -34.5, -27, -20.5, 24.5, 40, 62].forEach((x) => put(x, 26.6 + (r() - 0.5), 1.15 + r() * 0.3)); [-62, -47, -33, -20, 34, 46, 60, 76].forEach((x) => put(x, 36.4, 1.1 + r() * 0.3));
   // o'ngdagi hovli: archalar qatori va eski daraxtlar
-  for (let i = 0; i < 8; i++) put(26 + i * 1.4 + r(), -26 + i * 3.4, 1.2 + r() * 0.35, i % 3 ? 0 : 2); [[52, -28], [58, -24], [66, -20], [70, -8], [80, -28], [86, 2], [38, -8], [-13, -20], [-34, -20], [-31, 20], [-54, 8]].forEach(([x, z]) => put(x, z, 1.2 + r() * 0.5));
+  for (let i = 0; i < 8; i++) put(26 + i * 1.4 + r(), -26 + i * 3.4, 1.2 + r() * 0.35, i % 3 ? 0 : 2); [[52, -28], [58, -24], [66, -20], [70, -8], [80, -28], [86, 2], [38, -8], [-13, -20], [-36, -24], [-30.5, 16.5], [-65.5, 4]].forEach(([x, z]) => put(x, z, 1.2 + r() * 0.5));
   // bog': yosh ko'chatlar qatorlari, chekkada yirikroq daraxtlar
   for (let x = PARK.x0 + 6; x < PARK.x1; x += 9.5) for (let z = PARK.z0 + 8; z < PARK.z1; z += low ? 16 : 10.5) { const q = x + (r() - 0.5) * 3, w = z + (r() - 0.5) * 3; if (Math.hypot(q - MON.x, w - MON.z) < 19 || (Math.abs(w - MON.z) < 7 && q < MON.x) || (Math.abs(q) < 13 && w < MON.z) || r() < 0.12) continue; put(q, w, 0.6 + r() * 0.4); }
   for (let z = 48; z < 190; z += 8) { put(94 + r() * 2, z, 1 + r() * 0.4); put(172 + r() * 4, z, 1.1 + r() * 0.4); }

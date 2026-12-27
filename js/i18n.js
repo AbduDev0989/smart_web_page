@@ -89,6 +89,8 @@
     ["Kirish", "Вход", "Entrance"],
     ["Ko'cha", "Улица", "Street"],
     ["Bog'", "Парк", "Park"],
+    ["Bog'cha", "Детский сад", "Kindergarten"],
+    ['Zina', 'Лестница', 'Stairs'],
     ["Qavatni tanlang va ustiga bosing", "Выберите этаж и нажмите на него", "Choose a floor and click it"],
     ["360° · Aylantirish uchun suring", "360° · Потяните, чтобы повернуть", "360° · Drag to rotate"],
     ["Tashqariga", "Наружу", "Outside"],

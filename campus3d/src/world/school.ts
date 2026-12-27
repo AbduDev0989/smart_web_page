@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { FontLoader, type FontData } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
-import { B, WINDOWS, floorY, halfOf, winPos, type Side, type Win } from '../config';
+import { B, WELL, WINDOWS, floorY, halfOf, winPos, type Side, type Win } from '../config';
 import { NOISE, SKY } from './glsl';
 import { LAMP_Y, U, WALL_LAMPS, X } from './materials';
 import { tubeRect } from './site';
@@ -42,7 +42,8 @@ export function buildSchool() {
 
   for (let f = 1; f <= B.FLOORS; f++) {
     const y = floorY(f), skin = f === 1 ? X.ground : X.panel, H = B.H;
-    b.box(B.W - 0.2, 0.3, B.D - 0.2, X.dark, 0, y - 0.3, 0, 0);
+    if (f === 4) { const w = B.W / 2 - 0.1, d = B.D / 2 - 0.1; [[-w, w, -d, WELL.z0], [-w, w, WELL.z1, d], [-w, WELL.x0, WELL.z0, WELL.z1], [WELL.x1, w, WELL.z0, WELL.z1]].forEach(([p, q, r, t]) => b.box(q - p, 0.3, t - r, X.dark, (p + q) / 2, y - 0.3, (r + t) / 2, 0)); }
+    else b.box(B.W - 0.2, 0.3, B.D - 0.2, X.dark, 0, y - 0.3, 0, 0);
     SIDES.forEach((side) => { const HALF = halfOf(side), span = spanOf(side); b.at(0, y, 0, YAW[side], () => {
       b.add(wallGeo(side, f, span + 0.2, 0.2), skin, 0, 0, HALF - 0.1);
       const front = side === 's';

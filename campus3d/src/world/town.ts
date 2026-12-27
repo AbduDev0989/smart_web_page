@@ -10,14 +10,12 @@ export const roadGap = (x: number, z: number) => { let m = 1e9; for (const [, w,
 const near = (x: number, z: number, p: P2[], r: number) => { let inside = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { if (seg(x, z, p[i], p[j]) < r) return true; if (p[i][1] > z !== p[j][1] > z && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) inside = !inside; } return inside; };
 /** Bog', stadion va maktab atrofi: bu yerga tasodifiy uy qo'yilmaydi. */
 export const PARK = { x0: -90, x1: 94, z0: 38, z1: 205 };
-const keep = (x: number, z: number) => (x > PARK.x0 - 4 && x < 180 && z > 30 && z < PARK.z1 + 6) || (x > -64 && x < 104 && z > -76 && z < 38);
+const keep = (x: number, z: number) => (x > PARK.x0 - 4 && x < 180 && z > 30 && z < PARK.z1 + 6) || (x > -74 && x < 104 && z > -76 && z < 38);
 
 export interface Block { x: number; z: number; w: number; d: number; h: number; ry?: number; wall: string; roof: string; rh?: number; lit?: number }
 /** Maktabning bevosita qo'shnilari (dron kadri bo'yicha). */
 const NEIGHBOURS: Block[] = [
-  { x: -44, z: -9, w: 21, d: 9, h: 6.8, wall: '#7fc3c4', roof: '#7d2740', rh: 1.6 }, { x: -37, z: 1.5, w: 8, d: 12, h: 7.2, wall: '#e6cdb8', roof: '#7d2740', rh: 1.2 }, // bog'cha
-  { x: -24.5, z: 11, w: 9.5, d: 8, h: 3.1, wall: '#e2cdb9', roof: '#9ba0a2', rh: 0.8 }, { x: -23.5, z: -3, w: 8, d: 13, h: 3.1, wall: '#cdbda6', roof: '#a8a59c', rh: 1.1 }, { x: -24, z: -18, w: 12, d: 9, h: 3.2, wall: '#cbb9a0', roof: '#8d8a84', rh: 1.2 },
-  { x: -38, z: 14.5, w: 10, d: 5, h: 2.8, wall: '#b9bcc0', roof: '#8f979f', rh: 0.4 },
+  { x: -22.8, z: 11, w: 8, d: 8, h: 3.1, wall: '#e2cdb9', roof: '#9ba0a2', rh: 0.8 }, { x: -22.6, z: -3, w: 7.4, d: 13, h: 3.1, wall: '#cdbda6', roof: '#a8a59c', rh: 1.1 }, { x: -21, z: -18, w: 9, d: 9, h: 3.2, wall: '#cbb9a0', roof: '#8d8a84', rh: 1.2 },
   { x: 19, z: -24, w: 20, d: 13, h: 3.6, wall: '#cfc4b2', roof: '#b3a995', rh: 1.0 }, // ombor
   { x: 59, z: 9.5, w: 17, d: 17, h: 3.6, wall: '#d8cdb9', roof: '#b9ad97', rh: 0.9 }, { x: 47, z: -16, w: 15, d: 9, h: 3.2, wall: '#d6c39e', roof: '#8a7d6d', rh: 1.3 }, { x: 76, z: 13, w: 21, d: 8, h: 3.4, wall: '#c9c9c4', roof: '#9fb0c2', rh: 1.0 },
   { x: 33, z: 10, w: 4, d: 4, h: 2.6, wall: '#d9d0c0', roof: '#a19c92', rh: 0.5 }, { x: 36, z: 41, w: 7, d: 4, h: 3, wall: '#8fa9c4', roof: '#5c86b5', rh: 0.5 }, { x: 27, z: 40.5, w: 11, d: 4, h: 2.8, wall: '#d8d2c4', roof: '#b9b2a2', rh: 0.4 },

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'rea
 import { B, ROOMS, SHORT } from '../config';
 import { S, rig, touch, useStore, type Preset } from '../store';
 
-const P: [Preset, string][] = [['umumiy', 'Umumiy'], ['old', 'Old'], ['yon', 'Yon'], ['orqa', 'Orqa'], ['kirish', 'Kirish'], ['kocha', "Ko'cha"], ['bog', "Bog'"]];
+const P: [Preset, string][] = [['umumiy', 'Umumiy'], ['old', 'Old'], ['yon', 'Yon'], ['orqa', 'Orqa'], ['kirish', 'Kirish'], ['kocha', "Ko'cha"], ['bogcha', "Bog'cha"], ['bog', "Bog'"]];
 const HALL = ['', 'Foye', "Yo'lak", "Yo'lak", 'Markaz'];
 const Icon = ({ d }: { d: string }) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const IC = {
@@ -52,6 +52,7 @@ export function Ui({ label, img, wrap }: { label: RefObject<HTMLDivElement | nul
         <Pills active={s.spot}>
           {ROOMS.filter((r) => r.floor === s.floor).map((r) => <button type="button" key={r.id} aria-pressed={s.spot === r.id} onClick={() => rig.goto(r.id)}><span>{SHORT[r.type]}</span> <small data-noi18n>{r.no}</small></button>)}
           <button type="button" aria-pressed={s.spot === 'deraza'} onClick={() => rig.goto('deraza')}>Deraza</button>
+          <button type="button" aria-pressed={s.spot === 'zina'} onClick={() => rig.goto('zina')}>Zina</button>
           <button type="button" aria-pressed={s.spot === 'hall'} onClick={() => rig.goto('hall')}>{HALL[s.floor]}</button>
         </Pills>
       </Fade>
