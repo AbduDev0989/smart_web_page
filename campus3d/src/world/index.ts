@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { SITE } from '../config';
-import { buildCity } from './city';
 import { buildFloor, type FloorData } from './interior';
 import { Nav } from './nav';
 import { buildSchool } from './school';
 import { buildSite, fogColor } from './site';
+import { buildTown } from './town';
 import { buildEnv, buildSky } from './sky';
 
 export interface World {
@@ -16,11 +16,11 @@ const pause = () => new Promise<void>((r) => setTimeout(r, 0));
 /** Sahnani bosqichma-bosqich quradi, har bosqichdan keyin foizni xabar qiladi. */
 export async function buildWorld(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, low: boolean, progress: (p: number) => void): Promise<World> {
   const root = new THREE.Group(), floors: FloorData[] = [];
-  let site!: ReturnType<typeof buildSite>, school!: ReturnType<typeof buildSchool>;
+  let yards: [number, number][] = [], site!: ReturnType<typeof buildSite>, school!: ReturnType<typeof buildSchool>;
   const steps: (() => void)[] = [
     () => { scene.environment = buildEnv(gl); scene.environmentIntensity = 1.0; scene.fog = new THREE.FogExp2(fogColor, SITE.fog); root.add(buildSky()); },
-    () => { root.add(buildCity(low)); },
-    () => { site = buildSite(low); root.add(site.group); },
+    () => { const t = buildTown(low); yards = t.yards; root.add(t.group); },
+    () => { site = buildSite(low, yards); root.add(site.group); },
     () => { school = buildSchool(); root.add(school.group); },
     ...[1, 2, 3, 4].map((f) => () => { const d = buildFloor(f); floors.push(d); root.add(d.group); }),
   ];

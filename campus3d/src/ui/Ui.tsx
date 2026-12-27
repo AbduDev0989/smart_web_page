@@ -45,6 +45,8 @@ export function Ui({ label, img, wrap }: { label: RefObject<HTMLDivElement | nul
       <Fade on={out} className="bl"><span className="gl hint">360° · Aylantirish uchun suring</span></Fade>
       <Fade on={out} className="bc"><Pills>{P.map(([k, t]) => <button type="button" key={k} aria-pressed={s.preset === k} onClick={() => rig.preset(k)}>{t}</button>)}</Pills></Fade>
 
+      <Fade on={out} className="br src"><a href="https://www.google.com/maps/search/?api=1&query=39.0635615,66.8246502" target="_blank" rel="noopener">Xaritada ochish</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-noi18n>© OpenStreetMap</a></Fade>
+
       <Fade on={inn} className="tc">
         <button type="button" className="gl exit" onClick={() => rig.exit()}><Icon d={IC.exit} /><span>Tashqariga</span></button>
         <Pills active={s.spot}>

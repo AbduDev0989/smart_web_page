@@ -81,7 +81,7 @@
 
     /* 3D */
     ["Smart binosining 4 qavatini aylanib chiqing: qavatni bosing — kamera derazadan ichkariga olib kiradi, xonalar bo'ylab o'zingiz yurasiz.", "Осмотрите 4 этажа здания Smart: нажмите на этаж — камера влетит в окно, а дальше ходите по кабинетам сами.", "Explore the 4 floors of the Smart building: tap a floor and the camera flies in through the window, then walk the rooms yourself."],
-    ["Xonalar joylashuvi maktabning qavat rejalari asosida, fasad bino surati asosida qurilgan. Mebel, jihozlar va bino atrofidagi manzara shartli ko'rsatilgan.", "Расположение кабинетов построено по поэтажным планам школы, фасад — по фотографии здания. Мебель, оборудование и окружение здания показаны условно.", "Room layout follows the school's floor plans and the façade follows a photo of the building. Furniture, equipment and the surroundings are illustrative."],
+    ["Bino, ko'chalar va atrofdagi binolar haqiqiy joylashuvi bo'yicha (xarita: © OpenStreetMap mualliflari), xonalar qavat rejalari va maktab suratlari asosida qurilgan. Uzoqdagi uylar va mayda jihozlar taxminiy.", "Здание, улицы и соседние постройки стоят на своих реальных местах (карта: © участники OpenStreetMap), кабинеты сделаны по поэтажным планам и фотографиям школы. Дальние дома и мелкие детали приблизительны.", "The building, streets and neighbouring buildings are in their real positions (map: © OpenStreetMap contributors); rooms follow the floor plans and photos of the school. Distant houses and small details are approximate."],
     ["Umumiy", "Общий вид", "Overview"],
     ["Old", "Спереди", "Front"],
     ["Yon", "Сбоку", "Side"],
@@ -122,6 +122,7 @@
     ['Qavatlar', 'Этажи', 'Floors'],
     ['Turni boshlash', 'Начать тур', 'Start tour'],
     ["To'xtatish", 'Остановить', 'Stop'],
+    ['Xaritada ochish', 'Открыть на карте', 'Open in Maps'],
     ['3D kampus yuklanmoqda', '3D-кампус загружается', 'Loading the 3D campus'],
     ['Bir necha soniya', 'Несколько секунд', 'Just a few seconds'],
     ["3D ko'rinish bu qurilmada ochilmadi. Pastdagi xonalar ro'yxatidan foydalaning.", '3D-режим не открылся на этом устройстве. Воспользуйтесь списком ниже.', "The 3D view didn't open on this device. Use the list below."],

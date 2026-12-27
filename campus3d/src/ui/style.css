@@ -50,3 +50,5 @@
  .c3d .pills3 button{padding:0 12px}.c3d .br{right:12px;bottom:14px}.c3d .toggles button{padding:0 12px}.c3d .toggles span,.c3d .exit span{display:none}.c3d .exit{padding:0 13px}.c3d .toggles button{min-width:42px;justify-content:center}.c3d .info{right:12px;top:64px}
 }
 @media (prefers-reduced-motion:reduce){.c3d *{transition:none!important}}
+.c3d .src{display:flex;gap:12px;font-size:11.5px}.c3d .src a{color:#ffffffb8;text-decoration:none;text-shadow:0 1px 3px #000a;padding:6px 0}.c3d .src a:hover,.c3d .src a:focus-visible{color:#fff;text-decoration:underline}
+@container (max-width:1120px){.c3d .src{flex-direction:column;gap:0;align-items:flex-end;bottom:70px!important}.c3d .src a{padding:3px 0}}

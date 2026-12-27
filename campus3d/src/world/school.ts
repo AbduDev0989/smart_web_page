@@ -1,14 +1,15 @@
 import * as THREE from 'three';
 import { FontLoader, type FontData } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
-import { B, WINDOWS, floorY, winPos, type Side, type Win } from '../config';
+import { B, WINDOWS, floorY, halfOf, winPos, type Side, type Win } from '../config';
 import { NOISE, SKY } from './glsl';
-import { U, X } from './materials';
+import { LAMP_Y, U, WALL_LAMPS, X } from './materials';
 import { tubeRect } from './site';
-import { Builder, metreUV, rng, roundRect, slabGeo } from './util';
+import { Builder, metreUV, rng } from './util';
 import font from './signFont.json';
 
-const HALF = B.W / 2;
+/** Shu tomondagi devorning uzunligi. */
+const spanOf = (s: Side) => (s === 'e' || s === 'w' ? B.D : B.W);
 /** Devor bo'ylab u o'qi va tashqi normalga mos burilish: lokal +z — tashqariga. */
 const YAW: Record<Side, number> = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 };
 /** Dunyo koordinatasidagi u ni devorning lokal x ga o'tkazadi. */
@@ -28,95 +29,92 @@ export function wallGeo(side: Side, floor: number, width: number, depth: number,
   return metreUV(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 14 }));
 }
 
+/** Bino chetini aylanib chiqadigan karniz. */
+const cornice = (b: Builder, m: THREE.Material, o: number, h: number, y: number, t = 0.3) => { b.box(B.W + o * 2, h, t, m, 0, y, B.D / 2 + o - t / 2, 0.015); b.box(B.W + o * 2, h, t, m, 0, y, -B.D / 2 - o + t / 2, 0.015); [-1, 1].forEach((s) => b.box(t, h, B.D + o * 2 - t * 2, m, s * (B.W / 2 + o - t / 2), y, 0, 0.015)); };
+
 export function buildSchool() {
   const g = new THREE.Group(), b = new Builder(), glow = new Builder();
-  const SIDES: Side[] = ['s', 'n', 'e', 'w'];
+  const SIDES: Side[] = ['s', 'n', 'e', 'w'], Z = B.D / 2;
 
-  b.add(slabGeo(roundRect(B.W + 0.8, B.W + 0.8, 0.5), B.BASE - 0.02, 0.02), X.step, 0, 0, 0);
+  /* yerto'la: qora tosh va past derazachalar (suratdagi kabi) */
+  b.box(B.W + 0.16, B.BASE, B.D + 0.16, X.plinth, 0, 0, 0, 0.02); cornice(b, X.step, 0.22, 0.07, B.BASE - 0.07, 0.3);
+  [-13.3, -10.9, -7.1, -4.6, 4.6, 7.1, 10.9, 13.3].forEach((x) => [Z, -Z].forEach((z) => { const s = Math.sign(z); b.box(1.2, 0.5, 0.08, X.frame, x, 0.36, z + s * 0.08, 0.01); b.box(1.04, 0.36, 0.1, X.dark, x, 0.43, z + s * 0.085, 0); }));
+
   for (let f = 1; f <= B.FLOORS; f++) {
-    const y = floorY(f), skin = f === 1 ? X.ground : X.panel;
-    b.box(B.W - 0.2, 0.3, B.W - 0.2, X.dark, 0, y - 0.3, 0, 0);
-    SIDES.forEach((side) => b.at(0, y, 0, YAW[side], () => {
-      b.add(wallGeo(side, f, B.W + 0.2, 0.2), skin, 0, 0, HALF - 0.1);
-      const front = side === 's', H = B.H;
-      // burchak va oraliq oq pilyastrlar
-      [-HALF, HALF].forEach((x) => b.box(0.95, H, 0.34, X.pilaster, x + (x < 0 ? 0.3 : -0.3), 0, HALF + 0.16, 0.02));
-      if (front && f > 1) [-5.3, -2.1, 2.1, 5.3].forEach((x) => b.box(Math.abs(x) < 3 ? 0.42 : 0.6, H, 0.3, X.pilaster, x, 0, HALF + 0.16, 0.02));
-      if (side === 'n') [-5.3, 0, 5.4].forEach((x) => b.box(0.6, H, 0.26, X.pilaster, x, 0, HALF + 0.14, 0.02));
-      if (side === 'e' || side === 'w') { // yon fasad markazida yog'och reykalar
-        b.box(3.5, H, 0.06, X.slatBack, 0.5 * (side === 'w' ? -1 : 1), 0, HALF + 0.11, 0);
-        for (let i = 0; i < 17; i++) b.box(0.12, H, 0.12, X.slat, 0.5 * (side === 'w' ? -1 : 1) - 1.65 + i * 0.206, 0, HALF + 0.17, 0.01);
-        [-1.95, 1.95].forEach((x) => b.box(0.32, H, 0.3, X.pilaster, x + 0.5 * (side === 'w' ? -1 : 1), 0, HALF + 0.14, 0.02));
-      }
-      // markaziy yog'och panel (suratdagi kabi)
-      if (front && f > 1) {
-        const w = WINDOWS.find((q) => q.floor === f && q.side === 's' && q.u === 0)!;
-        const y1 = w.y + w.h + (w.arch ? w.w / 2 : 0);
-        for (let i = 0; i < 19; i++) {
-          const x = -1.8 + i * 0.2; if (Math.abs(x) > 1.86) continue;
-          if (Math.abs(x) < w.w / 2 + 0.2) { if (w.y > 0.45) b.box(0.13, w.y - 0.14, 0.12, X.slat, x, 0, HALF + 0.18, 0.01); b.box(0.13, H - y1 - 0.14, 0.12, X.slat, x, y1 + 0.14, HALF + 0.18, 0.01); }
-          else b.box(0.13, H, 0.12, X.slat, x, 0, HALF + 0.18, 0.01);
+    const y = floorY(f), skin = f === 1 ? X.ground : X.panel, H = B.H;
+    b.box(B.W - 0.2, 0.3, B.D - 0.2, X.dark, 0, y - 0.3, 0, 0);
+    SIDES.forEach((side) => { const HALF = halfOf(side), span = spanOf(side); b.at(0, y, 0, YAW[side], () => {
+      b.add(wallGeo(side, f, span + 0.2, 0.2), skin, 0, 0, HALF - 0.1);
+      const front = side === 's';
+      if (f === 1) for (let i = 1; i < 8; i++) { // chok deraza va eshik oldida uziladi
+        const h = i * 0.43, cut = WINDOWS.filter((w) => w.floor === 1 && w.side === side && h > w.y - 0.06 && h < w.y + w.h + 0.02).map((w) => [localU(w) - w.w / 2, localU(w) + w.w / 2]).sort((p, q) => p[0] - q[0]);
+        let a = -span / 2 - 0.12; [...cut, [span / 2 + 0.12, 0]].forEach(([p, q]) => { if (p - a > 0.02) b.box(p - a, 0.025, 0.02, X.dark, (a + p) / 2, h, HALF + 0.1, 0); a = q; });
+      } // birinchi qavatdagi gorizontal choklar
+      if (front && f > 1) { // fasaddagi oq vertikal tasmalar: chetlarda, oraliqda va yog'och panel yonida
+        [[-15.3, 1.6], [15.3, 1.6], [-9, 2.1], [9, 2.1], [-2.95, 0.6], [2.95, 0.6]].forEach(([x, w]) => b.box(w, H, 0.16, X.pilaster, x, 0, HALF + 0.14, 0.01));
+        const w = WINDOWS.find((q) => q.floor === f && q.side === 's' && q.u === 0)!, y1 = w.y + w.h + (w.arch ? w.w / 2 : 0), a = w.w / 2 + 0.1;
+        for (let i = 0; i < 25; i++) {
+          const x = -2.52 + i * 0.21;
+          if (Math.abs(x) < a + 0.12) { if (w.y > 0.45) b.box(0.15, w.y - 0.16, 0.1, X.slat, x, 0, HALF + 0.17, 0.01); b.box(0.15, H - y1 - 0.16, 0.1, X.slat, x, y1 + 0.16, HALF + 0.17, 0.01); }
+          else b.box(0.15, H, 0.1, X.slat, x, 0, HALF + 0.17, 0.01);
         }
-        const a = w.w / 2 + 0.09;
-        [[-a, 0.18, w.y - 0.09, y1 - w.y + 0.18], [a, 0.18, w.y - 0.09, y1 - w.y + 0.18]].forEach(([x, bw, by, bh]) => b.box(bw, bh, 0.42, X.dark, x, by, HALF + 0.16, 0.01));
-        b.box(w.w + 0.36, 0.18, 0.42, X.dark, 0, w.y - 0.18, HALF + 0.16, 0.01); b.box(w.w + 0.36, 0.18, 0.42, X.dark, 0, y1, HALF + 0.16, 0.01);
+        [-a, a].forEach((x) => b.box(0.2, y1 - w.y + 0.2, 0.36, X.panel, x, w.y - 0.1, HALF + 0.16, 0.01));
+        b.box(w.w + 0.4, 0.2, 0.36, X.panel, 0, w.y - 0.2, HALF + 0.16, 0.01); b.box(w.w + 0.4, 0.2, 0.36, X.panel, 0, y1, HALF + 0.16, 0.01);
       }
-      // deraza romlari
+      if (side === 'n' && f > 1) [-15.6, 0, 15.6].forEach((x) => b.box(0.9, H, 0.14, X.pilaster, x, 0, HALF + 0.13, 0.01));
+      if ((side === 'e' || side === 'w') && f > 1) [-7.6, 7.6].forEach((x) => b.box(0.9, H, 0.14, X.pilaster, x, 0, HALF + 0.13, 0.01));
+      // deraza romlari: oq plastik, o'rtada tik va yuqorida yotiq bo'linma
       WINDOWS.filter((w) => w.floor === f && w.side === side).forEach((w) => {
-        const x = localU(w), z = HALF, t = 0.055, top = w.h + (w.arch ? w.w / 2 : 0);
-        const fr = w.kind === 'win' ? X.frame : X.dark;
-        if (w.kind !== 'door') { b.box(w.w + 0.22, 0.07, 0.3, fr, x, w.y - 0.07, z + 0.1, 0.01); }
+        const x = localU(w), z = HALF, t = 0.065, top = w.h + (w.arch ? w.w / 2 : 0), fr = w.kind === 'big' ? X.dark : X.frame;
+        if (w.kind !== 'door') b.box(w.w + 0.16, 0.05, 0.26, fr, x, w.y - 0.05, z + 0.1, 0.01);
         b.box(t, w.h, 0.1, fr, x - w.w / 2 + t / 2, w.y, z, 0); b.box(t, w.h, 0.1, fr, x + w.w / 2 - t / 2, w.y, z, 0);
         b.box(w.w, t, 0.1, fr, x, w.y, z, 0); b.box(w.w, t, 0.1, fr, x, w.y + w.h - (w.arch ? t / 2 : t), z, 0);
         if (w.kind === 'win') {
-          b.box(0.045, top - 0.03, 0.07, fr, x, w.y, z, 0); if (!w.arch) b.box(w.w, 0.045, 0.07, fr, x, w.y + w.h * 0.68, z, 0);
-          if (w.arch) { const ring = new THREE.RingGeometry(w.w / 2 - t, w.w / 2 + 0.07, 18, 1, 0, Math.PI); b.add(ring, fr, x, w.y + w.h, z + 0.11); const r2 = ring.clone(); r2.rotateY(Math.PI); b.add(r2, fr, x, w.y + w.h, z - 0.11); }
-        } else { const n = w.kind === 'door' ? 4 : 2; for (let i = 1; i < n; i++) b.box(0.05, w.h, 0.08, fr, x - w.w / 2 + (i * w.w) / n, w.y, z, 0); if (w.kind === 'door') { b.box(w.w, 0.05, 0.08, fr, x, 2.1, z, 0); [-0.09, 0.09].forEach((q) => b.box(0.03, 0.7, 0.05, X.bronzePlain, x + q, 0.8, z + 0.09, 0)); } }
+          b.box(0.07, top - 0.03, 0.07, fr, x, w.y, z, 0); if (!w.arch) b.box(w.w, 0.06, 0.07, fr, x, w.y + w.h * 0.68, z, 0);
+          if (w.arch) { const ring = new THREE.RingGeometry(w.w / 2 - t, w.w / 2 + 0.05, 18, 1, 0, Math.PI); b.add(ring, fr, x, w.y + w.h, z + 0.11); const r2 = ring.clone(); r2.rotateY(Math.PI); b.add(r2, fr, x, w.y + w.h, z - 0.11); }
+        } else { const n = w.kind === 'door' ? 4 : 3; for (let i = 1; i < n; i++) b.box(0.05, w.h, 0.08, fr, x - w.w / 2 + (i * w.w) / n, w.y, z, 0); if (w.kind === 'door') { b.box(w.w, 0.05, 0.08, fr, x, 2.1, z, 0); [-0.09, 0.09].forEach((q) => b.box(0.03, 0.7, 0.05, X.metal, x + q, 0.8, z + 0.09, 0)); } else { b.box(0.5, 0.62, 0.08, X.panel, x, w.y + 0.95, z + 0.02, 0.01); } }
       });
-    }));
-    // karniz va LED chiziq
-    const ly = y + B.H - 0.16;
-    b.add(slabGeo(ringShape(B.W + 1.0, 0.55, 0.62), 0.13, 0.015), X.dark, 0, ly - 0.05, 0);
-    glow.add(tubeRect(B.W + 1.05, B.W + 1.05, 0.57, 0.032), X.led(f), 0, ly + 0.03, 0);
-    if (f === 1 || f === B.FLOORS - 1) glow.add(tubeRect(B.W + 1.03, B.W + 1.03, 0.56, 0.017), X.split, 0, ly - 0.085, 0);
+    }); });
+    if (f === 1) cornice(b, X.dark, 0.26, 0.14, y + H - 0.12, 0.3);
   }
+  // devorni yuqori-pastga yorituvchi chiroqlar
+  WALL_LAMPS.forEach((x) => { b.box(0.13, 0.26, 0.14, X.dark, x, LAMP_Y - 0.13, Z + 0.2, 0.01); glow.box(0.09, 0.012, 0.09, X.warm, x, LAMP_Y + 0.135, Z + 0.2, 0); glow.box(0.09, 0.012, 0.09, X.warm, x, LAMP_Y - 0.145, Z + 0.2, 0); });
 
-  /* kirish: ayvon, zinapoya, fasad markazini o'rab turgan yorug' kontur */
-  const z = HALF;
-  b.box(6.4, 0.32, 3, X.dark, 0, floorY(1) + 2.72, z + 1.5, 0.04); glow.box(5.6, 0.03, 2.2, X.warm, 0, floorY(1) + 2.69, z + 1.5, 0);
-  [-2.95, 2.95].forEach((x) => { b.box(0.3, 2.72, 0.3, X.dark, x, floorY(1), z + 2.7, 0.03); glow.box(0.02, 2.5, 0.32, X.strip, x * 0.945, floorY(1) + 0.1, z + 2.7, 0); });
-  glow.box(6.42, 0.03, 0.03, X.strip, 0, floorY(1) + 2.8, z + 3.01, 0);
-  b.box(6.6, 0.2, 3.4, X.step, 0, 0.2, z + 1.7, 0.02); for (let i = 0; i < 2; i++) { b.box(6.6 + i * 0.7, 0.1, 0.36, X.step, 0, 0.2 - i * 0.1 + 0.1 * (1 - i), z + 3.55 + i * 0.32, 0.01); }
-  const top = floorY(4) + B.H - 0.3, y2 = floorY(2);
-  // pastga qarab silliq kengayadigan yorug' kontur
-  [-1, 1].forEach((s) => {
-    const c = new THREE.CatmullRomCurve3([[2.36, top], [2.36, y2 + 5], [2.36, y2 + 1.5], [2.44, y2 + 0.62], [2.8, y2 + 0.24], [3.6, y2 + 0.08], [5, y2 + 0.04]].map(([x, y]) => new THREE.Vector3(s * x, y, z + 0.34)));
-    glow.add(new THREE.TubeGeometry(c, 40, 0.026, 6), X.strip);
+  /* kirish: qora ayvon, keng granit zinapoya, po'lat tutqichlar */
+  const y1 = floorY(1), n = 8, st = 0.34;
+  b.box(6.6, 0.55, 3.1, X.dark, 0, y1 + 2.62, Z + 1.55, 0.03); glow.box(5.2, 0.02, 1.6, X.canopy, 0, y1 + 2.605, Z + 1.5, 0);
+  [-3.05, 3.05].forEach((x) => b.box(0.16, 2.65, 0.16, X.dark, x, y1, Z + 2.85, 0.02));
+  b.box(6.6, B.BASE - 0.02, 3.1, X.step, 0, 0, Z + 1.55, 0.02);
+  for (let i = 0; i < n; i++) b.box(6.6, (B.BASE * (n - i)) / (n + 1), st + 0.03, X.step, 0, 0, Z + 3.1 + (i + 0.5) * st, 0.012);
+  const run = n * st, sl = Math.atan2(B.BASE, run);
+  [-3.2, -1.7, 1.7, 3.2].forEach((x) => { b.box(0.05, 0.05, Math.hypot(run, B.BASE), X.steel, x, B.BASE / 2 + 0.88, Z + 3.1 + run / 2, 0.02, [sl, 0, 0]); for (let i = 0; i < 4; i++) { const k = i / 3; b.box(0.04, 0.92, 0.04, X.steel, x, B.BASE * (1 - k) * 0.95, Z + 3.15 + k * (run - 0.1), 0); } });
+  [-3.2, 3.2].forEach((x) => { b.box(0.05, 0.05, 2.9, X.steel, x, y1 + 0.9, Z + 1.55, 0.02); b.box(0.03, 0.03, 2.9, X.steel, x, y1 + 0.5, Z + 1.55, 0); });
+  b.box(1.1, 1.3, 0.5, X.fire, -5.4, 0.05, Z + 0.75, 0.03); // qizil o't o'chirish shkafi
+
+  /* tom: ikki nishabli to'q ko'k profnastil, yozuv old nishab ustida */
+  const ry = floorY(B.FLOORS) + B.H, RH = 2.3, ov = 0.55, hw = B.W / 2 + 0.35, hd = Z + ov;
+  cornice(b, X.pilaster, 0.3, 0.26, ry - 0.24, 0.3); cornice(b, X.dark, 0.42, 0.1, ry, 0.2);
+  const ang = Math.atan2(RH, hd), len = Math.hypot(RH, hd);
+  [1, -1].forEach((s) => {
+    b.box(hw * 2, 0.07, len, X.tin, 0, ry + 0.08 + RH / 2, (s * hd) / 2, 0, [s * ang, 0, 0]);
+    for (let i = 0; i <= 64; i++) b.box(0.05, 0.045, len, X.tin, -hw + (i * hw) / 32, ry + 0.13 + RH / 2, (s * hd) / 2, 0, [s * ang, 0, 0]);
   });
-
-  /* tom: parapet, quyosh panellari, konditsionerlar, yozuv */
-  const ry = floorY(B.FLOORS) + B.H;
-  b.add(slabGeo(roundRect(B.W + 0.9, B.W + 0.9, 0.5), 0.22, 0.02), X.roof, 0, ry - 0.02, 0);
-  b.add(slabGeo(ringShape(B.W + 1.0, 0.55, 0.4), 0.62, 0.02), X.pilaster, 0, ry + 0.1, 0);
-  for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) { b.box(3.4, 0.05, 1.55, X.solar, -6.2 + i * 3.7, ry + 0.75, -7 + k * 2.5, 0, [0.42, 0, 0]); b.box(0.06, 0.85, 0.06, X.metal, -7.6 + i * 3.7, ry + 0.2, -7.55 + k * 2.5, 0); b.box(0.06, 0.85, 0.06, X.metal, -4.8 + i * 3.7, ry + 0.2, -7.55 + k * 2.5, 0); }
-  [[6.6, 3.2], [3.8, 3.2], [6.6, 0.6]].forEach(([x, q]) => { b.box(1.9, 1.15, 1.3, X.hvac, x, ry + 0.35, q, 0.06); b.cyl(0.46, 0.46, 0.1, X.metal, x - 0.45, ry + 1.5, q); b.cyl(0.46, 0.46, 0.1, X.metal, x + 0.45, ry + 1.5, q); for (let i = 0; i < 6; i++) b.box(1.7, 0.04, 0.03, X.metal, x, ry + 0.5 + i * 0.14, q + 0.66, 0); });
-  b.box(3.6, 2.1, 3, X.panel, -6.4, ry + 0.1, 4, 0.04); b.box(0.9, 1.8, 0.05, X.dark, -5.6, ry + 0.2, 5.52, 0.02); glow.box(3.62, 0.03, 0.03, X.warm, -6.4, ry + 2.14, 5.52, 0);
+  b.box(hw * 2, 0.1, 0.4, X.tin, 0, ry + 0.1 + RH, 0, 0.03);
+  [-1, 1].forEach((s) => { const t = new THREE.Shape([[-Z, 0], [Z, 0], [0, RH * (Z / hd)]].map((p) => new THREE.Vector2(p[0], p[1]))); b.add(metreUV(new THREE.ExtrudeGeometry(t, { depth: 0.2, bevelEnabled: false }).rotateY(Math.PI / 2)), X.pilaster, s * (B.W / 2) - 0.1, ry + 0.02, 0); });
+  b.box(2.2, 1, 1.2, X.hvac, 13, ry + 0.9, -5, 0.05);
 
   const f = new FontLoader().parse(font as unknown as FontData);
-  const sign = new TextGeometry(B.sign, { font: f, size: 1.28, depth: 0.2, curveSegments: 5, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.02, bevelSegments: 1 });
+  const sign = new TextGeometry(B.sign, { font: f, size: 1.05, depth: 0.16, curveSegments: 5, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.02, bevelSegments: 1 });
   sign.computeBoundingBox();
   const sw = sign.boundingBox!.max.x - sign.boundingBox!.min.x; sign.translate(-sw / 2, 0, 0);
-  const sm = new THREE.Mesh(sign, [X.sign, X.signSide]); sm.position.set(0, ry + 0.98, HALF + 0.18); g.add(sm);
-  [0.86, 1.6].forEach((q) => b.box(sw + 0.4, 0.06, 0.06, X.metal, 0, ry + q, HALF + 0.1, 0));
-  for (let i = 0; i <= 8; i++) { const x = -sw / 2 + (i * sw) / 8; b.box(0.06, 1.7, 0.06, X.metal, x, ry + 0.4, HALF + 0.06, 0); b.box(0.05, 0.05, 1.5, X.metal, x, ry + 0.75, HALF - 0.65, 0, [-0.6, 0, 0]); }
+  const sz = Z + 0.05, sm = new THREE.Mesh(sign, [X.sign, X.signSide]); sm.position.set(0, ry + 0.62, sz); g.add(sm);
+  [0.55, 1.2].forEach((q) => b.box(sw + 0.4, 0.05, 0.05, X.metal, 0, ry + q, sz - 0.06, 0));
+  for (let i = 0; i <= 8; i++) { const x = -sw / 2 + (i * sw) / 8; b.box(0.05, 1.4, 0.05, X.metal, x, ry + 0.15, sz - 0.08, 0); }
 
   g.add(b.build(), glow.build({ cast: false, receive: false }));
   const bands = buildBands(); const glass = buildGlass();
   g.add(glass, bands.group);
   return { group: g, setHover: bands.set };
-}
-function ringShape(w: number, r: number, t: number) {
-  const s = roundRect(w, w, r); s.holes.push(new THREE.Path(roundRect(w - t * 2, w - t * 2, 0.05).getPoints(4))); return s;
 }
 
 /* ---------- oynalar: tashqaridan qaraganda ichida "xona" bor (interior mapping) ---------- */
@@ -189,10 +187,9 @@ function glassMat(f: number) {
 
 /* ---------- tanlangan qavat ustidagi oltin tasma ---------- */
 function buildBands() {
-  const group = new THREE.Group(), k = [0, 0, 0, 0], u = k.map(() => ({ value: 0 })), W = B.W + 1.24;
+  const group = new THREE.Group(), k = [0, 0, 0, 0], u = k.map(() => ({ value: 0 })), W = B.W + 0.75, D = B.D + 0.75;
   u.forEach((uK, i) => {
-    const s = roundRect(W, W, 0.6), geo = new THREE.ExtrudeGeometry(s, { depth: B.H, bevelEnabled: false, curveSegments: 8 }); geo.rotateX(Math.PI / 2); geo.translate(0, B.H, 0);
-    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+    const m = new THREE.Mesh(new THREE.BoxGeometry(W, B.H, D).translate(0, B.H / 2, 0), new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uK, uT: U.time },
       vertexShader: 'varying vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader: `uniform float uK,uT;varying vec3 vP,vN;void main(){if(abs(vN.y)>.5)discard;float y=vP.y/${B.H.toFixed(2)};
@@ -202,7 +199,7 @@ function buildBands() {
       }`,
     }));
     m.position.y = floorY(i + 1) - 0.1; m.renderOrder = 8; group.add(m);
-    const t = new THREE.Mesh(tubeRect(W + 0.02, W + 0.02, 0.62, 0.03), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.9, 0.7), transparent: true, opacity: 0 }));
+    const t = new THREE.Mesh(tubeRect(W + 0.02, D + 0.02, 0.1, 0.03), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.9, 0.7), transparent: true, opacity: 0 }));
     const t2 = t.clone(); t.position.y = floorY(i + 1) - 0.08; t2.position.y = floorY(i + 1) + B.H - 0.12; group.add(t, t2);
     m.onBeforeRender = () => { (t.material as THREE.MeshBasicMaterial).opacity = uK.value; };
   });

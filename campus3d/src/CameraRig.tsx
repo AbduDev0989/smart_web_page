@@ -4,22 +4,21 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { B, NORMAL, ROOMS, WINDOWS, floorY, roomAt, winPos, type Win } from './config';
 import { S, reduced, rig, useStore, type Preset } from './store';
-import { PAVILIONS } from './world/site';
 import { isLit } from './world/school';
 import { U } from './world/materials';
 import type { World } from './world';
 
 interface Orbit { az: number; el: number; d: number; x: number; y: number; z: number }
 const PRESETS: Record<Preset, Orbit> = {
-  umumiy: { az: -0.55, el: 0.13, d: 52, x: 4, y: 7.9, z: 0 },
-  old: { az: 0, el: 0.05, d: 42, x: 0, y: 7.6, z: 0 },
-  yon: { az: -1.5, el: 0.13, d: 46, x: 4, y: 7.2, z: 0 },
-  orqa: { az: 2.75, el: 0.2, d: 50, x: 0, y: 7, z: 0 },
-  kirish: { az: 0.2, el: 0.02, d: 15.5, x: 0, y: 3, z: 9 },
-  kocha: { az: -0.42, el: -0.085, d: 50, x: 1, y: 6.4, z: 0 },
-  bog: { az: 2.2, el: 0.1, d: 68, x: 24, y: 5, z: -2 },
+  umumiy: { az: -0.42, el: 0.2, d: 62, x: 0, y: 6.6, z: 0 },
+  old: { az: 0, el: 0.07, d: 48, x: 0, y: 7.4, z: 0 },
+  yon: { az: 1.05, el: 0.24, d: 56, x: 2, y: 6.5, z: 0 },
+  orqa: { az: 2.75, el: 0.36, d: 60, x: 0, y: 6, z: 0 },
+  kirish: { az: 0.1, el: 0.0, d: 12.4, x: 0, y: 3.3, z: 8 },
+  kocha: { az: 0.42, el: -0.1, d: 41, x: 0, y: 7.6, z: 2 },
+  bog: { az: 0.1, el: 0.13, d: 76, x: 0, y: 6.5, z: 8 },
 };
-const LIM = { d0: 14, d1: 105, e0: -0.12, e1: 1.25 };
+const LIM = { d0: 14, d1: 150, e0: -0.12, e1: 1.25 };
 const clamp = THREE.MathUtils.clamp, ss = THREE.MathUtils.smoothstep, UP = new THREE.Vector3(0, 1, 0);
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const quat = (yaw: number, pitch: number) => new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
@@ -71,10 +70,10 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
     const inwardLook = (w: Win) => { const t = gate(w, 0), [nx, nz] = NORMAL[w.side]; t.x -= nx * 7; t.z -= nz * 7; t.y = floorY(w.floor) + 1.45; return (p: THREE.Vector3) => lookQuat(p, t); };
     const pick = (floor: number, roomId?: string) => {
       const dir = cam.position.clone().setY(0).normalize();
-      const all = WINDOWS.filter((w) => w.floor === floor && w.kind !== 'door' && !(w.floor === 3 && w.kind === 'big'));
+      const all = WINDOWS.filter((w) => w.floor === floor && w.kind === 'win');
       const mine = roomId ? all.filter((w) => solidRoom(w)?.id === roomId) : [];
       const list = mine.length ? mine : all.filter((w) => isLit(w) && (solidRoom(w) || floor === 1));
-      const score = (w: Win) => { const [nx, nz] = NORMAL[w.side], [x, , z] = winPos(w); return (nx * dir.x + nz * dir.z) * 30 - Math.hypot(cam.position.x - x, cam.position.z - z) * 0.6 + (isLit(w) ? 4 : 0) + (w.kind === 'big' ? -8 : 0); };
+      const score = (w: Win) => { const [nx, nz] = NORMAL[w.side], [x, , z] = winPos(w); return (nx * dir.x + nz * dir.z) * 30 - Math.hypot(cam.position.x - x, cam.position.z - z) * 0.6 + (isLit(w) ? 4 : 0) ; };
       return list.sort((a, b) => score(b) - score(a))[0] ?? all[0];
     };
 
@@ -90,9 +89,9 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
       S().set({ mode: 'fly', floor, hover: 0, spot: null, room: null, lights: true, curtain: true, info: false });
       const [nx, nz] = NORMAL[w.side], g0 = gate(w, 0); let x: number, z: number, yaw: number, pitch = -0.08;
       if (data) { [x, z] = nav.nearest(data.spot.x, data.spot.z, (a, b) => roomAt(floor, a, b) === room); yaw = data.spot.yaw; pitch = data.spot.pitch; }
-      else { [x, z] = nav.nearest(g0.x - nx * 1.5, g0.z - nz * 1.5); yaw = Math.atan2(nx, nz) - 0.35; }
+      else { [x, z] = nav.nearest(g0.x - nx * 1.5, g0.z - nz * 1.5); yaw = nz > 0 ? (x > 0 ? 1.2 : -1.2) : Math.atan2(nx, nz) - 0.35; }
       const end = new THREE.Vector3(x, floorY(floor) + B.EYE, z), n = new THREE.Vector3(nx, 0, nz);
-      const far = g0.clone().addScaledVector(n, 9); far.y += 0.6;
+      const far = g0.clone().addScaledVector(n, nz > 0 ? 9 : 6.5); far.y += nz > 0 ? 0.6 : 2.8;
       fly([cam.position.clone(), far, g0.clone().addScaledVector(n, 2), g0.clone().addScaledVector(n, 0.4), g0.clone().addScaledVector(n, -0.5), end], cam.quaternion.clone(), inwardLook(w), quat(yaw, pitch), {
         dur: 2.9, f0: cam.fov, f1: fovIn, out: false, tick: (t) => { U.open[floor - 1].value = ss(t, 0.12, 0.42); },
         done: () => { st.p.copy(end); st.yaw = st.gy = yaw; st.pitch = st.gp = pitch; if (S().mode === 'fly') S().set({ mode: 'in', spot: room?.id ?? 'hall', room: room?.id ?? null }); if (spot && spot !== room?.id) rig.goto(spot); },
@@ -114,7 +113,7 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
       const leave = () => {
         const o: Orbit = st.home ?? scaled('umumiy'), side = Math.atan2(nx, nz); if (Math.abs(wrap(o.az - side)) > 1.1) o.az = side + (Math.sign(wrap(o.az - side)) || 1) * 0.55;
         o.d = Math.max(o.d, 34); st.o = { ...o }; st.g = { ...o };
-        const to = orbitPos(o), qOut = lookQuat(to, new THREE.Vector3(o.x, o.y, o.z)), far = g0.clone().addScaledVector(n, 9); far.y += 0.6;
+        const to = orbitPos(o), qOut = lookQuat(to, new THREE.Vector3(o.x, o.y, o.z)), far = g0.clone().addScaledVector(n, nz > 0 ? 9 : 6.5); far.y += nz > 0 ? 0.6 : 2.8;
         fly([cam.position.clone(), g0.clone().addScaledVector(n, -0.5), g0.clone().addScaledVector(n, 0.4), g0.clone().addScaledVector(n, 2), far, to], cam.quaternion.clone(), inwardLook(w), qOut, {
           dur: 2.9, f0: cam.fov, f1: fovOut, out: true, tick: (t) => { U.open[floor - 1].value = ss(t, 0.12, 0.42); },
           done: () => { S().set({ mode: 'out', preset: null, tv: false }); st.idle = -3; world.floors.forEach((d) => { d.group.visible = false; }); },
@@ -144,7 +143,7 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
       if (spot === 'deraza') {
         const cur = roomAt(floor, st.p.x, st.p.z), all = WINDOWS.filter((w) => w.floor === floor && w.kind === 'win');
         let l = all.filter((w) => cur && solidRoom(w)?.id === cur.id); if (!l.length) l = all;
-        const sc = (w: Win) => Math.hypot(winPos(w)[0] - st.p.x, winPos(w)[2] - st.p.z) - (w.side === 'e' ? 9 : w.side === 's' ? 2 : 0), w = l.sort((a, b) => sc(a) - sc(b))[0], [nx, nz] = NORMAL[w.side], g = gate(w, 0);
+        const sc = (w: Win) => Math.hypot(winPos(w)[0] - st.p.x, winPos(w)[2] - st.p.z) - (w.side === 's' ? 5 : 0), w = l.sort((a, b) => sc(a) - sc(b))[0], [nx, nz] = NORMAL[w.side], g = gate(w, 0);
         inside = solidRoom(w); const at = nav.nearest(g.x - nx * 0.75, g.z - nz * 0.75, (a, b) => roomAt(floor, a, b) === inside); [x, z] = at;
         const [wx, , wz] = winPos(w); yaw = Math.atan2(-(wx + nx * 1.5 - x), -(wz + nz * 1.5 - z)); pitch = -0.1; S().set({ curtain: true });
       } else {
@@ -213,7 +212,7 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
     const el = label.current, h = s.mode === 'out' ? s.hover : 0;
     if (el) {
       if (h) {
-        v.copy(cam.position).setY(0).normalize(); const [x, z] = Math.abs(v.x) > Math.abs(v.z) ? [Math.sign(v.x) * 10.6, clamp(v.z * 14, -10, 10)] : [clamp(v.x * 14, -10, 10), Math.sign(v.z) * 10.6];
+        const hw = B.W / 2, hd = B.D / 2, cx = cam.position.x, cz = cam.position.z, [x, z] = Math.abs(cx) / hw > Math.abs(cz) / hd ? [Math.sign(cx) * (hw + 0.6), clamp(cz * 0.3, -hd, hd)] : [clamp(cx * 0.3, -hw, hw), Math.sign(cz) * (hd + 0.6)];
         v.set(x, floorY(h) + B.H / 2, z).project(cam); el.style.transform = `translate(-50%,-50%) translate(${((v.x + 1) / 2) * size.width}px,${((1 - v.y) / 2) * size.height}px)`; el.style.opacity = '1';
       } else el.style.opacity = '0';
     }
@@ -223,11 +222,12 @@ export function CameraRig({ world, label }: { world: World; label: React.RefObje
   return null;
 }
 
-/** Kamera yer ostiga, bino yoki ayvoncha ichiga kirib ketmasin. */
+/** Kamera yer ostiga, maktab yoki qo'shni uylar ichiga kirib ketmasin. */
 function safe(p: THREE.Vector3) {
-  p.y = Math.max(p.y, 1.5);
-  const m = 12.6; if (Math.abs(p.x) < m && Math.abs(p.z) < m && p.y < 18.5) { const dx = m - Math.abs(p.x), dz = m - Math.abs(p.z), up = 18.5 - p.y; if (up < dx && up < dz) p.y = 18.5; else if (dx < dz) p.x = m * (Math.sign(p.x) || 1); else p.z = m * (Math.sign(p.z) || 1); }
-  if (Math.abs(p.x) < 4.2 && p.z < 14.6 && p.z > 0 && p.y < 4.2) p.z = 14.6;
-  for (const [x, z] of PAVILIONS) if (Math.hypot(p.x - x, p.z - z) < 5.5 && p.y < 4.4) p.y = 4.4;
+  // old tomonda (ko'cha va bog') pastga tushish mumkin, uylar tomonda tomlardan balandroq
+  p.y = Math.max(p.y, 1.7 + 9.8 * ss(-p.z, -24, -9));
+  const mx = B.W / 2 + 2.6, mz = B.D / 2 + 2.6, top = 19.8;
+  if (Math.abs(p.x) < mx && Math.abs(p.z) < mz && p.y < top) { const dx = mx - Math.abs(p.x), dz = mz - Math.abs(p.z), up = top - p.y; if (up < dx && up < dz) p.y = top; else if (dx < dz) p.x = mx * (Math.sign(p.x) || 1); else p.z = mz * (Math.sign(p.z) || 1); }
+  if (Math.abs(p.x) < 4.2 && p.z < 14.8 && p.z > 0 && p.y < 4.8) p.z = 14.8;
   return p;
 }

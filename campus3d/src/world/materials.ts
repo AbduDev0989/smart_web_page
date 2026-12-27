@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { B, COL, ledColor, floorY } from '../config';
+import { B, COL, floorY } from '../config';
 import { canvasTex, rng } from './util';
 
 /** Hamma shaderlar uchun umumiy vaqt va holatlar. */
@@ -62,24 +62,21 @@ const stone = (base: string, vein: string, seed: number, tile = 0) => canvasTex(
   if (tile) { g.strokeStyle = 'rgba(40,40,50,.32)'; g.lineWidth = 2.5; const s = w / tile; for (let i = 0; i < tile; i++) { g.strokeRect(i * s, -4, s, h + 8); g.strokeRect(-4, i * s, w + 8, s); } }
 }, { repeat: [1 / 2.4, 1 / 2.4] });
 const carpet = canvasTex(256, 256, (g, w, h) => { const r = rng(9); g.fillStyle = '#bdbdbd'; g.fillRect(0, 0, w, h); speckle(g, w, h, 9000, ['#fff', '#6f6f6f', '#999'], 2.4, 0.5, r); }, { repeat: [1, 1] });
-const perforated = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#000';
-  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.beginPath(); g.arc((x + (y % 2 ? 0.75 : 0.25)) * 32, (y + 0.5) * 32, 6 + 5 * Math.sin(x * 0.8 + 1) ** 2, 0, 7); g.fill(); }
-}, { repeat: [1.6, 1.6], data: true });
 
 /* ------------ fasad ------------ */
-const LED_Y = [1, 2, 3, 4].map((n) => floorY(n) + B.H - 0.16);
-const c3 = (hex: string) => { const c = new THREE.Color(hex); return `vec3(${c.r.toFixed(3)},${c.g.toFixed(3)},${c.b.toFixed(3)})`; };
+/** Fasad chiroqlari: devorni yuqoriga va pastga yoritadi (kechki suratdagi kabi). */
+export const WALL_LAMPS = [-12.1, -5.85, 5.85, 12.1], LAMP_Y = floorY(4) - 0.15;
 
-/** Fasad materiali: LED chiziqlar devorga tushiradigan yorug'lik shaderda hisoblanadi (haqiqiy lampa kerak emas). */
+/** Fasad materiali: devor chiroqlari va qizil yozuv yorug'ligi shaderda hisoblanadi (haqiqiy lampa kerak emas). */
 function facade(p: THREE.MeshStandardMaterialParameters) {
   const m = new THREE.MeshStandardMaterial(p);
   m.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFW=(modelMatrix*vec4(transformed,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFW;').replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       vec3 wash=vec3(0.);
-      ${LED_Y.map((y, i) => `{float d=${y.toFixed(3)}-vFW.y;wash+=${c3(ledColor(i + 1))}*(d>0.?exp(-d*2.4):exp(d*4.5))*.55;}`).join('\n')}
-      wash+=vec3(1.,.55,.22)*exp(-max(vFW.y-.4,0.)*.85)*.30;
+      if(vFW.z>7.8){float ly=abs(vFW.y-${LAMP_Y.toFixed(2)});${WALL_LAMPS.map((x) => `{float q=(vFW.x-(${x.toFixed(2)}))/(.16+.34*ly);wash+=vec3(1.,.68,.34)*exp(-q*q)*exp(-ly*.75)*2.6*smoothstep(.05,.3,ly);}`).join('')}
+        wash+=vec3(1.,.07,.09)*exp(-abs(vFW.y-${(floorY(4) + B.H).toFixed(2)})*1.1)*exp(-pow(abs(vFW.x)/7.,4.))*.8;}
+      wash+=vec3(1.,.55,.22)*exp(-max(vFW.y-.4,0.)*.6)*.28;
       totalEmissiveRadiance+=diffuseColor.rgb*wash;`);
   };
   return m;
@@ -100,12 +97,13 @@ export const X = {
   slatBack: facade({ color: '#3a1f12', roughness: 0.9 }),
   frame: facade({ color: COL.frame, roughness: 0.4 }),
   dark: facade({ color: '#0f1622', roughness: 0.35, metalness: 0.5 }),
+  plinth: facade({ color: '#ffffff', map: stone('#24272c', '#6f747c', 23, 3), roughness: 0.4 }),
+  tin: std({ color: '#3b4a68', roughness: 0.42, metalness: 0.55 }),
+  steel: std({ color: '#c3c8ce', roughness: 0.25, metalness: 0.9 }),
+  fire: std({ color: '#b3171c', roughness: 0.5 }),
+  canopy: glow('#ffe3bd', 1.5),
   roof: std({ color: '#30353f', map: plaster, roughness: 0.92 }),
   hvac: std({ color: '#9aa1aa', roughness: 0.45, metalness: 0.6 }),
-  solar: std({ color: '#ffffff', roughness: 0.12, metalness: 0.7, map: canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#0b1e4a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7f95c4'; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.strokeRect((i * w) / 4, -2, w / 4, h + 4); g.strokeRect(-2, (i * h) / 4, w + 4, h / 4); } }, { repeat: [1.4, 1.4] }) }),
-  bronze: std({ color: COL.bronze, roughness: 0.34, metalness: 0.85, emissive: '#ff9a45', emissiveIntensity: 1.5, emissiveMap: canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = '#ffb066'; g.beginPath(); g.arc((x + (y % 2 ? 0.75 : 0.25)) * 32, (y + 0.5) * 32, 6 + 5 * Math.sin(x * 0.8 + 1) ** 2, 0, 7); g.fill(); }
-  }, { repeat: [1.6, 1.6] }), bumpMap: perforated, bumpScale: 1 }),
   bronzePlain: std({ color: COL.bronze, roughness: 0.3, metalness: 0.9 }),
   metal: std({ color: '#2a3140', roughness: 0.38, metalness: 0.8 }),
   paver: std({ color: '#8f8a84', map: stone('#d8d2c8', '#8b8378', 21, 4), roughness: 0.72 }),
@@ -114,9 +112,6 @@ export const X = {
   lampHead: glow('#ffd9a6', 5),
   sign: glow('#ff1236', 2.3),
   signSide: std({ color: '#5c0a1c', emissive: COL.sign, emissiveIntensity: 0.45, roughness: 0.5 }),
-  split: glow(COL.ledSplit, 3),
-  strip: glow('#dff2ff', 2.6),
-  led: (f: number) => glow(ledColor(f), f === 2 || f === 3 ? 2.2 : 3),
 };
 
 /* ------------ ichki xonalar ------------ */
@@ -137,8 +132,8 @@ export function inner(p: THREE.MeshStandardMaterialParameters) {
         float fy=mod(vIW.y-${B.BASE.toFixed(2)},${B.H.toFixed(2)});
         float ao=mix(.42,1.,smoothstep(0.,.8,fy))*mix(1.,.80,smoothstep(2.35,2.95,fy)*step(abs(n.y),.5));
         float wrap=n.y>0.?mix(.66,1.,n.y):mix(.66,.50,-n.y);
-        vec3 warm=vec3(1.,.75,.47)*.47*wrap*(.94+.06*n.x+.05*n.z);
-        float win=smoothstep(4.5,10.,max(abs(vIW.x),abs(vIW.z)));
+        vec3 warm=vec3(1.,.90,.74)*.46*wrap*(.94+.06*n.x+.05*n.z);
+        float win=max(smoothstep(11.,16.,abs(vIW.x)),smoothstep(3.,8.,abs(vIW.z)));
         vec3 blue=vec3(.12,.19,.42)*(.18+.34*win)*(.7+.3*n.y);
         reflectedLight.indirectDiffuse+=diffuseColor.rgb*(warm*uLights+blue)*ao;
       }`);
@@ -156,8 +151,23 @@ const emis = (hex: string, k: number, u: { value: number }, off = 0.02) => {
 const fab = fabric(31), oakT = wood('#c08a55', '#5c3113', '#f2cf9d', 41), walT = wood('#7a4a2b', '#25100a', '#b98357', 42);
 const cloth = (c: string, r = 0.95) => inner({ color: c, map: fab, bumpMap: fab, bumpScale: 0.5, roughness: r });
 export const I = {
-  wall: inner({ color: '#dccbb2', map: plaster, roughness: 0.94 }),
-  ceil: inner({ color: '#e9dfd0', roughness: 0.95 }),
+  green: inner({ color: '#cbdcb9', map: plaster, roughness: 0.93 }),        // sinf devorlari
+  white: inner({ color: '#f1efe9', roughness: 0.5 }),
+  chalk: inner({ color: '#ffffff', map: canvasTex(512, 512, (g, w, h) => { const r = rng(71); g.fillStyle = '#1f4a38'; g.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(220,235,225,${r() * 0.05})`; g.beginPath(); g.ellipse(r() * w, r() * h, 60 + r() * 90, 14 + r() * 20, r() * 0.6 - 0.3, 0, 7); g.fill(); } }), roughness: 0.85 }),
+  lino: inner({ color: '#ffffff', map: stone('#b9bab6', '#8b8d8c', 56), roughness: 0.42, envMapIntensity: 0.5 }),   // kulrang linoleum
+  tile: inner({ color: '#ffffff', map: stone('#e4e0d8', '#a3937c', 57, 4), roughness: 0.16, envMapIntensity: 0.9 }), // qabulxona kafeli
+  laminate: inner({ color: '#ffffff', map: planks(['#a89a8a', '#9c8d7d', '#b3a697', '#a29384'], 58), roughness: 0.5, envMapIntensity: 0.4 }),
+  gymFloor: inner({ color: '#ffffff', map: stone('#1f6b57', '#2f8a70', 59), roughness: 0.5, envMapIntensity: 0.45 }),
+  desk: inner({ color: '#9aa0a6', roughness: 0.32, envMapIntensity: 0.6 }),  // kulrang parta
+  leg: inner({ color: '#16254a', roughness: 0.45 }),                          // to'q ko'k yon panel
+  ply: inner({ color: '#ffffff', map: wood('#d9b27c', '#a9793f', '#f3d9ae', 44), roughness: 0.5 }),
+  door: inner({ color: '#ffffff', map: wood('#c9794a', '#7d3d1b', '#e9a878', 45), roughness: 0.45 }),
+  doorFrame: inner({ color: '#7f8286', roughness: 0.5 }),
+  milk: inner({ color: '#dfe8e6', roughness: 0.18, envMapIntensity: 0.8 }),
+  blueSeat: inner({ color: '#2f66b5', roughness: 0.55 }),
+  charcoal: inner({ color: '#4b4e52', roughness: 0.5 }),
+  wall: inner({ color: '#ebe3d6', map: plaster, roughness: 0.94 }),
+  ceil: inner({ color: '#efece6', roughness: 0.95 }),
   oakFloor: inner({ color: '#ffffff', map: planks(['#b98350', '#a9733f', '#c4915e', '#b07b48'], 51), roughness: 0.42, envMapIntensity: 0.5 }),
   darkFloor: inner({ color: '#ffffff', map: planks(['#7b5233', '#6b452a', '#87603d'], 52), roughness: 0.4, envMapIntensity: 0.5 }),
   marble: inner({ color: '#ffffff', map: stone('#ded4c4', '#8d7a62', 53, 3), roughness: 0.2, envMapIntensity: 0.9 }),
@@ -174,7 +184,6 @@ export const I = {
   mint: cloth('#8fcbb0'),
   orange: cloth('#e88148'),
   red: cloth('#a83a2c', 0.8),
-  white: inner({ color: '#f3f1ec', roughness: 0.4 }),
   gloss: inner({ color: '#fbfaf7', roughness: 0.16, envMapIntensity: 0.7 }),
   black: inner({ color: '#14171d', roughness: 0.35, metalness: 0.3 }),
   steel: inner({ color: '#aeb4bd', roughness: 0.28, metalness: 0.85, envMapIntensity: 1 }),

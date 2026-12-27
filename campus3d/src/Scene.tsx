@@ -73,7 +73,7 @@ function Lights({ world }: { world: World }) {
   const place = (key: string) => {
     if (key === 'out') { pts.current.forEach((p, i) => { const o = OUT[i]; p!.position.set(...o.p); p!.color.set(o.c); p!.distance = o.d; }); return; }
     const [f, id] = key.split(':'), fd = world.floors[+f - 1], r = fd.rooms.get(id), l = r?.lamps ?? fd.hall.lamps;
-    pts.current.forEach((p, i) => { p!.position.copy(l[i]); p!.color.set('#ffc894'); p!.distance = 7.5; });
+    pts.current.forEach((p, i) => { p!.position.copy(l[i]); p!.color.set('#fff0dc'); p!.distance = 7.5; });
     const y = floorY(+f), cx = r ? r.room.cx : fd.hall.lamps[0].x, cz = r ? r.room.cz : fd.hall.lamps[0].z, sp = spot.current!;
     sp.position.set(cx, y + 2.72, cz); sp.target.position.set(cx + 0.01, y, cz); sp.target.updateMatrixWorld(); sp.shadow.needsUpdate = true;
     cur.current.tvOk = !!r?.tv; if (r?.tv) tv.current!.position.copy(r.tv);
@@ -83,13 +83,13 @@ function Lights({ world }: { world: World }) {
       <hemisphereLight ref={hemi} args={['#8fa2ff', '#5a4136', 0.85]} />
       <directionalLight ref={sun} position={[-52, 46, 30]} color="#a9b6ff" intensity={0.75} castShadow={high} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.05} shadow-camera-left={-46} shadow-camera-right={46} shadow-camera-top={46} shadow-camera-bottom={-46} shadow-camera-near={5} shadow-camera-far={150} />
       {[0, 1, 2, 3].map((i) => <pointLight key={i} ref={(p) => { pts.current[i] = p; }} decay={1.7} intensity={0} />)}
-      <spotLight ref={spot} angle={1.22} penumbra={0.9} decay={1.6} distance={9} color="#ffcf9c" intensity={0} castShadow={high} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0008} shadow-normalBias={0.02} shadow-radius={5} />
+      <spotLight ref={spot} angle={1.22} penumbra={0.9} decay={1.6} distance={9} color="#fff1df" intensity={0} castShadow={high} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0008} shadow-normalBias={0.02} shadow-radius={5} />
       <pointLight ref={tv} color="#8fb4ff" distance={7} decay={1.6} intensity={0} />
     </>
   );
 }
 const OUT: { p: [number, number, number]; c: string; k: number; d: number }[] = [
-  { p: [0, 2.6, 12.4], c: '#ffbf85', k: 16, d: 16 }, { p: [0, 15.6, 12.2], c: '#ff3a60', k: 14, d: 13 }, { p: [-13.5, 1.4, 13.5], c: '#ffb473', k: 12, d: 18 }, { p: [13.5, 1.4, 13.5], c: '#ffb473', k: 12, d: 18 },
+  { p: [0, 3.6, 10.6], c: '#ffd9ad', k: 18, d: 16 }, { p: [0, 15.4, 10.2], c: '#ff2f3f', k: 12, d: 12 }, { p: [-13, 2.4, 15], c: '#ffb473', k: 12, d: 20 }, { p: [13, 2.4, 15], c: '#ffb473', k: 12, d: 20 },
 ];
 function nearRoom(w: World, f: number, p: THREE.Vector3) {
   let b = 'hall', d = 1e9; w.floors[f - 1].rooms.forEach((r, id) => { const q = Math.hypot(Math.max(r.room.x0 - p.x, 0, p.x - r.room.x1), Math.max(r.room.z0 - p.z, 0, p.z - r.room.z1)); if (q < d) { d = q; b = id; } }); return b;

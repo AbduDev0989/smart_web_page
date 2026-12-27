@@ -5,7 +5,7 @@ Statik sayt: HTML + CSS + JavaScript (build shart emas, faqat 3D kampus o'zgarsa
 ## Tuzilishi
 - `index.html` — bosh sahifa (hero, biz haqimizda, 3D kampus, dasturlar, maktab hayoti, qabul, FAQ, fikrlar, yangiliklar, footer)
 - `register.html` — 5 bosqichli ro'yxatdan o'tish sahifasi (demo: hech qayerga yubormaydi)
-- `campus3d/` — 3D kampus manbasi (Vite + React + TypeScript + Three.js). O'lcham, rang va qavat rejalari: `campus3d/src/config.ts`
+- `campus3d/` — 3D kampus manbasi (Vite + React + TypeScript + Three.js). O'lcham, rang va qavat rejalari: `campus3d/src/config.ts`. Atrofdagi yo'l va binolar: `campus3d/src/world/geo.ts` (© OpenStreetMap mualliflari, ODbL)
 - `3d/` — 3D kampusning yig'ilgan nusxasi (saytga shu ulanadi; `3d/index.html` — to'liq ekranli alohida sahifa). Qo'lda tahrirlanmaydi
 - `js/campus.js` — eski 3D kampus (endi ulanmagan, zaxira sifatida turibdi)
 - `js/i18n.js` — UZ / RU / EN tarjima lug'ati

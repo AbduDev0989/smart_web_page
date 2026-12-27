@@ -8,6 +8,7 @@ export default defineConfig({
   build: {
     outDir: '../3d',
     emptyOutDir: true,
+    assetsInlineLimit: 200000, // devor rasmlari JS ichida: sayt qaysi manzilda ochilsa ham topiladi
     chunkSizeWarningLimit: 2500,
     rollupOptions: { output: { entryFileNames: 'campus.js', assetFileNames: 'campus[extname]', chunkFileNames: '[name].js' } },
   },
