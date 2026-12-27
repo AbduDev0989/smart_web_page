@@ -9,6 +9,14 @@
   function add(list) { list.forEach(function (r) { D[r[0]] = { ru: r[1], en: r[2], uz: r[3] }; }); }
 
   add([
+    /* olimpiadalar katalogi */
+    ['Olimpiadalar', 'Олимпиады', 'Olympiads'],
+    ['Olimpiadalar katalogi', 'Каталог олимпиад', 'Olympiad catalogue'],
+    ['Xalqaro olimpiadalar', 'Международные олимпиады', 'International olympiads'],
+    ['Respublika olimpiadalari', 'Республиканские олимпиады', 'National olympiads'],
+    ['Olimpiadalar katalogi — Smart maktabi', 'Каталог олимпиад — школа Smart', 'Olympiad catalogue — Smart School'],
+  ]);
+  add([
     /* header, menu, hero */
     ['A smarter way to learn.', 'Учиться — по-умному.', 'A smarter way to learn.', "Bilim olishning aqlli yo'li."],
     ['A brighter way to grow.', 'Расти — ярко.', 'A brighter way to grow.', "Yorqin kelajak sari."],
@@ -72,6 +80,35 @@
     ["o'quvchilar", 'ученики', 'students'],
 
     /* 3D */
+    ["Smart binosining 4 qavatini aylanib chiqing: qavatni bosing — kamera derazadan ichkariga olib kiradi, xonalar bo'ylab o'zingiz yurasiz.", "Осмотрите 4 этажа здания Smart: нажмите на этаж — камера влетит в окно, а дальше ходите по кабинетам сами.", "Explore the 4 floors of the Smart building: tap a floor and the camera flies in through the window, then walk the rooms yourself."],
+    ["Xonalar joylashuvi maktabning qavat rejalari asosida, fasad bino surati asosida qurilgan. Mebel, jihozlar va bino atrofidagi manzara shartli ko'rsatilgan.", "Расположение кабинетов построено по поэтажным планам школы, фасад — по фотографии здания. Мебель, оборудование и окружение здания показаны условно.", "Room layout follows the school's floor plans and the façade follows a photo of the building. Furniture, equipment and the surroundings are illustrative."],
+    ["Umumiy", "Общий вид", "Overview"],
+    ["Old", "Спереди", "Front"],
+    ["Yon", "Сбоку", "Side"],
+    ["Orqa", "Сзади", "Back"],
+    ["Kirish", "Вход", "Entrance"],
+    ["Ko'cha", "Улица", "Street"],
+    ["Bog'", "Парк", "Park"],
+    ["Qavatni tanlang va ustiga bosing", "Выберите этаж и нажмите на него", "Choose a floor and click it"],
+    ["360° · Aylantirish uchun suring", "360° · Потяните, чтобы повернуть", "360° · Drag to rotate"],
+    ["Tashqariga", "Наружу", "Outside"],
+    ["Deraza", "Окно", "Window"],
+    ["Foye", "Фойе", "Lobby"],
+    ["Yo'lak", "Коридор", "Corridor"],
+    ["Markaz", "Центр", "Centre"],
+    ["Parda", "Шторы", "Curtains"],
+    ["Chiroq", "Свет", "Lights"],
+    ["WASD — yurish · suring — qarash", "WASD — ходить · тяните — смотреть", "WASD to walk · drag to look"],
+    ["Pastki qavat", "Этаж ниже", "Floor down"],
+    ["Yuqori qavat", "Этаж выше", "Floor up"],
+    ["Qavatga kirish", "Войти на этаж", "Enter this floor"],
+    ["Boshlang'ich ko'rinish", "Исходный вид", "Reset view"],
+    ["Yuqoriroqdan", "Выше", "Look from higher"],
+    ["Pastroqdan", "Ниже", "Look from lower"],
+    ["Yopish", "Закрыть", "Close"],
+    ["Yurish joystigi", "Джойстик ходьбы", "Walking joystick"],
+    ["3D ko'rinish bu qurilmada ochilmadi", "3D-режим не открылся на этом устройстве", "The 3D view didn't open on this device"],
+    ["Brauzer WebGL'ni qo'llamaydi yoki u o'chirilgan. Xonalar haqida pastdagi ro'yxatdan bilib olishingiz mumkin.", "Браузер не поддерживает WebGL, или он отключён. О кабинетах можно узнать из списка ниже.", "Your browser doesn't support WebGL or it is turned off. You can read about the rooms in the list below."],
     ['Virtual kampus', 'Виртуальный кампус', 'Virtual campus'],
     ['Smart binosi ichiga kiring', 'Загляните внутрь здания Smart', 'Step inside the Smart building'],
     ['Smart binosining 4 qavatini aylanib chiqing: qavatni tanlang, xonaga bosing yoki avtomatik turni yoqing.', 'Пройдитесь по 4 этажам здания Smart: выберите этаж, нажмите на кабинет или включите автотур.', 'Walk through all 4 floors of the Smart building: pick a floor, tap a room or start the guided tour.'],

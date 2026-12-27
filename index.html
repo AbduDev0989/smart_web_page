@@ -66,6 +66,9 @@ body.mo #burger span:nth-child(1){transform:rotate(45deg)}body.mo #burger span:n
 .pill i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .4s}
 .pill:hover i{transform:rotate(-45deg)}
 .pill.solid{border-color:transparent;background:#ffffff26}
+@media(max-width:1080px){.pill.q{display:none}}
+@media(max-width:860px){.hd .pill.ol{font-size:0;gap:0;padding:0 5px}}
+@media(max-width:560px){.hd .pill.ol{min-height:46px}.hd .pill.ol i{width:36px;height:36px}}
 .lng{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:#101c3533;border:1.5px solid #ffffffa6;backdrop-filter:blur(14px)}
 .lng button{min-width:42px;height:42px;border-radius:99px;border:0;background:none;color:#fff;font:700 13px Inter;cursor:pointer;transition:background .3s,color .3s}
 .lng button:hover{background:#ffffff26}.lng button.on{background:#fff;color:var(--navy)}
@@ -119,6 +122,7 @@ body.mo #menu .mi{opacity:1;transform:none;transition-delay:calc(.35s + var(--d)
   <details class="mi" style="--d:2"><summary>Maktab</summary><div><a href="#about">Biz haqimizda</a><a href="#tour">3D virtual tur</a><a href="#why">Nega aynan Smart</a><a href="#life">Maktab hayoti</a></div></details>
   <details class="mi" style="--d:3"><summary>Qabul</summary><div><a href="register.html">Onlayn ro'yxatdan o'tish</a><a href="#admission">Qabul jarayoni va hujjatlar</a><a href="#faq">Ko'p beriladigan savollar</a></div></details>
   <details class="mi" style="--d:4"><summary>Dasturlar</summary><div><a href="#programs">IELTS va SAT</a><a href="#programs">Robototexnika va IT</a><a href="#programs">Tanqidiy fikrlash</a><a href="#programs">Mental arifmetika</a><a href="#programs">Kids English</a></div></details>
+  <details class="mi" style="--d:5"><summary>Olimpiadalar</summary><div><a href="olimpiada.html">Olimpiadalar katalogi</a><a href="olimpiada.html#xalqaro">Xalqaro olimpiadalar</a><a href="olimpiada.html#respublika">Respublika olimpiadalari</a></div></details>
   <a class="mi" style="--d:5" href="#news">Yangiliklar <span style="color:var(--orange);font:300 26px Inter">→</span></a>
   <a class="mi" style="--d:6" href="#contact">Aloqa <span style="color:var(--orange);font:300 26px Inter">→</span></a>
   <div class="mq2 mi" style="--d:7"><a href="https://t.me/smart_Bobur">Telegram</a><a href="https://www.instagram.com/smartmaktab__official/">Instagram</a><a href="https://t.me/smartmaktabibot">Bot</a><a href="tel:+998950490032">+998 95 049 00 32</a></div>
@@ -189,6 +193,7 @@ body.mo #menu .mi{opacity:1;transform:none;transition-delay:calc(.35s + var(--d)
   <div class="pills">
    <div class="lng" role="group" aria-label="Til / Язык / Language"><button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
    <a class="pill q" href="#tour">3D tur<i style="background:var(--mint)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></i></a>
+   <a class="pill ol" href="olimpiada.html" aria-label="Olimpiadalar katalogi">Olimpiadalar<i style="background:var(--sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></i></a>
    <a class="pill solid" href="register.html">Ro'yxatdan o'tish<i style="background:var(--orange)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
   </div>
  </header>
@@ -259,85 +264,19 @@ body.mo #menu .mi{opacity:1;transform:none;transition-delay:calc(.35s + var(--d)
 #tour{background:var(--navy);color:#fff;border-radius:var(--r) var(--r) 0 0}
 .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
 .th p{max-width:30em;color:#c9d3ea}
-.tv{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#9fb8ff 0%,#DCEBFF 55%,#cfeedd 100%);aspect-ratio:16/9;min-height:460px;transition:background 1.2s;isolation:isolate}
-.tv.night{background:linear-gradient(180deg,#0b1428 0%,#14213f 60%,#1b2b52 100%)}
-.tv:fullscreen{border-radius:0}
-#c3{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-#c3:active{cursor:grabbing}
-#hs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.hp{position:absolute;display:flex;align-items:center;gap:8px;background:#ffffffeb;color:var(--navy);border:0;border-radius:99px;padding:6px 14px 6px 6px;font:700 14px "Plus Jakarta Sans";cursor:pointer;box-shadow:0 10px 30px -10px #000a;transition:opacity .3s;min-height:40px;white-space:nowrap;will-change:transform}
-.hp i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;position:relative}
-.hp i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;opacity:.5;animation:pu 2s infinite}
-@keyframes pu{to{transform:scale(1.6);opacity:0}}
-.gl{background:#101c35b3;backdrop-filter:blur(14px);border:1px solid #ffffff26;color:#fff}
-.tc{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:3}
-.tc button,.tb2 button{width:44px;height:44px;border-radius:14px;border:1px solid #ffffff26;background:#101c35b3;backdrop-filter:blur(14px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
-.tc button:hover,.tb2 button:hover{background:#4263EB}
-.tc button[aria-pressed=true]{background:var(--orange);color:var(--navy)}
-.thint{position:absolute;left:14px;top:72px;font:500 13px Inter;padding:8px 12px;border-radius:12px;z-index:3}
-.fls{position:absolute;left:14px;top:14px;z-index:3;display:flex;gap:4px;padding:5px;border-radius:16px}
-.fls button{min-width:44px;height:40px;padding:0 12px;border-radius:12px;border:0;background:none;color:#fff;font:700 14px 'Plus Jakarta Sans';cursor:pointer;transition:background .3s}
-.fls button:hover{background:#ffffff1f}.fls button.on{background:var(--orange);color:var(--navy)}
-.mm svg{width:170px}
-.tb2{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:3;border-radius:18px;padding:6px}
-.tb2 .go{width:auto;padding:0 16px;gap:8px;display:flex;font:700 14px "Plus Jakarta Sans";background:var(--orange);color:var(--navy);border:0}
-.tb2 .go:hover{background:#ffb08a}
-.tp{width:120px;height:4px;border-radius:4px;background:#ffffff26;overflow:hidden;display:none}.tp b{display:block;height:100%;width:0;background:var(--mint)}
-.tb2.on .tp,.tb2.on .nv2{display:block}.nv2{display:none}
-.tb2 small{font:600 13px Inter;padding:0 6px;color:#c9d3ea;display:none}.tb2.on small{display:block}
-.mm{position:absolute;right:14px;bottom:14px;z-index:3;border-radius:18px;padding:10px}
-.mm svg{display:block;width:150px;height:auto}
-.mm rect[data-r]{cursor:pointer;transition:fill .3s}
-.mm small{display:block;font:600 11px Inter;color:#c9d3ea;margin-bottom:6px}
-#ld{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,#9fb8ff,#DCEBFF);color:var(--navy);transition:opacity .8s,visibility .8s}
-#ld.out{opacity:0;visibility:hidden}
-#ld i{display:block;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;border:4px solid #4263eb33;border-top-color:#4263EB;animation:rot 1s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-#panel{position:absolute;right:16px;top:70px;bottom:16px;width:min(380px,calc(100% - 32px));background:#ffffffee;color:var(--navy);backdrop-filter:blur(18px);border-radius:32px;padding:20px;overflow:auto;transform:translateX(115%);transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:4}
-#panel.open{transform:none}
-#panel .ph{aspect-ratio:16/10;border-radius:22px;margin-bottom:16px}
-#panel h3{font-size:28px;font-weight:800;margin-bottom:8px}
-#panel ul{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:8px}
-#panel li{display:flex;gap:10px;font-size:15px}#panel li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--blue)}
-#panel .pn{display:flex;gap:8px;margin-top:18px}
-#panel .pn button{flex:1;min-height:46px;border-radius:99px;border:1.5px solid #101c3526;background:none;color:var(--navy);font:700 14px "Plus Jakarta Sans";cursor:pointer}
-#panel .pn button:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}
-#px{position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--navy);cursor:pointer;font-size:18px;z-index:2;box-shadow:0 4px 14px -6px #0006}
+.tv{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#0a1230,#2b2547 70%,#5a3d52);aspect-ratio:16/9;min-height:560px;max-height:calc(100vh - 40px);width:100%;isolation:isolate}
+#campus3d{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:600 16px Inter,system-ui,sans-serif;padding:24px}
 .rooms{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .rooms button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff38;background:none;color:#fff;font:600 15px Inter;cursor:pointer;transition:.3s}
 .rooms button:hover,.rooms button.on{background:#fff;color:var(--navy)}
-#fb{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:30px;color:var(--navy);z-index:6}
-@media(max-width:760px){.fls button{min-width:38px;padding:0 9px}.tc{top:auto;bottom:74px}.hp{padding:6px}.hp span{display:none}.tv{aspect-ratio:auto;height:600px}.mm{display:none}.thint{display:none}#panel{top:auto;height:60%;transform:translateY(110%)}#panel.open{transform:none}.tp{width:70px}}
+@media(max-width:760px){.tv{aspect-ratio:auto;height:620px;border-radius:28px}}
 </style>
 <section id="tour" class="band"><div class="wrap">
  <div class="th rv"><div><span class="kick" style="background:var(--mint)">Virtual kampus</span><h2 style="margin-top:18px">Smart binosi ichiga kiring</h2></div>
- <p>Smart binosining 4 qavatini aylanib chiqing: qavatni tanlang, xonaga bosing yoki avtomatik turni yoqing.</p></div>
- <div class="tv rv" id="tv">
-  <canvas id="c3" aria-label="Maktabning interaktiv 3D modeli"></canvas>
-  <div id="hs"></div>
-  <div class="fls gl" id="fls" role="tablist" aria-label="Qavatlar"></div>
-  <span class="thint gl" id="thint">Binoga yoki qavatga bosing</span>
-  <div class="tc">
-   <button id="t-night" aria-pressed="false" aria-label="Tungi rejim" title="Kunduz / tun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
-   <button id="t-in" aria-label="Yaqinlashtirish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-   <button id="t-out" aria-label="Uzoqlashtirish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
-   <button id="t-home" aria-label="Umumiy ko'rinish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg></button>
-   <button id="t-fs" aria-label="To'liq ekran"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-  </div>
-  <div class="tb2 gl" id="tbar">
-   <button class="go" id="t-tour"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span>Turni boshlash</span></button>
-   <button class="nv2" id="t-prev" aria-label="Oldingi xona">←</button>
-   <small id="t-cnt">1 / 23</small>
-   <span class="tp"><b id="t-p"></b></span>
-   <button class="nv2" id="t-next" aria-label="Keyingi xona">→</button>
-  </div>
-  <div class="mm gl"><small id="mmt">Qavatlar</small><svg id="mmap" viewBox="0 0 200 200" aria-label="Qavat rejasi"></svg></div>
-  <div id="ld"><div><i></i><b style="font:800 18px 'Plus Jakarta Sans'">3D kampus yuklanmoqda</b><p style="font-size:14px;margin-top:4px;opacity:.75">Bir necha soniya</p></div></div>
-  <div id="fb">3D ko'rinish bu qurilmada ochilmadi. Pastdagi xonalar ro'yxatidan foydalaning.</div>
-  <aside id="panel" aria-live="polite"><button id="px" aria-label="Panelni yopish">✕</button><div id="pc"></div></aside>
- </div>
+ <p>Smart binosining 4 qavatini aylanib chiqing: qavatni bosing — kamera derazadan ichkariga olib kiradi, xonalar bo'ylab o'zingiz yurasiz.</p></div>
+ <div class="tv rv" id="tv"><div id="campus3d" data-photos="img/">3D kampus yuklanmoqda</div></div>
  <div class="rooms" id="rooms"></div>
- <p class="note" style="color:#9aa7c4;margin-top:16px">Xonalar joylashuvi maktabning qavat rejalari asosida, fasad bino surati asosida qurilgan. Mebel va jihozlar shartli ko'rsatilgan.</p>
+ <p class="note" style="color:#9aa7c4;margin-top:16px">Xonalar joylashuvi maktabning qavat rejalari asosida, fasad bino surati asosida qurilgan. Mebel, jihozlar va bino atrofidagi manzara shartli ko'rsatilgan.</p>
 </div></section>
 
 <style>
@@ -567,7 +506,7 @@ footer{background:var(--navy);color:#c9d3ea;border-radius:var(--r) var(--r) 0 0;
   <div><a class="logo" href="#top" style="padding:0"><svg width="42" height="42" aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DFA0"/><stop offset=".5" stop-color="#D9AE5B"/><stop offset="1" stop-color="#A9792A"/></linearGradient></defs><rect width="100" height="100" rx="28" fill="#101C35"/><g fill="url(#lgB)"><path d="M50 12 88 26 50 40 12 26z"/><path d="M31 33.5 50 40.5 69 33.5V43c-5.5 3.2-12 4.6-19 4.6S36.5 46.2 31 43z"/><path d="M16.5 27.5h3v19h-3z"/><path d="M14 46h8l-1 12h-6z"/></g><g fill="none" stroke="url(#lgB)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 47.5C31.5 52 30.5 61 34 67.5c1.6 3 3.6 5 4.8 8.3l.6 3.2h21.2l.6-3.2c1.2-3.3 3.2-5.3 4.8-8.3 3.5-6.5 2.5-15.5-3-20"/><path d="M46 78.5V56c0-3.2-4.6-3.8-5.4-.6-.5 2.1 1.3 4 3.6 3.6"/><path d="M54 78.5V56c0-3.2 4.6-3.8 5.4-.6.5 2.1-1.3 4-3.6 3.6"/></g><g fill="url(#lgB)"><rect x="39" y="81.5" width="22" height="4" rx="2"/><rect x="40.5" y="87.5" width="19" height="4" rx="2"/><rect x="44" y="93.2" width="12" height="3.6" rx="1.8"/></g></svg><span>Smart<small>xususiy maktabi</small></span></a>
    <p style="margin-top:16px;max-width:24em">Shahrisabzdagi xususiy maktab: 1–11 sinflar, ingliz tilidagi ta'lim va xalqaro imtihonlarga tayyorgarlik.</p>
    <div class="so"><a href="https://t.me/smart_Bobur">Telegram</a><a href="https://www.instagram.com/smartmaktab__official/">Instagram</a><a href="https://t.me/smartmaktabibot">Telegram bot</a></div></div>
-  <div><h4>Sahifalar</h4><a href="#about">Biz haqimizda</a><a href="#tour">3D kampus</a><a href="#programs">Dasturlar</a><a href="#admission">Qabul</a><a href="register.html">Ro'yxatdan o'tish</a><a href="#news">Yangiliklar</a></div>
+  <div><h4>Sahifalar</h4><a href="#about">Biz haqimizda</a><a href="#tour">3D kampus</a><a href="#programs">Dasturlar</a><a href="#admission">Qabul</a><a href="register.html">Ro'yxatdan o'tish</a><a href="olimpiada.html">Olimpiadalar</a><a href="#news">Yangiliklar</a></div>
   <div><h4>Yo'nalishlar</h4><a href="#programs">IELTS va SAT</a><a href="#programs">Robototexnika</a><a href="#programs">IT</a><a href="#programs">Mental arifmetika</a><a href="#programs">Kids English</a></div>
   <div><h4>Aloqa</h4>
    <p>Shahrisabz shahri, Xotira maydoni ro'parasida</p>
@@ -579,9 +518,6 @@ footer{background:var(--navy);color:#c9d3ea;border-radius:var(--r) var(--r) 0 0;
  <div class="cp"><span>© 2026 Smart xususiy maktabi, Shahrisabz</span><span>Konsept dizayn · demo</span></div>
 </div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="js/campus.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -716,51 +652,25 @@ if(!RM&&matchMedia('(pointer:fine)').matches){
  $$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 }
 
-/* ===== 3D campus ===== */
-const CC=window.createCampus,R=CC?CC.rooms():[],PL=CC?CC.plan:[];
-const ink=r=>(r.c=='#4263EB')?'#fff':'#101C35';
-let api=null,curId=null,curF=0;
-const FT=['Bino','Kirish va qabulxona','Dars xonalari','Dars xonalari va sport zali','Kovorking'];const SN={it:'IT',english:'Ingliz tili',mother:'Ona tili',sat:'SAT',math:'Matematika',lecture:"Ma'ruza",reception:'Qabulxona',gym:'Sport zali',cowork:'Kovorking'};const fName=n=>n?n+'-qavat':'Bino';
-const drawFloorUI=()=>{
- $('#fls').innerHTML=[0,1,2,3,4].map(n=>`<button role="tab" aria-selected="${n==curF}" class="${n==curF?'on':''}" data-f="${n}">${n?n:'Bino'}</button>`).join('');
- $('#rooms').innerHTML=(curF?`<button data-f="0">← Bino</button>`:'')+(curF?R.filter(r=>r.floor==curF).map(r=>`<button data-r="${r.id}" class="${r.id==curId?'on':''}">${r.n} · ${r.no}</button>`).join(''):[1,2,3,4].map(n=>`<button data-f="${n}">${n}-qavat · ${FT[n]}</button>`).join(''));
- $('#thint').textContent=curF?`${curF}-qavat: ${FT[curF]}`:'Binoga yoki qavatga bosing';
- if(!curF){$('#mmt').textContent='Qavatlar';$('#mmap').innerHTML=[4,3,2,1].map((n,i)=>`<g data-f="${n}" style="cursor:pointer"><rect x="20" y="${18+i*42}" width="160" height="34" rx="8" fill="#ffffff1a" stroke="#fff" stroke-opacity=".3"/><text x="100" y="${40+i*42}" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#fff">${n} · ${FT[n]}</text></g>`).join('');return}
- $('#mmt').textContent=`${curF}-qavat · ${FT[curF]}`;
- $('#mmap').innerHTML='<rect x="0" y="0" width="200" height="200" rx="10" fill="#ffffff14" stroke="#fff" stroke-opacity=".4"/>'+R.filter(r=>r.floor==curF).map(r=>{const[x,y,w,h]=r.px.map(v=>v/2);const on=r.id==curId;return `<g data-r="${r.id}" style="cursor:pointer"><rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" rx="3" fill="${r.c}" fill-opacity="${on?1:.4}" stroke="#fff" stroke-opacity="${on?1:.3}"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-family="Inter" font-size="${w>60?9:7}" font-weight="600" fill="${on?ink(r):'#fff'}" pointer-events="none">${(SN[r.type]||r.n)}</text></g>`}).join('');
-};
-const panel=$('#panel');
-const show=r=>{curId=r?r.id:null;if(r)curF=r.floor;drawFloorUI();if(!r){panel.classList.remove('open');return}
- const list=R,i=list.indexOf(r);
- $('#pc').innerHTML=`<div class="ph" style="background:${r.c}">${svg(r.k,64,ink(r),1.3)}<small>Foto/360° joyi: ${r.n}</small></div><p style="font:600 13px Inter;color:#4a5672">Xona ${r.no} · ${r.floor}-qavat</p><h3>${r.n}</h3><p>${r.d}</p><ul>${r.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pn"><button type="button" data-g="${list[(i+list.length-1)%list.length].id}">← Oldingi</button><button type="button" data-g="${list[(i+1)%list.length].id}">Keyingi →</button></div>`;
- const ph=$('#pc .ph'),im=new Image();im.onload=()=>{ph.style.background=`center/cover url("${im.src}")`;ph.querySelector('svg')?.remove();ph.querySelector('small')?.remove()};im.src='img/xona-'+r.no+'.jpg';
- panel.classList.add('open')};
-let go=id=>show(R.find(x=>x.id==id)||null);
-let setF=n=>{curF=n;curId=null;panel.classList.remove('open');drawFloorUI()};
-const onPick=e=>{const b=e.target.closest('[data-r],[data-f],[data-g]');if(!b)return;if(b.dataset.r)go(b.dataset.r);else if(b.dataset.g)go(b.dataset.g);else setF(+b.dataset.f)};
-['#pc','#rooms','#mmap','#fls'].forEach(s=>$(s).addEventListener('click',onPick));
-$('#px').onclick=()=>{api?api.reset():null;curId=null;panel.classList.remove('open');drawFloorUI()};
-drawFloorUI();
-const init3d=()=>{
- const tv=$('#tv'),fail=()=>{$('#fb').style.display='grid';$('#c3').style.display='none';$('#ld').classList.add('out')};
- if(!window.THREE||!CC)return fail();
- try{
-  api=CC({THREE,OrbitControls:THREE.OrbitControls,canvas:$('#c3'),container:tv,rooms:R,reducedMotion:RM,
-   hotspots:r=>{const b=document.createElement('button');b.className='hp';b.innerHTML=`<i style="background:${r.c};color:${r.c=='#4263EB'?'#4263EB':'#101C35'}">${svg(r.k,16,ink(r),2.4)}</i><span>${r.n}</span>`;$('#hs').appendChild(b);return b},
-   onSelect:r=>{if(r)show(r);else{curId=null;panel.classList.remove('open');drawFloorUI()}},
-   onFloor:n=>{curF=n;drawFloorUI()},
-   onReady:()=>$('#ld').classList.add('out'),
-   onTour:t=>{$('#tbar').classList.toggle('on',t.on);$('#t-tour span').textContent=t.on?'To\'xtatish':'Turni boshlash';$('#t-tour svg').innerHTML=t.on?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';$('#t-cnt').textContent=`${t.i+1} / ${t.n}`;$('#t-p').style.width=((t.p||0)*100)+'%'}});
-  go=id=>api.go(id);setF=n=>{panel.classList.remove('open');api.setFloor(n)};
-  const rl=()=>window.SmartI18n&&SmartI18n.lang!='uz'&&api.relabel(SmartI18n.t);rl();document.addEventListener('smart:lang',()=>api.relabel(s=>window.SmartI18n?SmartI18n.t(s):s));
- }catch(e){console.error(e);fail()}
-};
-$('#t-tour').onclick=()=>{if(!api)return;api.tour.on?api.tour.stop():api.tour.start()};
-$('#t-next').onclick=()=>api&&api.tour.next();$('#t-prev').onclick=()=>api&&api.tour.prev();
-$('#t-in').onclick=()=>api&&api.zoom(.75);$('#t-out').onclick=()=>api&&api.zoom(1.33);$('#t-home').onclick=()=>{api?api.setFloor(0):setF(0)};
-$('#t-night').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!='true';e.currentTarget.setAttribute('aria-pressed',on);$('#tv').classList.toggle('night',on);api&&api.setNight(on)};
-$('#t-fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#tv').requestFullscreen()}catch(_){ }};
-const tio=new IntersectionObserver(e=>{if(e[0].isIntersecting){tio.disconnect();init3d()}},{rootMargin:'300px'});tio.observe($('#tv'));
+/* ===== 3D campus (manbasi: campus3d/, yig'ilgani: 3d/) ===== */
+const FT=['','Kirish va qabulxona','Dars xonalari','Dars xonalari va sport zali','Kovorking'];
+const RN={it:'IT xonasi',en:'Ingliz tili xonasi',ot:'Ona tili xonasi',sa:'SAT xonasi',ma:'Matematika xonasi',le:"Ma'ruza xonasi",re:'Qabulxona',gy:'Sport zali',co:'Kovorking'};
+const RF=['','it en ot re sa ma en','le en en ma ot en le en','le en gy ot en','co co co'].map(x=>x?x.split(' '):[]);
+let cF=0,cR='',queued=null;
+const drawRooms=()=>{$('#rooms').innerHTML=cF?`<button data-f="0">← Bino</button>`+RF[cF].map((k,i)=>`<button data-r="f${cF}-${i}" class="${cR==`f${cF}-${i}`?'on':''}">${RN[k]} · ${cF*100+i+1}</button>`).join(''):[1,2,3,4].map(n=>`<button data-f="${n}">${n}-qavat · ${FT[n]}</button>`).join('')};
+drawRooms();
+const load3d=()=>{if(load3d.on)return;load3d.on=1;
+ const l=document.createElement('link');l.rel='stylesheet';l.href='3d/campus.css';document.head.append(l);
+ const j=document.createElement('script');j.type='module';j.src='3d/campus.js';
+ j.onload=()=>{if(queued!==null&&window.SmartCampus)SmartCampus.go(queued);queued=null};
+ j.onerror=()=>{$('#campus3d').textContent="3D ko'rinish bu qurilmada ochilmadi. Pastdagi xonalar ro'yxatidan foydalaning."};
+ document.head.append(j)};
+$('#rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f==='0'){cF=0;cR='';drawRooms();window.SmartCampus&&SmartCampus.exit();return}
+ const id=b.dataset.r||+b.dataset.f;if(b.dataset.f)cF=+b.dataset.f;drawRooms();
+ load3d();window.SmartCampus?SmartCampus.go(id):queued=id;$('#tv').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+addEventListener('smart:campus',e=>{const d=e.detail;if(d.mode==='in'){cF=d.floor;cR=d.room||''}else if(d.mode==='out'){cF=0;cR=''}else return;drawRooms()});
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load3d()}},{rootMargin:'500px'}).observe($('#tv'));
 }
 </script>
 

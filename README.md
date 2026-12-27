@@ -1,11 +1,13 @@
 # Smart maktabi — veb-sayt
 
-Statik sayt: HTML + CSS + JavaScript (build shart emas).
+Statik sayt: HTML + CSS + JavaScript (build shart emas, faqat 3D kampus o'zgarsa: `cd campus3d && npm install && npm run build`).
 
 ## Tuzilishi
 - `index.html` — bosh sahifa (hero, biz haqimizda, 3D kampus, dasturlar, maktab hayoti, qabul, FAQ, fikrlar, yangiliklar, footer)
 - `register.html` — 5 bosqichli ro'yxatdan o'tish sahifasi (demo: hech qayerga yubormaydi)
-- `js/campus.js` — 3D kampus (Three.js r128, CDN orqali yuklanadi)
+- `campus3d/` — 3D kampus manbasi (Vite + React + TypeScript + Three.js). O'lcham, rang va qavat rejalari: `campus3d/src/config.ts`
+- `3d/` — 3D kampusning yig'ilgan nusxasi (saytga shu ulanadi; `3d/index.html` — to'liq ekranli alohida sahifa). Qo'lda tahrirlanmaydi
+- `js/campus.js` — eski 3D kampus (endi ulanmagan, zaxira sifatida turibdi)
 - `js/i18n.js` — UZ / RU / EN tarjima lug'ati
 - `img/` — suratlar va `logo.svg`
 
@@ -15,7 +17,7 @@ Statik sayt: HTML + CSS + JavaScript (build shart emas).
 3. `index.html` ustida o'ng tugma → **Open with Live Server**.
 
 Eslatma: faylni to'g'ridan-to'g'ri ikki marta bosib ochmang — rasmlar va 3D server orqali yaxshiroq ishlaydi.
-Internet kerak: Three.js va Google Fonts CDN'dan yuklanadi.
+Internet kerak: Google Fonts CDN'dan yuklanadi.
 
 - Suratlarda o'quvchilar bor — saytni ishga tushirishdan oldin maktab va ota-onalar roziligini oling.
 

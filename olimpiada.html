@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olimpiadalar katalogi — Smart maktabi</title>
+<meta name="description" content="Xalqaro va respublika fan olimpiadalari katalogi: fanlar, sinflar, bosqichlar va rasmiy saytlar. Smart maktabi, Shahrisabz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#101C35;--blue:#4263EB;--sky:#DCEBFF;--mint:#C7F2DF;--orange:#FF965C;--bg:light-dark(#F5F7FC,#0b1222);--paper:light-dark(#fff,#16213d);--ink:light-dark(#101C35,#EEF2FB);--soft:light-dark(#56617b,#a9b4cc);--line:light-dark(#e2e4ea,#2a365a);--chip:light-dark(#eef1f8,#1d2a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top / hero */
+.hero{background:var(--navy);color:#fff;border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);padding:22px 0 clamp(48px,7vw,96px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:70vmax;height:70vmax;background:radial-gradient(closest-side,#4263eb66,transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-15vmax;bottom:-35vmax;width:55vmax;height:55vmax;background:radial-gradient(closest-side,#c7f2df2e,transparent 70%);pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:800 21px "Plus Jakarta Sans"}
+.logo small{display:block;font:500 12px Inter;opacity:.75}
+.tr{display:flex;align-items:center;gap:10px}
+.lng{display:inline-flex;gap:2px;padding:4px;border-radius:99px;border:1.5px solid #ffffff59;background:#ffffff0d}
+.lng button{min-width:40px;height:38px;border-radius:99px;border:0;background:none;color:#fff;font:700 13px Inter;cursor:pointer}
+.lng button.on{background:#fff;color:var(--navy)}
+.pill{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 6px 0 20px;border-radius:99px;color:#fff;text-decoration:none;font:600 15px Inter;background:#ffffff1f;border:1.5px solid #ffffff59;transition:background .3s}
+.pill:hover{background:#ffffff33}
+.pill i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--orange);transition:transform .4s}
+.pill:hover i{transform:rotate(-45deg)}
+.hb{position:relative;z-index:1;margin-top:clamp(40px,7vw,90px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.kick::before{content:"";width:28px;height:2px;background:var(--mint)}
+.hero h1{font:400 clamp(52px,9vw,132px)/.9 Anton,"Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:0;margin-top:16px}
+.hero h1 span{display:block;-webkit-text-stroke:1.5px #fff;color:transparent}
+.lead{color:#c5cee3;font-size:clamp(16px,1.4vw,19px);max-width:46ch;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border:1.5px solid #ffffff26;border-radius:22px;padding:18px 16px;background:#ffffff0a}
+.stat b{display:block;font:400 clamp(34px,4vw,52px)/1 Anton,sans-serif}
+.stat span{display:block;font-size:13px;color:#aab6d1;margin-top:8px;line-height:1.3}
+
+/* filters */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:28px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 0}
+.seg{display:inline-flex;padding:4px;border-radius:99px;background:var(--chip);gap:2px}
+.seg button{border:0;background:none;color:var(--soft);font:600 14px Inter;padding:9px 16px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
+.seg button.on{background:var(--navy);color:#fff}
+:root:not([data-theme=light]) .seg button.on{background:light-dark(var(--navy),#fff);color:light-dark(#fff,var(--navy))}
+.srch{flex:1 1 220px;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:99px;background:var(--paper);border:1.5px solid var(--line)}
+.srch input{border:0;background:none;outline:none;color:var(--ink);width:100%}
+.subs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;flex-basis:100%}
+.subs::-webkit-scrollbar{display:none}
+.subs button{flex:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 13.5px Inter;padding:7px 14px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.subs button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.subs button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+
+/* catalog */
+.sec{padding:clamp(36px,5vw,64px) 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(30px,4vw,50px)}
+.sh p{color:var(--soft);max-width:52ch}
+.cnt{font:600 14px Inter;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:22px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;animation:in .5s both;animation-delay:calc(var(--i)*40ms)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px #101c3559}
+.card::before{content:"";position:absolute;right:-60px;top:-60px;width:170px;height:170px;border-radius:50%;background:var(--c);opacity:.22}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.badge{font:700 11.5px Inter;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--chip);color:var(--soft)}
+.badge.x{background:var(--navy);color:#fff}
+:root:not([data-theme=light]) .badge.x{background:light-dark(var(--navy),var(--blue))}
+.abbr{font:400 26px/1 Anton,sans-serif;letter-spacing:.02em;color:var(--ink)}
+.card h3{font-size:21px;line-height:1.2;position:relative}
+.card .ds{color:var(--soft);font-size:14.5px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:0;padding:14px 0 0;border-top:1px dashed var(--line)}
+.meta dt{color:var(--soft)}.meta dd{margin:0;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:600 12px Inter;padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.cf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cf a{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter;text-decoration:none;color:var(--blue)}
+:root:not([data-theme=light]) .cf a{color:light-dark(var(--blue),#8ea6ff)}
+.cf a:hover{text-decoration:underline}
+.cf small{color:var(--soft);font-size:12.5px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:1.5px dashed var(--line);border-radius:28px;color:var(--soft)}
+.empty button{margin-top:12px;border:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;cursor:pointer}
+
+/* stages */
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.st{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px 18px 18px}
+.st::before{counter-increment:s;content:"0" counter(s);font:400 34px/1 Anton,sans-serif;color:var(--orange)}
+.st:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:12px;height:2px;background:var(--line)}
+.st h3{font-size:17px;margin-top:12px}
+.st p{color:var(--soft);font-size:13.5px;margin-top:6px}
+.st em{display:inline-block;margin-top:10px;font:600 12px Inter;font-style:normal;padding:4px 10px;border-radius:99px;background:var(--chip)}
+.st.last{background:var(--navy);color:#fff;border-color:transparent}.st.last p{color:#c5cee3}.st.last em{background:#ffffff1f}
+
+/* wins + cta */
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.win{border-radius:28px;padding:24px;background:var(--c);color:var(--navy)}
+.win b{display:block;font:400 clamp(40px,5vw,60px)/1 Anton,sans-serif}
+.win h3{font-size:19px;margin-top:10px}
+.win p{font-size:14px;margin-top:6px;opacity:.8}
+.cta{margin:clamp(40px,6vw,80px) auto 0;background:var(--blue);color:#fff;border-radius:clamp(28px,4vw,56px);padding:clamp(28px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(28px,4vw,48px);max-width:18ch;position:relative}
+.cta p{color:#dbe3ff;margin-top:10px;max-width:50ch;position:relative}
+.cta .pill{background:#fff;color:var(--navy);border-color:transparent;position:relative;min-height:56px;font-size:16px}
+.note{color:var(--soft);font-size:13px;margin:22px auto 0;max-width:80ch;text-align:center}
+footer{padding:40px 0 48px;text-align:center;color:var(--soft);font-size:14px}
+footer a{color:var(--ink);font-weight:600}
+
+@media(max-width:980px){.hb{grid-template-columns:1fr}.path{grid-template-columns:1fr 1fr}.st::after{display:none}.st.last{grid-column:1/-1}}
+@media(max-width:620px){.logo small{display:none}.pill.reg{font-size:0;gap:0;padding:0 5px}.lng button{min-width:32px;height:34px;font-size:12px}
+ .stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:14px 10px;border-radius:18px}.stat span{font-size:12px}
+ .seg{width:100%}.seg button{flex:1;padding:9px 6px;font-size:13px;white-space:nowrap}.path{grid-template-columns:1fr}.st.last{grid-column:auto}}
+</style>
+<script src="js/i18n.js"></script>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="index.html" aria-label="Smart maktabi — bosh sahifa"><img src="img/logo.svg" width="42" height="42" alt=""><span>Smart<small>xususiy maktabi · Shahrisabz</small></span></a>
+   <div class="tr">
+    <div class="lng" role="group" aria-label="Til / Язык / Language"><button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+    <a class="pill reg" href="register.html"><span data-t="reg"></span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+   </div>
+  </div>
+  <div class="hb" data-noi18n>
+   <div>
+    <span class="kick" data-t="kick"></span>
+    <h1><span data-t="h1a"></span><b data-t="h1b" style="font-weight:400"></b></h1>
+    <p class="lead" data-t="lead"></p>
+   </div>
+   <div class="stats">
+    <div class="stat"><b id="nX">0</b><span data-t="sX"></span></div>
+    <div class="stat"><b id="nI">0</b><span data-t="sI"></span></div>
+    <div class="stat"><b id="nS">0</b><span data-t="sS"></span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main data-noi18n>
+ <div class="bar" id="catalog">
+  <div class="wrap">
+   <div class="seg" role="group" id="fType">
+    <button data-v="all" class="on" data-t="tAll"></button><button data-v="x" data-t="tX"></button><button data-v="i" data-t="tI"></button>
+   </div>
+   <div class="seg" role="group" id="fGrade">
+    <button data-v="all" class="on" data-t="gAll"></button><button data-v="1">1–4</button><button data-v="5">5–9</button><button data-v="10">10–11</button>
+   </div>
+   <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off"></label>
+   <div class="subs" id="fSub" role="group"></div>
+  </div>
+ </div>
+
+ <section class="sec"><div class="wrap">
+  <div class="sh"><div><h2 data-t="catH"></h2></div><span class="cnt" id="cnt" aria-live="polite"></span></div>
+  <div class="grid" id="grid"></div>
+ </div></section>
+
+ <section class="sec" id="stages"><div class="wrap">
+  <div class="sh"><div><h2 data-t="pathH"></h2></div><p data-t="pathP"></p></div>
+  <div class="path" id="path"></div>
+ </div></section>
+
+ <section class="sec"><div class="wrap">
+  <div class="sh"><div><h2 data-t="winH"></h2></div><p data-t="winP"></p></div>
+  <div class="wins" id="wins"></div>
+ </div></section>
+
+ <div class="wrap">
+  <div class="cta">
+   <div><h2 data-t="ctaH"></h2><p data-t="ctaP"></p></div>
+   <a class="pill" href="register.html"><span data-t="ctaB"></span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101C35" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </div>
+  <p class="note" data-t="note"></p>
+ </div>
+</main>
+
+<footer><div class="wrap" data-noi18n>© Smart maktabi · <a href="index.html" data-t="home"></a> · <a href="tel:+998950490032">+998 95 049 00 32</a></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const L=()=>(window.SmartI18n&&SmartI18n.lang)||'uz';
+
+/* UI matnlari: [uz, ru, en] */
+const T={
+ reg:["Ro'yxatdan o'tish","Регистрация","Apply"],
+ kick:["Smart maktabi · katalog","Школа Smart · каталог","Smart School · catalogue"],
+ h1a:["Olimpiadalar","Олимпиады","Olympiads"],
+ h1b:["katalogi","каталог","catalogue"],
+ lead:["Xalqaro va respublika fan olimpiadalari bir joyda: qaysi fan, qaysi sinf, qanday bosqichlar va rasmiy saytlar. Farzandingizga mos olimpiadani tanlang.","Международные и республиканские предметные олимпиады в одном месте: предмет, классы, этапы и официальные сайты. Выберите олимпиаду для своего ребёнка.","International and national subject olympiads in one place: subject, grades, stages and official websites. Find the right one for your child."],
+ sX:["xalqaro olimpiada","международных олимпиад","international olympiads"],
+ sI:["respublika yo'nalishi","республиканских направлений","national tracks"],
+ sS:["fan","предметов","subjects"],
+ tAll:["Hammasi","Все","All"],tX:["Xalqaro","Международные","International"],tI:["Respublika","Республиканские","National"],
+ gAll:["Barcha sinflar","Все классы","All grades"],
+ q:["Qidirish: IMO, fizika, Kenguru…","Поиск: IMO, физика, Кенгуру…","Search: IMO, physics, Kangaroo…"],
+ sAll:["Barcha fanlar","Все предметы","All subjects"],
+ catH:["Olimpiadalar ro'yxati","Список олимпиад","All olympiads"],
+ found:["ta olimpiada","олимпиад(ы)","olympiads"],
+ none:["Bu filtrlar bo'yicha olimpiada topilmadi.","По этим фильтрам ничего не найдено.","No olympiads match these filters."],
+ reset:["Filtrlarni tozalash","Сбросить фильтры","Reset filters"],
+ dGr:["Sinflar","Классы","Grades"],dWh:["Qachon","Когда","When"],dFm:["Format","Формат","Format"],
+ site:["Rasmiy sayt","Официальный сайт","Official site"],
+ viaSchool:["Ro'yxat maktab orqali","Запись через школу","Register via the school"],
+ viaUz:["O'zbekiston terma jamoasi orqali","Через сборную Узбекистана","Via Uzbekistan's national team"],
+ open:["Hamma qatnasha oladi","Открыта для всех","Open to all"],
+ pathH:["Respublika olimpiadasi bosqichlari","Этапы республиканской олимпиады","National olympiad stages"],
+ pathP:["Har bir bosqich g'olibi keyingisiga yo'llanma oladi. Eng kuchlilar xalqaro olimpiadalarga terma jamoaga saralanadi.","Победитель каждого этапа проходит на следующий. Сильнейшие отбираются в сборную на международные олимпиады.","Winners of each stage advance to the next. The strongest are selected for the national team at international olympiads."],
+ winH:["Smart o'quvchilari yutuqlari","Достижения учеников Smart","Smart students' results"],
+ winP:["Maktabning rasmiy e'lonlaridan.","По официальным объявлениям школы.","From the school's official announcements."],
+ ctaH:["Farzandingizni olimpiadaga tayyorlaymiz","Готовим вашего ребёнка к олимпиадам","We prepare your child for olympiads"],
+ ctaP:["Chuqurlashtirilgan matematika, fanlar va ingliz tili darslari, olimpiada masalalari bo'yicha mashg'ulotlar.","Углублённая математика, естественные науки и английский, разбор олимпиадных задач.","Advanced maths, sciences and English, plus regular olympiad problem-solving sessions."],
+ ctaB:["Qabulga ariza","Подать заявку","Apply now"],
+ note:["Sanalar taxminiy va har yili o'zgarishi mumkin. Aniq muddat va shartlarni olimpiadaning rasmiy saytidan yoki maktab ma'muriyatidan tekshiring.","Сроки ориентировочные и могут меняться каждый год. Точные даты и условия уточняйте на официальном сайте олимпиады или у администрации школы.","Dates are approximate and may change each year. Check exact dates and rules on the olympiad's official site or with the school office."],
+ home:["Bosh sahifa","Главная","Home"]
+};
+
+/* Fanlar: kalit → [rang, uz, ru, en] */
+const S={
+ mat:['#4263EB',"Matematika","Математика","Mathematics"],
+ fiz:['#FF965C',"Fizika","Физика","Physics"],
+ kim:['#E26AD8',"Kimyo","Химия","Chemistry"],
+ bio:['#47E26A',"Biologiya","Биология","Biology"],
+ inf:['#2EC8E2',"Informatika","Информатика","Informatics"],
+ geo:['#D9AE5B',"Geografiya","География","Geography"],
+ ast:['#8A6CFF',"Astronomiya","Астрономия","Astronomy"],
+ til:['#FF6B6B',"Ona tili va adabiyot","Родной язык и литература","Uzbek language & literature"],
+ eng:['#3DE0D0',"Ingliz tili","Английский язык","English"],
+ tar:['#B08968',"Tarix","История","History"]
+};
+
+/* Olimpiadalar.
+   t: x=xalqaro, i=respublika · s: fanlar · g: [boshlang'ich sinf, oxirgi sinf]
+   n/d/w/f: [uz, ru, en] · u: rasmiy sayt (bo'lmasa null) · r: qatnashish yo'li (T kaliti) */
+const O=[
+ {t:'x',a:'IMO',s:['mat'],g:[9,11],u:'https://www.imo-official.org',r:'viaUz',
+  n:["Xalqaro matematika olimpiadasi","Международная математическая олимпиада","International Mathematical Olympiad"],
+  d:["Maktab o'quvchilari uchun eng nufuzli matematika musobaqasi, 1959-yildan beri o'tkaziladi. Har bir mamlakatdan 6 nafargacha o'quvchi.","Самое престижное математическое соревнование школьников, проводится с 1959 года. До 6 участников от страны.","The most prestigious maths competition for school students, held since 1959. Up to 6 students per country."],
+  w:["Iyul","Июль","July"],f:["2 kun × 3 masala, 4,5 soat","2 дня × 3 задачи, 4,5 часа","2 days × 3 problems, 4.5 h"]},
+ {t:'x',a:'IPhO',s:['fiz'],g:[9,11],u:'https://www.ipho-new.org',r:'viaUz',
+  n:["Xalqaro fizika olimpiadasi","Международная физическая олимпиада","International Physics Olympiad"],
+  d:["1967-yildan beri. Nazariy va eksperimental turlardan iborat. Har bir mamlakatdan 5 nafargacha o'quvchi.","С 1967 года. Теоретический и экспериментальный туры. До 5 участников от страны.","Since 1967. Theory and experimental rounds. Up to 5 students per country."],
+  w:["Iyul","Июль","July"],f:["Nazariya + eksperiment","Теория + эксперимент","Theory + experiment"]},
+ {t:'x',a:'IChO',s:['kim'],g:[9,11],u:'https://www.ichosc.org',r:'viaUz',
+  n:["Xalqaro kimyo olimpiadasi","Международная химическая олимпиада","International Chemistry Olympiad"],
+  d:["1968-yildan beri. Nazariy imtihon va laboratoriya amaliyoti. Har bir mamlakatdan 4 nafar o'quvchi.","С 1968 года. Теоретический экзамен и лабораторный практикум. 4 участника от страны.","Since 1968. A theory exam and a lab practical. 4 students per country."],
+  w:["Iyul","Июль","July"],f:["Nazariya + laboratoriya","Теория + лаборатория","Theory + lab"]},
+ {t:'x',a:'IBO',s:['bio'],g:[9,11],u:'https://www.ibo-info.org',r:'viaUz',
+  n:["Xalqaro biologiya olimpiadasi","Международная биологическая олимпиада","International Biology Olympiad"],
+  d:["1990-yildan beri. Nazariy testlar va amaliy laboratoriya ishlari. Har bir mamlakatdan 4 nafar o'quvchi.","С 1990 года. Теоретические тесты и практические лабораторные работы. 4 участника от страны.","Since 1990. Theory tests and practical lab tasks. 4 students per country."],
+  w:["Iyul","Июль","July"],f:["Nazariya + amaliyot","Теория + практика","Theory + practical"]},
+ {t:'x',a:'IOI',s:['inf'],g:[9,11],u:'https://ioinformatics.org',r:'viaUz',
+  n:["Xalqaro informatika olimpiadasi","Международная олимпиада по информатике","International Olympiad in Informatics"],
+  d:["1989-yildan beri. Algoritmik masalalarni dasturlash orqali yechish. Har bir mamlakatdan 4 nafar o'quvchi.","С 1989 года. Решение алгоритмических задач программированием. 4 участника от страны.","Since 1989. Solving algorithmic problems by programming. 4 students per country."],
+  w:["Avgust – sentyabr","Август – сентябрь","August – September"],f:["2 kun, dasturlash","2 дня, программирование","2 days, programming"]},
+ {t:'x',a:'IGeO',s:['geo'],g:[9,11],u:'https://www.geoolympiad.org',r:'viaUz',
+  n:["Xalqaro geografiya olimpiadasi","Международная географическая олимпиада","International Geography Olympiad"],
+  d:["Yozma test, multimedia test va dala tadqiqoti. Har bir mamlakatdan 4 nafar o'quvchi.","Письменный тур, мультимедийный тест и полевое исследование. 4 участника от страны.","Written test, multimedia test and fieldwork. 4 students per country."],
+  w:["Yoz","Лето","Summer"],f:["Yozma + dala ishi","Письменный тур + полевая работа","Written + fieldwork"]},
+ {t:'x',a:'IOAA',s:['ast','fiz'],g:[9,11],u:'https://www.ioaastrophysics.org',r:'viaUz',
+  n:["Xalqaro astronomiya va astrofizika olimpiadasi","Международная олимпиада по астрономии и астрофизике","International Olympiad on Astronomy and Astrophysics"],
+  d:["2007-yildan beri. Nazariya, ma'lumotlar tahlili va kuzatuv turlari. Har bir mamlakatdan 5 nafargacha o'quvchi.","С 2007 года. Теория, анализ данных и наблюдательный тур. До 5 участников от страны.","Since 2007. Theory, data analysis and observation rounds. Up to 5 students per country."],
+  w:["Avgust","Август","August"],f:["Nazariya + kuzatuv","Теория + наблюдения","Theory + observation"]},
+ {t:'x',a:'IJSO',s:['fiz','kim','bio'],g:[7,9],u:'https://www.ijsoweb.org',r:'viaUz',
+  n:["Xalqaro yosh tabiatshunoslar olimpiadasi","Международная естественнонаучная олимпиада юниоров","International Junior Science Olympiad"],
+  d:["16 yoshgacha bo'lgan o'quvchilar uchun: fizika, kimyo va biologiya bitta jamoaviy musobaqada.","Для школьников до 16 лет: физика, химия и биология в одном командном соревновании.","For students under 16: physics, chemistry and biology in one team competition."],
+  w:["Dekabr","Декабрь","December"],f:["Test + nazariya + eksperiment","Тест + теория + эксперимент","Test + theory + experiment"]},
+ {t:'x',a:'Kenguru',s:['mat'],g:[1,11],u:'https://www.aksc.org',r:'open',
+  n:["«Kenguru» xalqaro matematika tanlovi","Международный математический конкурс «Кенгуру»","Kangaroo international maths contest"],
+  d:["Dunyodagi eng ommaviy matematika tanlovi. Mantiqiy va qiziqarli test masalalari, sinf guruhlari bo'yicha.","Самый массовый математический конкурс в мире. Логические и занимательные тестовые задачи по группам классов.","The world's largest maths contest. Fun logic-based multiple-choice problems by grade group."],
+  w:["Mart","Март","March"],f:["Test, 75 daqiqa","Тест, 75 минут","Multiple choice, 75 min"]},
+ {t:'x',a:'TIMO',s:['mat'],g:[1,11],u:null,r:'viaSchool',
+  n:["TIMO xalqaro matematika olimpiadasi","Международная математическая олимпиада TIMO","TIMO international maths olympiad"],
+  d:["Boshlang'ich va o'rta sinflar uchun bosqichli olimpiada: saralash, keyin xalqaro final. Smart o'quvchilari muntazam qatnashadi.","Поэтапная олимпиада для начальных и средних классов: отбор, затем международный финал. Ученики Smart участвуют регулярно.","A staged olympiad for primary and middle school: qualifying round, then an international final. Smart students take part regularly."],
+  w:["Kuz – bahor (saralash), yoz (final)","Осень – весна (отбор), лето (финал)","Autumn – spring (heats), summer (final)"],f:["Bosqichli test","Поэтапный тест","Staged test"]},
+ {t:'x',a:'AMC',s:['mat'],g:[5,11],u:'https://maa.org/student-programs/amc/',r:'viaSchool',
+  n:["AMC 8 / 10 / 12 — Amerika matematika tanlovlari","AMC 8 / 10 / 12 — Американские математические конкурсы","AMC 8 / 10 / 12 — American Mathematics Competitions"],
+  d:["AMC 8 — 8-sinfgacha, AMC 10 va 12 — yuqori sinflar uchun. Yuqori natija xorijiy universitetlarga hujjat topshirishda ham foydali.","AMC 8 — до 8 класса, AMC 10 и 12 — для старших классов. Высокий балл полезен и при поступлении в зарубежные вузы.","AMC 8 for grade 8 and below, AMC 10 and 12 for upper grades. A high score also helps in applications to universities abroad."],
+  w:["Noyabr (10/12), yanvar (8)","Ноябрь (10/12), январь (8)","November (10/12), January (8)"],f:["Test, 25 savol","Тест, 25 вопросов","Multiple choice, 25 questions"]},
+ {t:'x',a:'Bebras',s:['inf'],g:[1,11],u:'https://www.bebras.org',r:'open',
+  n:["Bebras — informatika va hisoblash tafakkuri tanlovi","Bebras — конкурс по информатике и вычислительному мышлению","Bebras computational thinking challenge"],
+  d:["Dasturlash bilimi talab qilinmaydi: mantiqiy, algoritmik va qiziqarli topshiriqlar. Kichik sinflar uchun ham juda mos.","Знание программирования не требуется: логические и алгоритмические задачи. Отлично подходит и младшим классам.","No coding knowledge needed: logic and algorithmic puzzles. Great for younger students too."],
+  w:["Noyabr","Ноябрь","November"],f:["Onlayn test","Онлайн-тест","Online test"]}
+];
+/* Respublika fan olimpiadasi yo'nalishlari: fan → xalqaro davomi */
+const R=[['mat','IMO'],['fiz','IPhO, IJSO'],['kim','IChO, IJSO'],['bio','IBO, IJSO'],['inf','IOI'],['geo','IGeO'],['ast','IOAA'],['til',null],['eng',null],['tar',null]];
+R.forEach(([k,next])=>O.push({t:'i',a:'UZ',s:[k],g:[5,11],u:null,r:'viaSchool',
+ n:[`Fan olimpiadasi: ${S[k][1]}`,`Предметная олимпиада: ${S[k][2]}`,`Subject olympiad: ${S[k][3]}`],
+ d:next?[`Maktab → tuman → viloyat → respublika bosqichlari. G'oliblar ${next} uchun terma jamoaga saralanadi.`,`Этапы: школа → район → область → республика. Победители отбираются в сборную на ${next}.`,`Stages: school → district → region → national. Winners are selected for the team at ${next}.`]
+       :[`Maktab → tuman → viloyat → respublika bosqichlari. Respublika g'oliblari imtiyoz va mukofotlarga ega bo'ladi.`,`Этапы: школа → район → область → республика. Победители республиканского этапа получают льготы и награды.`,`Stages: school → district → region → national. National winners receive awards and benefits.`],
+ w:["Oktyabr – aprel","Октябрь – апрель","October – April"],f:["4 bosqich, yozma","4 этапа, письменно","4 stages, written"]}));
+
+const P=[
+ [["Maktab bosqichi","Школьный этап","School stage"],["Maktab ichida, fan o'qituvchilari o'tkazadi.","Внутри школы, проводят учителя-предметники.","Run inside the school by subject teachers."],["Oktyabr – noyabr","Октябрь – ноябрь","Oct – Nov"]],
+ [["Tuman (shahar) bosqichi","Районный (городской) этап","District stage"],["Maktab g'oliblari tuman bo'yicha bellashadi.","Победители школ соревнуются на уровне района.","School winners compete across the district."],["Dekabr","Декабрь","December"]],
+ [["Viloyat bosqichi","Областной этап","Regional stage"],["Qashqadaryo viloyati bo'yicha eng kuchlilar.","Сильнейшие Кашкадарьинской области.","The best students of Kashkadarya region."],["Yanvar – fevral","Январь – февраль","Jan – Feb"]],
+ [["Respublika bosqichi","Республиканский этап","National stage"],["Butun O'zbekiston bo'yicha final.","Финал по всему Узбекистану.","The final for all of Uzbekistan."],["Mart – aprel","Март – апрель","Mar – Apr"]],
+ [["Xalqaro olimpiada","Международная олимпиада","International olympiad"],["Saralangan o'quvchilar O'zbekiston terma jamoasida qatnashadi.","Отобранные ученики выступают за сборную Узбекистана.","Selected students represent Uzbekistan's national team."],["Yoz","Лето","Summer"]]
+];
+const W=[
+ ['#C7F2DF','7',[["TIMO: 1 oltin, 4 kumush, 2 bronza","TIMO: 1 золото, 4 серебра, 2 бронзы","TIMO: 1 gold, 4 silver, 2 bronze"],["Xalqaro matematika olimpiadasida o'quvchilarimiz 7 ta medal va 5 ta faxriy yorliq olishdi.","На международной математической олимпиаде наши ученики завоевали 7 медалей и 5 почётных грамот.","Our students won 7 medals and 5 honourable mentions at the international maths olympiad."]]],
+ ['#DCEBFF','1-o\'rin',[["Markaziy Osiyo olimpiadasi","Олимпиада Центральной Азии","Central Asia olympiad"],["Boshlang'ich sinf o'quvchilarimiz oliy va 1-o'rinlar bilan qaytishdi.","Ученики начальных классов вернулись с высшими и первыми местами.","Our primary pupils came back with top and first places."]]],
+ ['#FF965C','8.0',[["IELTS — 7-sinf o'quvchisi","IELTS — ученик 7 класса","IELTS — a grade 7 student"],["Natija uchun Dubayga sayohat va almashinuv dasturi yutildi.","За результат — поездка в Дубай и программа обмена.","The score earned a trip to Dubai and an exchange programme."]]]
+];
+
+const st={type:'all',grade:'all',sub:'all',q:''};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const li=()=>({uz:0,ru:1,en:2}[L()]??0);
+const tx=k=>T[k][li()];
+const gr=g=>({all:null,'1':[1,4],'5':[5,9],'10':[10,11]})[g];
+
+function texts(){
+ const i=li();
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][i]);
+ $('#q').placeholder=tx('q');$('#q').setAttribute('aria-label',tx('q'));
+ const subs=Object.keys(S).filter(k=>O.some(o=>o.s.includes(k)));
+ $('#fSub').innerHTML=`<button data-v="all" class="${st.sub==='all'?'on':''}">${tx('sAll')}</button>`+subs.map(k=>`<button data-v="${k}" style="--c:${S[k][0]}" class="${st.sub===k?'on':''}"><i></i>${S[k][i+1]}</button>`).join('');
+ $('#path').innerHTML=P.map((p,j)=>`<div class="st${j===P.length-1?' last':''}"><h3>${p[0][i]}</h3><p>${p[1][i]}</p><em>${p[2][i]}</em></div>`).join('');
+ $('#wins').innerHTML=W.map(w=>`<div class="win" style="--c:${w[0]}"><b>${esc(i&&w[1].includes('o\'rin')?(i===1?'1 место':'1st'):w[1])}</b><h3>${w[2][0][i]}</h3><p>${w[2][1][i]}</p></div>`).join('');
+ $('#nX').textContent=O.filter(o=>o.t==='x').length;
+ $('#nI').textContent=O.filter(o=>o.t==='i').length;
+ $('#nS').textContent=subs.length;
+}
+
+function render(){
+ const i=li(),q=st.q.trim().toLowerCase(),G=gr(st.grade);
+ const list=O.filter(o=>(st.type==='all'||o.t===st.type)&&(st.sub==='all'||o.s.includes(st.sub))&&(!G||(o.g[0]<=G[1]&&o.g[1]>=G[0]))&&(!q||[o.a,...o.n,...o.d,...o.s.flatMap(k=>S[k].slice(1))].join(' ').toLowerCase().includes(q)));
+ $('#cnt').textContent=`${list.length} ${tx('found')}`;
+ $('#grid').innerHTML=list.length?list.map((o,j)=>{
+  const c=S[o.s[0]][0];
+  return `<article class="card" style="--c:${c};--i:${Math.min(j,12)}">
+   <div class="ct"><span class="badge ${o.t==='x'?'x':''}">${tx(o.t==='x'?'tX':'tI')}</span><span class="abbr">${esc(o.a)}</span></div>
+   <h3>${esc(o.n[i])}</h3><p class="ds">${esc(o.d[i])}</p>
+   <div class="tags">${o.s.map(k=>`<span style="--c:${S[k][0]}">${S[k][i+1]}</span>`).join('')}</div>
+   <dl class="meta"><dt>${tx('dGr')}</dt><dd>${o.g[0]}–${o.g[1]}</dd><dt>${tx('dWh')}</dt><dd>${esc(o.w[i])}</dd><dt>${tx('dFm')}</dt><dd>${esc(o.f[i])}</dd></dl>
+   <div class="cf">${o.u?`<a href="${o.u}" target="_blank" rel="noopener">${tx('site')} <span aria-hidden="true">↗</span></a>`:'<span></span>'}<small>${tx(o.r)}</small></div>
+  </article>`}).join(''):`<div class="empty"><p>${tx('none')}</p><button type="button" id="rst">${tx('reset')}</button></div>`;
+}
+
+function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()})}
+seg('#fType','type');seg('#fGrade','grade');seg('#fSub','sub');
+$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('#grid').addEventListener('click',e=>{if(e.target.id!=='rst')return;Object.assign(st,{type:'all',grade:'all',sub:'all',q:''});$('#q').value='';['#fType','#fGrade','#fSub'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==='all')));render()});
+const h=location.hash.slice(1);if(h==='xalqaro')st.type='x';else if(h==='respublika')st.type='i';
+if(st.type!=='all')$('#fType').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.type));
+const all=()=>{texts();render()};
+document.addEventListener('smart:lang',all);all();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+/* Natija ../3d papkasiga chiqadi: 3d/index.html — to'liq ekranli sahifa, 3d/campus.js — asosiy saytga ulanadigan modul. */
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+  build: {
+    outDir: '../3d',
+    emptyOutDir: true,
+    chunkSizeWarningLimit: 2500,
+    rollupOptions: { output: { entryFileNames: 'campus.js', assetFileNames: 'campus[extname]', chunkFileNames: '[name].js' } },
+  },
+});
