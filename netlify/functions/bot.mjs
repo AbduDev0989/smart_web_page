@@ -5,6 +5,8 @@
 //   TELEGRAM_WEBHOOK_SECRET  — setWebhook'dagi secret_token (begona so'rovlarni rad etish uchun)
 // Bot holat saqlamaydi: til va ekran tugma ma'lumotida (callback_data) yuradi.
 
+import { createHash, timingSafeEqual } from 'node:crypto';
+
 const SITE = 'https://smart-web-page-625.netlify.app';
 const IMG = f => `${SITE}/img/${f}`;
 const PHONE1 = '+998 95 049 00 32', PHONE2 = '+998 88 381 94 54';
@@ -28,6 +30,7 @@ const T = {
     askCall: `📞 Telefon raqamingizni yuborish uchun pastdagi <b>«📱 Raqamni yuborish»</b> tugmasini bosing.`,
     gotCall: `✅ Rahmat! Raqamingiz qabul bo'limiga yuborildi. Tez orada siz bilan bog'lanamiz.`,
     gotMsg: `✉️ Xabaringiz adminga yuborildi. Javob shu chatga keladi.`,
+    slow: `⏳ Juda ko'p xabar yuborildi. Bir daqiqadan keyin qayta yozing.`,
     cancelled: `Bekor qilindi.`,
     ask: `💬 Savolingizni shu chatga oddiy xabar qilib yozing — adminga yetkazamiz, javob shu yerga keladi.`,
     reply: `💬 <b>Smart maktabi javobi:</b>`,
@@ -47,6 +50,7 @@ const T = {
     askCall: `📞 Чтобы отправить номер, нажмите кнопку <b>«📱 Отправить номер»</b> внизу.`,
     gotCall: `✅ Спасибо! Ваш номер передан в приёмную комиссию. Скоро мы с вами свяжемся.`,
     gotMsg: `✉️ Сообщение передано администратору. Ответ придёт в этот чат.`,
+    slow: `⏳ Слишком много сообщений. Напишите снова через минуту.`,
     cancelled: `Отменено.`,
     ask: `💬 Напишите вопрос обычным сообщением в этот чат — мы передадим его администратору, ответ придёт сюда.`,
     reply: `💬 <b>Ответ школы Smart:</b>`,
@@ -92,21 +96,35 @@ function screen(l, id, user) {
   }
 }
 
+const sha = s => createHash('sha256').update(String(s ?? '')).digest();
+const same = (a, b) => timingSafeEqual(sha(a), sha(b));
+
+// Adminni xabarga ko'mib tashlashga qarshi: bir foydalanuvchidan daqiqada 20 tagacha.
+// Xotira funksiya nusxasi bilan yashaydi, ya'ni bu taxminiy cheklov.
+const hits = new Map();
+const flooding = id => {
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const h = hits.get(id);
+  if (!h || now - h.t > 60000) { hits.set(id, { t: now, n: 1 }); return 0; }
+  return Math.max(0, ++h.n - 20);
+};
+
 export default async (req) => {
   const TOKEN = process.env.TELEGRAM_BOT_TOKEN, ADMIN = process.env.TELEGRAM_CHAT_ID, SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
   if (req.method !== 'POST') return new Response('ok');
-  if (!TOKEN || !SECRET || req.headers.get('x-telegram-bot-api-secret-token') !== SECRET) return new Response('forbidden', { status: 403 });
+  if (!TOKEN || !SECRET || !same(req.headers.get('x-telegram-bot-api-secret-token'), SECRET)) return new Response('forbidden', { status: 403 });
 
   const api = (m, body) => fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json()).catch(() => null);
   const show = (chat, s) => api('sendPhoto', { chat_id: chat, photo: IMG(s.pic), caption: s.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: s.kb } });
-  const who = u => `${esc([u.first_name, u.last_name].filter(Boolean).join(' '))}${u.username ? ' (@' + esc(u.username) + ')' : ''}`;
+  const who = u => `${esc([u.first_name, u.last_name].filter(Boolean).join(' ').slice(0, 130))}${u.username ? ' (@' + esc(u.username) + ')' : ''}`;
 
   let up; try { up = await req.json(); } catch { return new Response('ok'); }
 
   try {
     /* tugmalar */
     if (up.callback_query) {
-      const q = up.callback_query, [l0, id] = String(q.data || '').split('|'), l = T[l0] ? l0 : 'uz', t = T[l];
+      const q = up.callback_query, [l0, id] = String(q.data || '').split('|'), l = Object.hasOwn(T, l0) ? l0 : 'uz', t = T[l];
       api('answerCallbackQuery', { callback_query_id: q.id });
       if (id === 'call') {
         await api('sendMessage', { chat_id: q.message.chat.id, text: t.askCall, parse_mode: 'HTML', reply_markup: { keyboard: [[{ text: t.b.share, request_contact: true }], [{ text: t.b.cancel }]], resize_keyboard: true, one_time_keyboard: true } });
@@ -125,7 +143,10 @@ export default async (req) => {
 
     /* admin javobi: bot yuborgan xabarga reply qilsa — foydalanuvchiga yetkaziladi */
     if (String(m.chat.id) === String(ADMIN) && m.reply_to_message) {
-      const id = (m.reply_to_message.text || m.reply_to_message.caption || '').match(/#u(\d+)/)?.[1];
+      // Faqat bot o'zi yozgan xabar oxiridagi belgi olinadi: foydalanuvchi matniga "#u123" yozib
+      // yoki shunday izohli rasm yuborib, admin javobini boshqa odamga burib yubora olmaydi.
+      const src = m.reply_to_message, own = src.from?.is_bot && !src.forward_origin && !src.forward_date;
+      const id = own ? (src.text || '').match(/#u(\d+)$/)?.[1] : null;
       if (id) {
         await api('sendMessage', { chat_id: id, text: T.uz.reply, parse_mode: 'HTML' });
         const r = await api('copyMessage', { chat_id: id, from_chat_id: m.chat.id, message_id: m.message_id });
@@ -137,6 +158,9 @@ export default async (req) => {
     if (/^\/(start|menu)\b/.test(text)) { await show(m.chat.id, screen(l, 'home', m.from)); return new Response('ok'); }
     const cmd = { '/ariza': 'adm', '/qabul': 'adm', '/aloqa': 'contact', '/dasturlar': 'prog', '/savollar': 'faq', '/olimpiada': 'olym' }[text.split(/[\s@]/)[0]];
     if (cmd) { await show(m.chat.id, screen(l, cmd, m.from)); return new Response('ok'); }
+
+    const over = String(m.chat.id) === String(ADMIN) ? 0 : flooding(m.from.id);
+    if (over) { if (over === 1) await api('sendMessage', { chat_id: m.chat.id, text: t.slow }); return new Response('ok'); }
 
     if (m.contact) {
       const c = m.contact;
@@ -154,7 +178,7 @@ export default async (req) => {
     if (String(m.chat.id) === String(ADMIN)) { await api('sendMessage', { chat_id: m.chat.id, text: "ℹ️ Foydalanuvchiga javob berish uchun uning xabariga (#u… yozilgan) reply qiling." }); return new Response('ok'); }
 
     /* boshqa har qanday xabar — adminga savol sifatida */
-    await api('sendMessage', { chat_id: ADMIN, parse_mode: 'HTML', text: `💬 <b>Botdan savol</b>\n👤 ${who(m.from)}\n\n${esc(text || m.caption || '[media]')}\n\n<i>Javob berish uchun shu xabarga reply qiling.</i> #u${m.from.id}` });
+    await api('sendMessage', { chat_id: ADMIN, parse_mode: 'HTML', text: `💬 <b>Botdan savol</b>\n👤 ${who(m.from)}\n\n${esc((text || m.caption || '[media]').slice(0, 3500))}\n\n<i>Javob berish uchun shu xabarga reply qiling.</i> #u${m.from.id}` });
     if (!text) await api('forwardMessage', { chat_id: ADMIN, from_chat_id: m.chat.id, message_id: m.message_id });
     await api('sendMessage', { chat_id: m.chat.id, text: t.gotMsg });
   } catch (e) { console.error(e); }

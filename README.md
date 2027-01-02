@@ -4,12 +4,17 @@ Statik sayt: HTML + CSS + JavaScript (build shart emas, faqat 3D kampus o'zgarsa
 
 ## Tuzilishi
 - `index.html` — bosh sahifa (hero, biz haqimizda, 3D kampus, dasturlar, maktab hayoti, qabul, FAQ, fikrlar, yangiliklar, footer)
-- `register.html` — 5 bosqichli ro'yxatdan o'tish sahifasi (demo: hech qayerga yubormaydi)
+- `register.html` — 5 bosqichli ro'yxatdan o'tish sahifasi (arizani Telegram'ga yuboradi)
 - `campus3d/` — 3D kampus manbasi (Vite + React + TypeScript + Three.js). O'lcham, rang va qavat rejalari: `campus3d/src/config.ts`. Atrofdagi yo'l va binolar: `campus3d/src/world/geo.ts` (© OpenStreetMap mualliflari, ODbL)
 - `3d/` — 3D kampusning yig'ilgan nusxasi (saytga shu ulanadi; `3d/index.html` — to'liq ekranli alohida sahifa). Qo'lda tahrirlanmaydi
 - `js/campus.js` — eski 3D kampus (endi ulanmagan, zaxira sifatida turibdi)
 - `js/i18n.js` — UZ / RU / EN tarjima lug'ati
 - `img/` — suratlar va `logo.svg`
+
+## Xavfsizlik
+- Netlify `scripts/build.mjs` ni ishga tushirib, faqat undagi `PUBLIC` ro'yxatini `dist/` ga chiqaradi. Yangi sahifa qo'shilsa, ro'yxatga kiriting.
+- CSP va boshqa sarlavhalar ham shu yerda yoziladi. Yangi tashqi manba (shrift, video, skript) qo'shilsa, CSP'ga ruxsat qo'shing.
+- `/api/register`: faqat o'z saytimizdan, bitta IP'dan 3 daqiqada 10 ta so'rov; fayl turi ichidagi baytlar bo'yicha tekshiriladi.
 
 ## VS Code'da ishga tushirish
 1. Papkani VS Code'da oching (File → Open Folder).
