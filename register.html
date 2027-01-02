@@ -28,8 +28,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <body>
 
 <style>
-.demo{background:var(--orange);color:var(--navy);text-align:center;font:600 13px/1.4 Inter;padding:7px 12px}
-.shell{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);min-height:calc(100svh - 34px)}
+.shell{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);min-height:100svh}
 aside{background:var(--navy);color:#fff;position:sticky;top:0;height:100svh;padding:28px clamp(20px,3vw,44px);display:flex;flex-direction:column;gap:28px;overflow:hidden}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:800 21px "Plus Jakarta Sans"}
 .logo small{display:block;font:500 12px Inter;opacity:.7}
@@ -50,7 +49,6 @@ aside h1 span{display:block;-webkit-text-stroke:1.5px #fff;color:transparent}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:960px){.shell{grid-template-columns:1fr}aside{position:relative;height:auto;padding-bottom:30px}.sl{display:none}.badge{bottom:auto;top:20px;width:110px;height:110px;right:-10px}.ct{display:none}}
 </style>
-<div class="demo">Konsept dizayn — demo versiya, rasmiy sayt emas.</div>
 <div class="shell">
 <aside>
  <svg class="lines" id="la" width="520" height="420" style="left:-60px;top:120px" aria-hidden="true"></svg>
@@ -58,7 +56,7 @@ aside h1 span{display:block;-webkit-text-stroke:1.5px #fff;color:transparent}
  <h1>Qabul<span>2026–2027</span></h1>
  <ol class="sl" id="sl"></ol>
  <svg class="badge" viewBox="0 0 150 150" aria-hidden="true"><path d="M75 4c6 0 9 6 14 7s11-3 16 0 4 10 8 14 11 3 14 8-3 11-1 16 9 8 9 14-6 9-7 14 3 11 0 16-10 4-14 8-3 11-8 14-11-3-16-1-8 9-14 9-9-6-14-7-11 3-16 0-4-10-8-14-11-3-14-8 3-11 1-16-9-8-9-14 6-9 7-14-3-11 0-16 10-4 14-8 3-11 8-14 11 3 16 1 8-9 14-9z" fill="#4263EB"/><defs><path id="cp" d="M75 75m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><g class="rt"><text font-family="Inter" font-weight="600" font-size="11" letter-spacing="2" fill="#C7F2DF"><textPath href="#cp">QABUL OCHIQ · 1–11 SINF · SMART ·</textPath></text></g><path d="M62 88l26-26M66 62h22v22" stroke="#FF965C" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
- <div class="ct">Savollar bo'lsa:<br><a href="tel:+998950490032">+998 95 049 00 32</a> · <a href="https://t.me/smartmaktabibot">@smartmaktabibot</a><br>Shahrisabz, Xotira maydoni ro'parasida</div>
+ <div class="ct">Savollar bo'lsa:<br><a href="tel:+998950490032">+998 95 049 00 32</a> · <a href="https://t.me/smart_school_officialbot">@smart_school_officialbot</a><br>Shahrisabz, Xotira maydoni ro'parasida</div>
 </aside>
 
 <style>
@@ -323,7 +321,7 @@ const finish=async()=>{if(sending)return;sending=true;const btn=$('#next'),old=b
   <h2>Rahmat!<br><span style="-webkit-text-stroke:1.5px #fff;color:transparent">${ok?'Ariza yuborildi':'Ariza tayyor'}</span></h2>
   <div class="num">${id}</div>
   <p style="color:#c9d3ea;max-width:34em">${ok?'Arizangiz qabul bo\'limiga yetib bordi. Tez orada siz bilan bog\'lanamiz. Ariza raqamini saqlab qo\'ying.':'Ariza hozir avtomatik yuborilmadi. Matnni nusxalab, botga jo\'natishingiz mumkin.'}</p>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">${ok?'':'<button type="button" class="btn pri" id="cpy">Ariza matnini nusxalash</button>'}<a class="btn sec" style="color:#fff;border-color:#ffffff40" href="https://t.me/smartmaktabibot">@smartmaktabibot</a><a class="btn ${ok?'pri':'sec'}" style="${ok?'':'color:#fff;border-color:#ffffff40'}" href="index.html">Bosh sahifa</a></div>`;
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">${ok?'':'<button type="button" class="btn pri" id="cpy">Ariza matnini nusxalash</button>'}<a class="btn sec" style="color:#fff;border-color:#ffffff40" href="https://t.me/smart_school_officialbot">@smart_school_officialbot</a><a class="btn ${ok?'pri':'sec'}" style="${ok?'':'color:#fff;border-color:#ffffff40'}" href="index.html">Bosh sahifa</a></div>`;
  $('#done').classList.add('on');scrollTo({top:0});
  if($('#cpy'))$('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#cpy').textContent='Nusxalandi ✓'}catch(_){$('#cpy').textContent='Nusxalab bo\'lmadi'}}};
 
